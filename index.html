@@ -3,714 +3,825 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3730a3">
-<meta name="description" content="Repaso con explicaciones para el examen de reglas de tránsito, licencia A-I (Perú). No es el balotario oficial.">
-<title>Simulador A-I · repaso con explicaciones</title>
+<meta name="description" content="Simulador didáctico del examen práctico de manejo A-I, circuito de Comas, ruta B. No es oficial.">
+<title>Ruta B Comas · práctico A-I</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30' fill='%23c8102e'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#eef1f8; --card:#ffffff; --ink:#111a33; --mut:#55607a; --line:#d9deea; --soft:#f4f6fb;
-  --pri:#3730a3; --pri-ink:#ffffff; --pri-soft:#e6e5fb;
-  --ok:#15803d; --ok-soft:#dcf5e4; --bad:#b91c1c; --bad-soft:#fde3e3; --warn:#92400e; --warn-soft:#fdf0d5;
-  --shadow:0 1px 2px rgba(17,26,51,.06),0 6px 20px rgba(17,26,51,.07);
-  --r:16px;
+  --bg:#eef1f8;--card:#fff;--ink:#101830;--mut:#52607c;--line:#d5dbe9;--soft:#f3f5fb;--pri:#3730a3;--pri-ink:#fff;
+  --ok:#126c34;--ok-s:#dbf3e3;--bad:#b01c1c;--bad-s:#fde4e4;--warn:#8a4b06;--warn-s:#fdf0d3;--gen:#6b21a8;--gen-s:#f1e6fc;--ref:#075985;--ref-s:#dcf0fd;
+  --grass:#b9dc8a;--road:#5a5d63;--paint:#fff;--car:#4f46e5;
+  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0c1222; --card:#151d33; --ink:#e8ecf6; --mut:#9aa5c0; --line:#28324d; --soft:#1b2440;
-    --pri:#8b85ff; --pri-ink:#0c1222; --pri-soft:#262a55;
-    --ok:#4ade80; --ok-soft:#123222; --bad:#f87171; --bad-soft:#3a1717; --warn:#fbbf24; --warn-soft:#3a2a0c;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-  }
+:root[data-theme=dark]{
+  --bg:#0b1020;--card:#141c32;--ink:#e8ecf6;--mut:#9fabc6;--line:#2a3552;--soft:#1a2340;--pri:#9b96ff;--pri-ink:#0b1020;
+  --ok:#5ee08e;--ok-s:#10301f;--bad:#ff8585;--bad-s:#3b1719;--warn:#fbc34a;--warn-s:#382908;--gen:#d3a6ff;--gen-s:#2c1a42;--ref:#7fd0ff;--ref-s:#0c2c42;
+  --grass:#31502a;--road:#3b3f47;--paint:#d9dce3;--car:#8b85ff;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
-button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4;font-size:16px;overflow-wrap:break-word}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
 a{color:var(--pri)}
-.wrap{max-width:680px;margin:0 auto;padding:12px 14px calc(96px + env(safe-area-inset-bottom))}
-header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .in{max-width:680px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.02rem;letter-spacing:-.01em;background:none;border:0;padding:4px 0;cursor:pointer}
-.brand svg{width:26px;height:26px}
-.spacer{flex:1}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--mut);white-space:nowrap}
-.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-top:14px}
-h1{font-size:1.45rem;line-height:1.2;margin:6px 0 6px;letter-spacing:-.02em}
-h2{font-size:1.08rem;margin:0 0 10px}
-.mut{color:var(--mut)}
-.small{font-size:.86rem}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:0;background:var(--pri);color:var(--pri-ink);font-weight:700;font-size:1.02rem;cursor:pointer;transition:transform .12s ease,filter .15s}
-.btn:active{transform:scale(.98)}
-.btn:hover{filter:brightness(1.06)}
+header{display:flex;align-items:center;gap:8px;max-width:600px;margin:0 auto;padding:6px 12px 0}
+header b{font-size:1rem;flex:1}
+header button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:.8rem;min-height:40px}
+main{max-width:600px;margin:0 auto;padding:2px 12px calc(86px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:100px;min-width:0;min-height:52px;border:0;background:none;padding:6px 0 8px;font-size:.72rem;font-weight:600;color:var(--mut)}
+nav button i{display:block;font-style:normal;font-size:1.15rem;line-height:1.2}
+nav button[aria-current=page]{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
+h1{font-size:1.2rem;margin:6px 0 4px;line-height:1.2}
+h2{font-size:1.02rem;margin:0 0 8px}
+p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.mut{color:var(--mut)}.small{font-size:.84rem}
+.chip{display:inline-block;font-size:.66rem;font-weight:800;padding:0 7px;border-radius:99px;vertical-align:middle;white-space:nowrap;border:1.5px solid transparent;line-height:1.55}
+.chip.tu{background:var(--ok-s);color:var(--ok);border-color:var(--ok)}
+.chip.ref{background:var(--ref-s);color:var(--ref);border-color:var(--ref)}
+.chip.guia{background:var(--warn-s);color:var(--warn);border:1.5px dashed var(--warn)}
+.chip.gente{background:var(--gen-s);color:var(--gen);border:1.5px dotted var(--gen)}
+.chip.ej{background:var(--soft);color:var(--mut);border:1.5px dashed var(--mut)}
+.chip.ojo{background:var(--bad);color:var(--card)}
+.btn{display:block;width:100%;min-height:48px;margin-top:9px;border-radius:12px;border:0;background:var(--pri);color:var(--pri-ink);font-weight:700;padding:10px}
 .btn.sec{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.btn small{font-weight:600;opacity:.85}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stack>*+*{margin-top:10px}
-.hero{display:flex;gap:16px;align-items:center}
-.ring{flex:none;width:96px;height:96px;position:relative}
-.ring svg{width:96px;height:96px;transform:rotate(-90deg)}
-.ring .lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem}
-.ring .lbl span{font-size:.68rem;font-weight:600;color:var(--mut)}
-.ring circle{transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.topics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.topic{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--soft);cursor:pointer;transition:transform .12s ease,border-color .15s}
-.topic:hover{border-color:var(--c)}
-.topic:active{transform:scale(.98)}
-.topic b{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-.mini{height:6px;border-radius:4px;background:var(--line);overflow:hidden}
-.mini i{display:block;height:100%;background:var(--c);border-radius:4px;transition:width .6s ease}
-.tip{display:flex;gap:12px;align-items:flex-start;background:var(--warn-soft);border-radius:14px;padding:14px}
-.tip .ico{flex:none;width:32px;height:32px;border-radius:50%;background:var(--warn);color:var(--card);display:flex;align-items:center;justify-content:center;font-weight:800}
-.tip p{margin:0}
-.linkbtn{background:none;border:0;padding:6px 0;color:var(--pri);font-weight:700;cursor:pointer}
-/* quiz */
-.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--pri);border-radius:6px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
-.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
-@media (prefers-color-scheme:dark){.tag{color:color-mix(in srgb,var(--c) 55%,white)}}
-.q{font-size:1.18rem;font-weight:700;line-height:1.35;margin:10px 0 4px;letter-spacing:-.01em}
-.fig{display:flex;justify-content:center;margin:12px 0 4px}
-.fig svg{display:block;width:100%;height:auto;max-width:124px}
-.fig svg.sq{max-width:190px}
-.fig svg.w{max-width:360px}
-.fig svg.tl{max-width:50px}
-svg .tx{fill:var(--ink)} svg .tm{fill:var(--mut)} svg .lo{fill:var(--line)} svg .hl{fill:var(--pri)}
-svg .hls{stroke:var(--pri)} svg .lns{stroke:var(--mut)} svg .bgp{fill:var(--soft)}
-.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
-.growx{transform-box:fill-box;transform-origin:0 50%;animation:growx .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes growx{from{transform:scaleX(0)}to{transform:none}}
-.tico{display:inline-flex;width:22px;height:22px;flex:none;color:var(--c)}
-.tico svg{width:22px;height:22px}
-.tag .tico,.tag .tico svg{width:16px;height:16px;color:inherit}
-@media (prefers-color-scheme:dark){.topic .tico{color:color-mix(in srgb,var(--c) 60%,white)}}
-.opts{margin-top:10px}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;margin-top:10px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:1rem;transition:transform .12s ease,border-color .15s,background .2s}
-.opt:hover:not([disabled]){border-color:var(--pri)}
-.opt:active:not([disabled]){transform:scale(.985)}
-.opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--soft);border:1px solid var(--line);font-weight:800;font-size:.85rem}
-.opt[disabled]{cursor:default}
-.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
-.opt.ok .k{background:var(--ok);border-color:var(--ok);color:var(--card)}
-.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
-.opt.bad .k{background:var(--bad);border-color:var(--bad);color:var(--card)}
-.opt.pick{border-color:var(--pri);background:var(--pri-soft)}
-.opt.dim{opacity:.55}
-.fb{margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.fb .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:800;font-size:1.05rem}
-.fb.ok .hd{background:var(--ok-soft);color:var(--ok)}
-.fb.bad .hd{background:var(--bad-soft);color:var(--bad)}
-.fb .bd{padding:4px 14px 14px;background:var(--card)}
-.fb .sec{margin-top:10px}
-.fb .sec b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:2px}
-.fb .sec.trap b{color:var(--bad)}
-.fb .sec.memo{background:var(--pri-soft);border-radius:10px;padding:10px 12px}
-.fb .sec.memo b{color:var(--pri)}
-.fb .sec.ojo{background:var(--warn-soft);border-radius:10px;padding:10px 12px}
-.fb .sec.ojo b{color:var(--warn)}
-.fb .ref{margin-top:10px;font-size:.8rem;color:var(--mut)}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
-.dock .in{max-width:680px;margin:0 auto;display:flex;gap:10px}
-.streak{color:var(--warn);background:var(--warn-soft);border-color:transparent}
-.timer.low{color:var(--bad);background:var(--bad-soft);border-color:transparent}
-/* result */
-.score{font-size:3rem;font-weight:900;letter-spacing:-.03em;line-height:1}
-.verdict{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:999px;font-weight:800}
-.verdict.ok{background:var(--ok-soft);color:var(--ok)}
-.verdict.bad{background:var(--bad-soft);color:var(--bad)}
-details.rev{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--soft)}
-details.rev summary{cursor:pointer;font-weight:700}
-details.rev p{margin:8px 0 0}
-/* cheat */
-.cheat table{width:100%;border-collapse:collapse;font-size:.95rem}
-.cheat td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-.cheat td:first-child{font-weight:800;white-space:nowrap;padding-right:12px;color:var(--c)}
-@media (prefers-color-scheme:dark){.cheat td:first-child{color:color-mix(in srgb,var(--c) 55%,white)}}
-.cheat ul{margin:6px 0 0;padding-left:20px}
-.cheat li{margin:4px 0}
-.cheat .memo{margin-top:10px;background:var(--pri-soft);border-radius:10px;padding:10px 12px;font-size:.93rem}
-.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;font-size:.82rem}
-.signs svg{height:64px;width:auto}
-.note{font-size:.8rem;color:var(--mut);margin-top:16px}
-/* animations */
-.enter{animation:enter .32s cubic-bezier(.2,.8,.2,1) both}
-@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.shake{animation:shake .4s ease}
-@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
-.blink{animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:.18}}
-.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
-.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
-@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.seg{display:flex;gap:6px;margin-top:6px}
+.seg button{flex:1;min-width:0;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:.76rem;font-weight:700;padding:3px}
+.seg button.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+ol.acc{list-style:none;margin:4px 0 0;padding:0;counter-reset:a}
+ol.acc li{counter-increment:a;position:relative;padding:8px 6px 8px 38px;border-top:1px solid var(--line)}
+ol.acc li::before{content:counter(a);position:absolute;left:4px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--pri);color:var(--pri-ink);font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+ol.acc li.f{background:var(--bad-s);border-radius:8px}
+ol.acc li.f::before{background:var(--bad);color:var(--card)}
+.truco{background:var(--ref-s);border-radius:10px;padding:9px 11px;margin-top:10px;font-weight:600}
+.nota{border-radius:10px;padding:8px 11px;margin-top:8px;font-size:.86rem;background:var(--soft);border:1px solid var(--line)}
+.nota.ojo{background:var(--bad-s);border:1.5px solid var(--bad);font-weight:600}
+.nota.gente{background:var(--gen-s);border:1.5px dotted var(--gen)}
+details{margin-top:8px;font-size:.88rem}
+summary{min-height:40px;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--pri);cursor:pointer}
+summary::before{content:"▸"}details[open]>summary::before{content:"▾"}
+svg{display:block;width:100%;height:auto}
+.map{background:var(--grass);border-radius:14px;margin-top:6px;overflow:hidden}
+.map svg{height:220px}
+.maplbl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.74rem;color:var(--mut)}
+.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:4px}
+.dots button{min-height:40px;min-width:0;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:.85rem;font-weight:800;padding:0}
+.dots button.f{border:2px solid var(--bad);color:var(--bad)}
+.dots button.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.opt{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;text-align:left;margin-top:7px;padding:10px;border-radius:11px;border:2px solid var(--line);background:var(--soft)}
+.opt b{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--mut);display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.opt.on{border-color:var(--pri)}.opt.on b{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.opt.v,.grid button.v{border-color:var(--ok);background:var(--ok-s)}
+.opt.m,.grid button.m{border-color:var(--bad);background:var(--bad-s)}
+.opt em{display:block;font-style:normal;font-size:.76rem;font-weight:800}
+.opt.v em{color:var(--ok)}.opt.m em{color:var(--bad)}
+.res{border-radius:11px;padding:10px 11px;margin-top:10px;background:var(--ok-s);border:1px solid var(--ok)}
+.res.no{background:var(--bad-s);border-color:var(--bad)}
+.res ol,.res ul{margin:6px 0 0;padding-left:20px}
+.hold{width:150px;height:150px;border-radius:50%;margin:12px auto 4px;display:block;border:6px solid var(--pri);background:var(--soft);font-weight:800;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.hold.on{background:var(--pri);color:var(--pri-ink)}
+.bar{height:7px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.grid button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--soft);font-weight:700}
+.grid button.on{border-color:var(--pri);background:var(--pri);color:var(--pri-ink)}
+.grid button.v,.grid button.m{color:var(--ink)}
+.regla{border:2px solid var(--ref);background:var(--ref-s);border-radius:12px;padding:6px 10px;margin-top:6px}
+.regla .l{display:grid;grid-template-columns:52px 1fr;gap:6px;font-weight:700;line-height:1.25;margin:2px 0;white-space:pre-wrap}
+.regla .l i{font-style:normal;font-size:.72rem;font-weight:900;color:var(--ref);padding-top:2px}
+.regla small{display:block;color:var(--mut);font-weight:600}
+.scene{background:var(--road);border-radius:14px;margin-top:6px;overflow:hidden}
+.scene svg{height:clamp(230px,38vh,420px)}
+.dash{display:grid;grid-template-columns:128px 1fr;gap:6px;margin-top:8px}
+.wheel,.tiles>div{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.wheel{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.82rem;font-weight:900;text-align:center;padding:6px 2px;line-height:1.15}
+.wheel svg{width:96px;height:96px;margin-bottom:4px;transition:transform .35s}
+.tiles{display:grid;gap:6px;min-width:0}
+.tiles>div{padding:4px 8px;font-size:.8rem;font-weight:700;min-width:0}
+.tiles small{display:block;font-size:.6rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.tiles>div.lit{background:var(--warn-s);border-color:var(--warn)}
+.pt{border-left:5px solid var(--ref)}
+textarea{width:100%;min-height:64px;border-radius:9px;border:1px solid var(--line);background:var(--soft);padding:7px;margin-top:2px;resize:vertical}
+label{display:block;font-size:.8rem;font-weight:800;color:var(--mut);margin-top:7px}
+label.chk{display:flex;align-items:center;gap:8px;min-height:40px}
+label.chk input{width:22px;height:22px}
+.link{border:0;background:none;color:var(--pri);font-weight:700;min-height:40px;min-width:40px;padding:4px 0;margin-right:16px}
+input[type=range]{display:block;width:100%;height:40px;margin:0}
+.chu{font-size:.8rem;line-height:1.28;margin-top:5px;padding:5px 10px}
+.chu h2{font-size:.84rem;margin:0}
+.chu div{white-space:pre-wrap}
+.chu .chip{font-size:.56rem}
+.chu .f{color:var(--bad);font-weight:800}
+.gcard p{margin:8px 0}
+.src{font-size:.74rem;color:var(--mut)}
+.pre{white-space:pre-wrap}
+@keyframes bl{50%{opacity:.12}}
+.blink{animation:bl .8s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
+@media (orientation:landscape) and (max-height:520px){
+  html{scroll-padding-bottom:64px}
+  header{display:none}
+  main{max-width:820px;padding-bottom:64px}
+  nav button{min-height:44px;padding:4px 0}nav button i{display:none}
+  .man{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"esc regla" "esc resto";gap:0 10px;align-items:start}
+  .m-regla{grid-area:regla}.m-esc{grid-area:esc}.m-resto{grid-area:resto}
+  .scene svg{height:calc(100vh - 252px);min-height:120px}
+  label.chk{margin-top:0}
+  .map svg{height:55vh}
+  .dots{grid-template-columns:repeat(11,1fr)}
 }
-.fb .fig{margin:12px -6px 4px}
-@media (max-width:400px){.wrap{padding-left:10px;padding-right:10px}.card{padding:16px 14px}.fb .bd{padding:4px 12px 12px}}
-@media (min-width:640px){.q{font-size:1.28rem}.fig svg{height:140px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-  <button class="brand" id="homeBtn" aria-label="Ir al inicio">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30" fill="#c8102e"/><text x="50" y="62" font-size="30" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">A-I</text></svg>
-    Simulador A-I
-  </button>
-  <span class="spacer"></span>
-  <span id="hdr"></span>
-</div></header>
-<main class="wrap" id="app" aria-live="polite"></main>
-<div class="dock" id="dock" hidden><div class="in" id="dockIn"></div></div>
-
+<header><b>Ruta B · Comas · A-I</b><button id="tema" type="button">Claro / oscuro</button></header>
+<main id="app"></main>
+<nav id="nav" aria-label="Secciones"></nav>
+<noscript>Este simulador necesita JavaScript.</noscript>
 <script>
 "use strict";
-/* ---------- Señales y figuras (SVG) ---------- */
-const OCT='30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30';
-const SVG={
-  pare:`<svg viewBox="0 0 100 100" role="img" aria-label="Señal PARE"><polygon points="${OCT}" fill="#c8102e" stroke="#fff" stroke-width="3"/><polygon points="${OCT}" fill="none" stroke="#c8102e" stroke-width="1"/><text x="50" y="60" font-size="26" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">PARE</text></svg>`,
-  ceda:`<svg viewBox="0 0 100 92" role="img" aria-label="Señal CEDA EL PASO: triángulo con un vértice hacia abajo"><polygon points="6,6 94,6 50,86" fill="#fff" stroke="#c8102e" stroke-width="9" stroke-linejoin="round"/></svg>`,
-  r6:`<svg viewBox="0 0 100 100" role="img" aria-label="Señal R-6: prohibido voltear a la izquierda"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#c8102e" stroke-width="9"/><path d="M60 80 V50 Q60 36 46 36 H36" fill="none" stroke="#111" stroke-width="8"/><polygon points="38,24 20,36 38,48" fill="#111"/><line x1="21" y1="21" x2="79" y2="79" stroke="#c8102e" stroke-width="9"/></svg>`,
-  rombo:`<svg viewBox="0 0 100 100" role="img" aria-label="Señal preventiva: rombo amarillo con símbolo negro"><polygon points="50,3 97,50 50,97 3,50" fill="#f5c400" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M44 76 V58 Q44 44 56 40" fill="none" stroke="#111" stroke-width="7"/><polygon points="52,30 68,38 56,50" fill="#111"/></svg>`,
-  info:`<svg viewBox="0 0 150 90" role="img" aria-label="Señal informativa: rectángulo verde"><rect x="3" y="3" width="144" height="84" rx="8" fill="#0f7a3d" stroke="#fff" stroke-width="3"/><text x="62" y="55" font-size="24" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">Centro</text><path d="M110 45 H134 M124 35 L134 45 L124 55" stroke="#fff" stroke-width="5" fill="none"/></svg>`,
-  infoAzul:`<svg viewBox="0 0 90 90" role="img" aria-label="Señal informativa de servicio: rectángulo azul"><rect x="3" y="3" width="84" height="84" rx="8" fill="#1d4ed8" stroke="#fff" stroke-width="3"/><text x="45" y="62" font-size="44" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">H</text></svg>`,
-  sem:(s)=>{const d='#3b3f4a';const r=s==='red'||s==='redblink'?'#ef2b2b':d, a=s==='amber'||s==='amberblink'?'#ffb000':d, g=s==='green'?'#22c55e':d;
-    const bl=(x)=>s.endsWith('blink')&&s.startsWith(x)?' class="blink"':'';
-    const arrow=s==='arrow'?`<circle cx="30" cy="126" r="15" fill="${d}"/><path d="M19 126 H39 M31 117 L40 126 L31 135" stroke="#22c55e" stroke-width="5" fill="none"/>`:`<circle cx="30" cy="126" r="15" fill="${g}"/>`;
-    return `<svg class="tl" viewBox="0 0 60 152" role="img" aria-label="Semáforo"><rect x="4" y="4" width="52" height="144" rx="12" fill="#14161c"/><circle cx="30" cy="30" r="15" fill="${r}"${bl('red')}/><circle cx="30" cy="78" r="15" fill="${a}"${bl('amber')}/>${arrow}</svg>`;},
-  road:(dbl)=>`<svg class="w" viewBox="0 0 220 110" role="img" aria-label="${dbl?'Doble línea amarilla continua':'Línea central amarilla discontinua'}"><rect width="220" height="110" fill="#4b5160" rx="10"/><line x1="0" y1="10" x2="220" y2="10" stroke="#fff" stroke-width="3"/><line x1="0" y1="100" x2="220" y2="100" stroke="#fff" stroke-width="3"/>${dbl?'<line x1="0" y1="51" x2="220" y2="51" stroke="#f5c400" stroke-width="4"/><line x1="0" y1="59" x2="220" y2="59" stroke="#f5c400" stroke-width="4"/>':'<line x1="0" y1="55" x2="220" y2="55" stroke="#f5c400" stroke-width="5" stroke-dasharray="22 16"/>'}<rect x="30" y="68" width="40" height="22" rx="6" fill="#60a5fa"/><rect x="140" y="20" width="40" height="22" rx="6" fill="#fb923c"/></svg>`,
-  ovalo:`<svg class="sq" viewBox="0 0 160 160" role="img" aria-label="Óvalo: un auto circula dentro y otro quiere entrar"><rect width="160" height="160" rx="12" fill="#4b5160"/><rect x="62" y="0" width="36" height="160" fill="#5b6273"/><rect x="0" y="62" width="160" height="36" fill="#5b6273"/><circle cx="80" cy="80" r="56" fill="#5b6273"/><circle cx="80" cy="80" r="30" fill="#3f8f4f" stroke="#fff" stroke-width="2"/><path d="M80 32 A48 48 0 0 0 32 80" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/><polygon points="26,74 38,74 32,86" fill="#fff" opacity=".8"/><rect x="29" y="92" width="16" height="26" rx="4" fill="#60a5fa"/><text x="4" y="138" font-size="12" font-weight="800" fill="#fff" font-family="Arial,sans-serif">dentro</text><rect x="83" y="134" width="16" height="24" rx="4" fill="#fb923c"/><text x="104" y="152" font-size="12" font-weight="800" fill="#fff" font-family="Arial,sans-serif">entra</text></svg>`,
-  cruce:`<svg class="sq" viewBox="0 0 160 160" role="img" aria-label="Intersección: A sube desde abajo, B llega por la derecha de A"><rect width="160" height="160" rx="12" fill="#3f8f4f"/><rect x="58" y="0" width="44" height="160" fill="#5b6273"/><rect x="0" y="58" width="160" height="44" fill="#5b6273"/><rect x="82" y="112" width="16" height="26" rx="4" fill="#60a5fa"/><text x="104" y="132" font-size="16" font-weight="900" fill="#fff" font-family="Arial,sans-serif">A</text><rect x="112" y="62" width="26" height="16" rx="4" fill="#fb923c"/><text x="118" y="56" font-size="16" font-weight="900" fill="#fff" font-family="Arial,sans-serif">B</text></svg>`,
-  infoPair:`<svg class="w" style="max-width:250px" viewBox="0 0 250 90" role="img" aria-label="Señales informativas: rectángulo verde de destino y rectángulo azul de servicio"><rect x="3" y="3" width="144" height="84" rx="8" fill="#0f7a3d" stroke="#fff" stroke-width="3"/><text x="62" y="55" font-size="24" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">Centro</text><path d="M110 45 H134 M124 35 L134 45 L124 55" stroke="#fff" stroke-width="5" fill="none"/><rect x="163" y="3" width="84" height="84" rx="8" fill="#1d4ed8" stroke="#fff" stroke-width="3"/><text x="205" y="62" font-size="44" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">H</text></svg>`,
-  /* Barras de velocidad: items [[etiqueta, valor, clave]], hl = clave resaltada */
-  bars:(items,hl,label)=>{const W=320,g=W/items.length,bw=Math.min(46,g-16),mx=Math.max(...items.map(i=>i[1]));
-    return `<svg class="w" viewBox="0 0 320 146" role="img" aria-label="${label}"><text x="0" y="11" font-size="13" class="tm" font-family="system-ui,sans-serif">km/h</text><rect x="0" y="114" width="320" height="2" class="lo"/>${items.map(([t,v,k],i)=>{const x=i*g+(g-bw)/2,h=v/mx*76,y=114-h,on=k===hl;
-      return `<rect class="grow ${on?'hl':'lo'}" style="animation-delay:${i*70}ms" x="${x}" y="${y}" width="${bw}" height="${h}" rx="6"/><text x="${x+bw/2}" y="${y-6}" text-anchor="middle" font-size="${on?17:14}" font-weight="800" class="${on?'hl':'tx'}" font-family="system-ui,sans-serif">${v}</text><text x="${x+bw/2}" y="133" text-anchor="middle" font-size="13" font-weight="${on?800:500}" class="${on?'tx':'tm'}" font-family="system-ui,sans-serif">${t}</text>`;}).join('')}</svg>`;},
-  urb:(hl)=>SVG.bars([['Calle',30,'calle'],['Avenida',50,'av'],['Rural',60,'rural'],['Expresa',80,'exp'],['Carretera',100,'carr']],hl,'Límites: calle 30, avenida 50, camino rural 60, vía expresa 80, carretera 100 km/h'),
-  veh:(hl)=>SVG.bars([['Auto',100,'auto'],['Bus',90,'bus'],['Carga',80,'carga'],['Escolar',70,'esc']],hl,'Carretera: auto 100, bus 90, carga 80, transporte escolar 70 km/h'),
-  /* Regla de distancias para estacionar */
-  park:(hl)=>{const X=d=>24+d*13.5,f='font-family="system-ui,sans-serif"';
-    const m=[[3,'puertas','up'],[5,'bocacalle · hidrante','dn'],[10,'peatón, intersección','up'],[20,'tren','dn']];
-    return `<svg class="w" viewBox="0 0 320 112" role="img" aria-label="Distancias mínimas para estacionar: 3, 5, 10 y 20 metros"><rect x="24" y="54" width="270" height="6" rx="3" class="lo"/><rect class="growx hl" x="24" y="54" width="${X(hl)-24}" height="6" rx="3"/><circle cx="24" cy="57" r="5" class="tx"/>${m.map(([d,t,p])=>{const x=X(d),on=d===hl,c=on?'hl':'tm',a=d===20?'end':d===3||d===10?'start':'middle',tx=d===20?x+6:d===3?x-14:d===10?x-10:x;
-      return `<circle cx="${x}" cy="57" r="${on?8:5}" class="${on?'hl':'tm'}"/>${p==='up'?`<text x="${tx}" y="42" text-anchor="${a}" font-size="16" font-weight="800" class="${on?'hl':'tx'}" ${f}>${d} m</text><text x="${tx}" y="26" text-anchor="${a}" font-size="13" class="${c}" ${f}>${t}</text>`:`<text x="${tx}" y="82" text-anchor="${a}" font-size="16" font-weight="800" class="${on?'hl':'tx'}" ${f}>${d} m</text><text x="${tx}" y="98" text-anchor="${a}" font-size="13" class="${c}" ${f}>${t}</text>`}`;}).join('')}</svg>`;},
-  /* Termómetro de alcohol */
-  alc:(hl)=>{const X=v=>20+v*350,f='font-family="system-ui,sans-serif"';
-    return `<svg class="w" viewBox="0 0 320 118" role="img" aria-label="Alcohol en sangre: 0.25 g/L transporte público y carga, 0.50 g/L particular"><defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#22c55e"/><stop offset=".45" stop-color="#facc15"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs><rect x="20" y="50" width="280" height="14" rx="7" fill="url(#ga)"/><text x="20" y="84" font-size="13" class="tm" ${f}>0</text><text x="300" y="84" text-anchor="end" font-size="13" class="tm" ${f}>0.80 g/L</text>
-      <line x1="${X(.25)}" y1="34" x2="${X(.25)}" y2="70" stroke-width="3" class="${hl===.25?'hls':'lns'}"/><text x="${X(.25)}" y="28" text-anchor="middle" font-size="16" font-weight="800" class="${hl===.25?'hl':'tx'}" ${f}>0.25</text><text x="${X(.25)}" y="13" text-anchor="middle" font-size="13" class="${hl===.25?'hl':'tm'}" ${f}>transporte público y carga</text>
-      <line x1="${X(.5)}" y1="44" x2="${X(.5)}" y2="80" stroke-width="3" class="${hl===.5?'hls':'lns'}"/><text x="${X(.5)}" y="96" text-anchor="middle" font-size="16" font-weight="800" class="${hl===.5?'hl':'tx'}" ${f}>0.50</text><text x="${X(.5)}" y="110" text-anchor="middle" font-size="13" class="${hl===.5?'hl':'tm'}" ${f}>particular</text></svg>`;},
-  /* Direccional antes de girar */
-  dir:(hl)=>{const f='font-family="system-ui,sans-serif"',c20=hl==='ciudad',c30=hl==='carretera';
-    return `<svg class="w" viewBox="0 0 320 124" role="img" aria-label="Direccional: 20 metros antes en ciudad, 30 metros en carretera"><rect x="0" y="62" width="320" height="44" fill="#5b6273"/><rect x="262" y="62" width="44" height="62" fill="#5b6273"/><line x1="0" y1="84" x2="262" y2="84" stroke="#f5c400" stroke-width="3" stroke-dasharray="14 10"/><rect x="58" y="89" width="38" height="13" rx="4" fill="#60a5fa"/><circle cx="95" cy="101" r="4" fill="#ffb000" class="blink"/><path d="M110 96 H258 Q284 96 284 118" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5"/><polygon points="278,112 290,112 284,122" fill="#fff"/>
-      <line x1="82" y1="18" x2="262" y2="18" stroke-width="2.5" class="${c30?'hls':'lns'}"/><line x1="82" y1="12" x2="82" y2="56" stroke-width="2.5" class="${c30?'hls':'lns'}"/><text x="172" y="13" text-anchor="middle" font-size="13.5" font-weight="800" class="${c30?'hl':'tm'}" ${f}>30 m · carretera</text>
-      <line x1="142" y1="42" x2="262" y2="42" stroke-width="2.5" class="${c20?'hls':'lns'}"/><line x1="142" y1="36" x2="142" y2="56" stroke-width="2.5" class="${c20?'hls':'lns'}"/><text x="202" y="37" text-anchor="middle" font-size="13.5" font-weight="800" class="${c20?'hl':'tm'}" ${f}>20 m · ciudad</text><line x1="262" y1="10" x2="262" y2="62" stroke-width="2" class="lns" stroke-dasharray="3 3"/></svg>`;},
-  adelantar:`<svg class="w" viewBox="0 0 320 112" role="img" aria-label="Adelantamiento por la izquierda"><rect x="0" y="12" width="320" height="88" rx="10" fill="#5b6273"/><line x1="0" y1="56" x2="320" y2="56" stroke="#f5c400" stroke-width="3" stroke-dasharray="16 12"/><rect x="170" y="68" width="44" height="22" rx="6" fill="#fb923c"/><rect x="34" y="68" width="44" height="22" rx="6" fill="#60a5fa"/><path d="M82 79 C112 79 112 34 146 34 L226 34 C258 34 258 79 286 79" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/><polygon points="284,72 298,79 284,86" fill="#fff"/><text x="186" y="27" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">por la izquierda</text></svg>`,
-  luces:`<svg class="w" viewBox="0 0 320 116" role="img" aria-label="Dos autos de noche se cruzan con luces bajas"><rect width="320" height="116" rx="12" fill="#0b1226"/><circle cx="286" cy="22" r="8" fill="#e5e7eb"/><circle cx="281" cy="19" r="8" fill="#0b1226"/><rect x="0" y="52" width="320" height="56" fill="#2b3142"/><line x1="0" y1="80" x2="320" y2="80" stroke="#f5c400" stroke-width="2" stroke-dasharray="12 10"/><polygon points="66,92 132,84 132,106" fill="#fde68a" opacity=".55"/><rect x="22" y="84" width="44" height="18" rx="5" fill="#60a5fa"/><polygon points="254,64 188,56 188,78" fill="#fde68a" opacity=".55"/><rect x="254" y="57" width="44" height="18" rx="5" fill="#fb923c"/><text x="160" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">Al cruzarte: luz baja</text></svg>`,
-  jer:`<svg class="w" viewBox="0 0 320 140" role="img" aria-label="Orden de prioridad: policía, semáforo, señales, marcas en el piso">${[['1','Policía de tránsito',300],['2','Semáforo',260],['3','Señales verticales',220],['4','Marcas en el piso',180]].map(([n,t,w],i)=>`<g class="enter" style="animation-delay:${i*90}ms"><rect x="${(320-w)/2}" y="${4+i*34}" width="${w}" height="28" rx="8" class="${i?'lo':'hl'}"/><text x="160" y="${23+i*34}" text-anchor="middle" font-size="13.5" font-weight="800" ${i?'class="tx"':'fill="#fff"'} font-family="system-ui,sans-serif">${n} · ${t}</text></g>`).join('')}</svg>`,
-  peaton:`<svg class="w" viewBox="0 0 320 124" role="img" aria-label="Peatón cruzando por el crucero peatonal y auto detenido antes de la línea"><rect x="0" y="14" width="320" height="96" rx="10" fill="#5b6273"/>${[0,1,2,3,4,5].map(i=>`<rect x="176" y="${20+i*15}" width="44" height="9" fill="#f1f5f9"/>`).join('')}<line x1="164" y1="62" x2="164" y2="108" stroke="#fff" stroke-width="4"/><line x1="0" y1="62" x2="160" y2="62" stroke="#f5c400" stroke-width="3" stroke-dasharray="14 10"/><line x1="232" y1="62" x2="320" y2="62" stroke="#f5c400" stroke-width="3" stroke-dasharray="14 10"/><rect x="106" y="75" width="44" height="22" rx="6" fill="#60a5fa"/><circle cx="198" cy="40" r="7" fill="#fb923c" stroke="#111" stroke-width="1.5"/><path d="M198 47 V70 M198 70 L190 86 M198 70 L206 86 M188 56 H208" stroke="#fb923c" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`,
-  tren:`<svg class="sq" viewBox="0 0 200 140" role="img" aria-label="Cruce ferroviario a nivel"><rect width="200" height="140" rx="12" fill="#3f8f4f"/><rect x="78" y="0" width="44" height="140" fill="#5b6273"/>${Array.from({length:15},(_,i)=>`<rect x="${4+i*13.5}" y="50" width="6" height="30" fill="#7c5a3a"/>`).join('')}<rect x="0" y="56" width="200" height="4" fill="#cbd5e1"/><rect x="0" y="70" width="200" height="4" fill="#cbd5e1"/><rect x="102" y="102" width="16" height="26" rx="4" fill="#60a5fa"/><path d="M110 98 V88" stroke="#fff" stroke-width="2.5"/><polygon points="104,90 116,90 110,80" fill="#fff"/></svg>`,
-  pref:`<svg class="w" viewBox="0 0 280 140" role="img" aria-label="Vía principal y vía secundaria: quien llega por la secundaria cede el paso"><rect width="280" height="140" rx="12" fill="#3f8f4f"/><rect x="0" y="24" width="280" height="48" fill="#5b6273"/><rect x="110" y="72" width="44" height="68" fill="#5b6273"/><line x1="0" y1="48" x2="280" y2="48" stroke="#f5c400" stroke-width="3" stroke-dasharray="14 10"/><line x1="134" y1="78" x2="154" y2="78" stroke="#fff" stroke-width="4"/><rect x="30" y="54" width="40" height="15" rx="4" fill="#60a5fa"/><path d="M76 61 H100 M92 55 L100 61 L92 67" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="136" y="86" width="15" height="26" rx="4" fill="#fb923c"/><text x="210" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">vía principal</text><text x="218" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">secundaria:</text><text x="218" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">cede el paso</text></svg>`,
-  ambu:`<svg class="w" style="max-width:240px" viewBox="0 0 240 130" role="img" aria-label="Ambulancia con luces y sirena encendidas"><g class="blink"><line x1="76" y1="18" x2="66" y2="6" stroke="#f59e0b" stroke-width="3"/><line x1="98" y1="14" x2="98" y2="2" stroke="#f59e0b" stroke-width="3"/><line x1="120" y1="18" x2="130" y2="6" stroke="#f59e0b" stroke-width="3"/></g><rect x="76" y="20" width="22" height="10" rx="3" fill="#ef4444"/><rect x="98" y="20" width="22" height="10" rx="3" fill="#3b82f6"/><path d="M30 32 H150 V96 H30 Z" fill="#fff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/><path d="M150 50 H178 L196 70 V96 H150 Z" fill="#fff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/><path d="M156 56 H176 L188 70 H156 Z" fill="#bfdbfe"/><rect x="80" y="50" width="20" height="34" fill="#dc2626"/><rect x="73" y="57" width="34" height="20" fill="#dc2626"/><circle cx="62" cy="98" r="12" fill="#1f2937"/><circle cx="168" cy="98" r="12" fill="#1f2937"/><path d="M206 52 q10 14 0 28 M218 44 q16 22 0 44" fill="none" stroke-width="3" class="lns" stroke-linecap="round"/><text x="120" y="126" text-anchor="middle" font-size="12" font-weight="800" class="tx" font-family="system-ui,sans-serif">luces + sirena</text></svg>`,
-  hazard:`<svg viewBox="0 0 100 100" role="img" aria-label="Botón de luces intermitentes de emergencia"><rect x="6" y="6" width="88" height="88" rx="18" fill="#1f2937"/><polygon points="50,22 80,74 20,74" fill="none" stroke="#ef4444" stroke-width="7" stroke-linejoin="round" class="blink"/><polygon points="50,40 64,64 36,64" fill="none" stroke="#ef4444" stroke-width="5" stroke-linejoin="round"/></svg>`,
-  cel:`<svg viewBox="0 0 100 100" role="img" aria-label="Celular prohibido al conducir"><rect x="32" y="14" width="36" height="66" rx="7" fill="#1f2937"/><rect x="36" y="22" width="28" height="46" rx="2" fill="#93c5fd"/><circle cx="50" cy="50" r="42" fill="none" stroke="#dc2626" stroke-width="8"/><line x1="21" y1="21" x2="79" y2="79" stroke="#dc2626" stroke-width="8"/></svg>`,
-  puntos:`<svg class="w" viewBox="0 0 320 76" role="img" aria-label="Al acumular 100 puntos firmes se suspende la licencia"><rect x="10" y="30" width="300" height="16" rx="8" class="lo"/><rect class="growx" x="10" y="30" width="300" height="16" rx="8" fill="url(#gp)"/><defs><linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#facc15"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs><text x="10" y="64" font-size="12" class="tm" font-family="system-ui,sans-serif">0 puntos</text><text x="310" y="64" text-anchor="end" font-size="13" font-weight="800" fill="#dc2626" font-family="system-ui,sans-serif">100 = suspensión</text><text x="10" y="20" font-size="11" class="tm" font-family="system-ui,sans-serif">cada infracción firme suma puntos →</text></svg>`
-};
-const ICO={
-  vel:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/>',
-  sen:'<path d="M12 3l10 17H2z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".6"/>',
-  sem:'<rect x="8" y="2" width="8" height="20" rx="3"/><circle cx="12" cy="7" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="17" r="1.4"/>',
-  pre:'<path d="M3 12h18"/><path d="M15 6l6 6-6 6"/><path d="M8 3v6"/>',
-  est:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>',
-  alc:'<path d="M7 3h10l-1 8a4 4 0 0 1-8 0z"/><path d="M12 15v5M8 21h8"/>',
-  man:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.5 10.5h6.5M14 10.5h6.5M12 14v7"/>',
-  doc:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'
-};
-const icon=t=>`<span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[t]}</svg></span>`;
+/* ---------- utilidades ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mezcla=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const azar=a=>a[Math.floor(Math.random()*a.length)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+const esObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+const tiene=(o,k)=>typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);
+const txt=v=>typeof v==="string"?v.slice(0,300):"";
+const CHIP={tu:"✓ confirmado",ref:"★ tuyo",guia:"? guía",gente:"gente",ej:"ejemplo"};
+const chip=t=>`<span class="chip ${t}">${CHIP[t]}</span>`;
+const OJO='<span class="chip ojo">OJO</span>';
+let timers=[],raf=0,soltarHold=null;
+const limpiar=()=>{timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);soltarHold&&soltarHold();try{speechSynthesis.cancel()}catch{}};
+const quieto=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function animar(ms,fn){
+  cancelAnimationFrame(raf);
+  if(quieto()||document.hidden){fn(1);return}
+  let t0=null;
+  const paso=t=>{if(t0===null)t0=t;const k=Math.max(0,Math.min(1,(t-t0)/ms));fn(k);if(k<1)raf=requestAnimationFrame(paso)};
+  raf=requestAnimationFrame(paso);
+}
+/* contra el doble toque: tras pintar, se ignoran toques ~350 ms */
+let libre=0;
+const bloquear=()=>{libre=performance.now()+350};
+app.addEventListener("click",e=>{if(e.isTrusted&&performance.now()<libre){e.preventDefault();e.stopPropagation()}},true);
 
-/* ---------- Temas ---------- */
-const TOPICS={
-  vel:{n:'Velocidades',c:'#2563eb'},
-  sen:{n:'Señales',c:'#c2410c'},
-  sem:{n:'Semáforo y policía',c:'#be123c'},
-  pre:{n:'Preferencia de paso',c:'#7c3aed'},
-  est:{n:'Estacionar',c:'#0f766e'},
-  alc:{n:'Alcohol y sanciones',c:'#a16207'},
-  man:{n:'Maniobras y luces',c:'#0369a1'},
-  doc:{n:'SOAT',c:'#4d7c0f'}
-};
+/* ---------- tema ---------- */
+const sistemaOscuro=matchMedia("(prefers-color-scheme: dark)");
+function ponerTema(){const t=store.get("rb.tema",null);document.documentElement.dataset.theme=t==="dark"||t==="light"?t:sistemaOscuro.matches?"dark":"light"}
+$("#tema").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";store.set("rb.tema",t);document.documentElement.dataset.theme=t};
+sistemaOscuro.addEventListener("change",ponerTema);ponerTema();
 
-/* ---------- Banco de preguntas ----------
-   a = índice de la respuesta correcta en o.  img: figura en la pregunta. fig: figura en la explicación.
-   Cada dato lleva su base legal en ref. "ojo" marca lo que conviene contrastar con el simulacro oficial. */
-const OJO_VEL='El balotario oficial podría conservar redacción anterior a 2021 (calles 40, avenidas 60). En el simulacro de sierdgtt mira qué cifra marca como correcta.';
-const Q=[
- {id:'v1',t:'vel',fig:SVG.urb('calle'),q:'En zona urbana, la velocidad máxima en calles y jirones es:',o:['30 km/h','40 km/h','50 km/h','60 km/h'],a:0,
-  why:'El Reglamento Nacional de Tránsito fija 30 km/h en calles y jirones desde la modificación del DS 025-2021-MTC.',
-  trap:'40 km/h era el límite anterior. Aparece como distractor.',
-  tip:'Escalera urbana: calle 30 → avenida 50 → vía expresa 80.',ref:'Art. 162 del Reglamento Nacional de Tránsito (RNT), modificado por DS 025-2021-MTC.',ojo:OJO_VEL},
- {id:'v2',t:'vel',fig:SVG.urb('av'),q:'En zona urbana, la velocidad máxima en avenidas es:',o:['40 km/h','50 km/h','60 km/h','80 km/h'],a:1,
-  why:'En avenidas el máximo es 50 km/h desde la modificación del DS 025-2021-MTC.',
-  trap:'60 km/h era el límite anterior. 80 km/h es para vías expresas.',
-  tip:'Calle 30, avenida 50: se suman 20.',ref:'Art. 162 RNT, modificado por DS 025-2021-MTC.',ojo:OJO_VEL},
- {id:'v3',t:'vel',fig:SVG.urb('exp'),q:'En una vía expresa urbana, la velocidad máxima es:',o:['60 km/h','70 km/h','80 km/h','100 km/h'],a:2,
-  why:'Las vías expresas urbanas tienen un máximo de 80 km/h.',
-  trap:'100 km/h es para autos en carretera, no en la ciudad.',
-  tip:'En la ciudad nada pasa de 80.',ref:'Art. 162 RNT.'},
- {id:'v4',t:'vel',q:'En una zona escolar o de hospital, la velocidad máxima es:',o:['60 km/h','30 km/h','40 km/h','50 km/h'],a:1,
-  why:'El límite de zona escolar y de hospital es 30 km/h.',
-  trap:'Además, al pasar cerca de un colegio mientras los alumnos entran o salen, el reglamento pide una velocidad precautoria no mayor de 20 km/h. Si la pregunta habla de «zona escolar» a secas, responde 30.',
-  tip:'Colegio y hospital = lo mismo que una calle: 30.',ref:'Arts. 162 y 164 RNT.'},
- {id:'v5',t:'vel',fig:SVG.veh('auto'),q:'En carretera, un automóvil no debe superar:',o:['80 km/h','90 km/h','100 km/h','120 km/h'],a:2,
-  why:'Automóviles, camionetas y motocicletas: 100 km/h en carretera, salvo que una señal indique otro límite.',
-  trap:'90 km/h es para buses de pasajeros y 80 km/h para vehículos de carga.',
-  tip:'Carretera: auto 100, bus 90, camión 80.',ref:'Art. 162 RNT.'},
- {id:'v6',t:'vel',fig:SVG.veh('bus'),q:'En carretera, un bus del servicio público de pasajeros no debe superar:',o:['70 km/h','80 km/h','90 km/h','100 km/h'],a:2,
-  why:'El transporte público de pasajeros tiene un máximo de 90 km/h en carretera.',
-  trap:'70 km/h es para transporte escolar y mercancías peligrosas.',
-  tip:'Cuanto más pesado o delicado lo que llevas, más bajo el límite: auto 100, bus 90, carga 80, escolares 70.',ref:'Art. 162 RNT.'},
- {id:'v7',t:'vel',fig:SVG.urb('rural'),q:'En un camino rural, la velocidad máxima es:',o:['40 km/h','60 km/h','80 km/h','100 km/h'],a:1,
-  why:'En caminos rurales el máximo es 60 km/h.',
-  trap:'No le apliques el límite de carretera (100).',
-  tip:'Rural = 60.',ref:'Art. 162 RNT.'},
- {id:'v8',t:'vel',q:'En un tramo con neblina, lluvia intensa o humo, sin buena visibilidad, el límite máximo pasa a ser:',o:['El mismo de siempre','10 km/h menos','La mitad del máximo de esa vía','30 km/h en cualquier vía'],a:2,
-  why:'Con poca visibilidad, los límites de los arts. 162, 163 y 164 se reducen a la mitad del máximo de cada tipo de vía.',
-  trap:'No es un descuento fijo de 10 km/h.',
-  tip:'Si no ves, divide entre dos.',ref:'Art. 167 RNT.'},
- {id:'v9',t:'vel',q:'Una carretera atraviesa la zona comercial de un centro poblado. La velocidad máxima ahí es:',o:['30 km/h','50 km/h','60 km/h','80 km/h'],a:0,
-  why:'Cuando la carretera cruza un centro poblado: zona comercial 30 km/h, zona residencial 50 km/h, zona escolar u hospital 30 km/h.',
-  trap:'50 km/h es para la zona residencial.',
-  tip:'Donde hay tiendas y gente cruzando, 30.',ref:'Art. 163 RNT.'},
- {id:'v10',t:'vel',img:SVG.tren,q:'Al acercarte a un cruce ferroviario a nivel sin barrera ni semáforo, tu velocidad no debe superar:',o:['10 km/h','20 km/h','30 km/h','40 km/h'],a:1,
-  why:'Es una velocidad precautoria: no más de 20 km/h, y asegúrate de que no venga un tren.',
-  trap:'30 km/h es el límite de una calle; junto a las vías del tren manda la precaución: 20.',
-  tip:'Tren = 20: 20 km/h para acercarte y 20 m para estacionar.',ref:'Art. 164 RNT.'},
-
- {id:'s1',t:'sen',q:'Ante esta señal debes:',img:SVG.pare,o:['Reducir la velocidad y pasar si no viene nadie','Detenerte por completo y avanzar cuando sea seguro','Tocar el claxon y pasar','Detenerte solo si hay peatones'],a:1,
-  why:'PARE obliga a detener el vehículo por completo (0 km/h), mirar y recién avanzar cuando no haya riesgo.',
-  trap:'Pasar «rodando» despacio no cuenta como detenerse.',
-  tip:'Octágono = la única señal vertical de 8 lados; exige detenerse siempre.',ref:'Art. 44 RNT y Manual de Dispositivos de Control del Tránsito.'},
- {id:'s2',t:'sen',q:'La señal CEDA EL PASO tiene forma de:',o:['Octágono','Triángulo con un vértice hacia abajo','Rombo','Círculo'],a:1,fig:SVG.ceda,
-  why:'Es un triángulo invertido con borde rojo. Reduces y cedes el paso; te detienes solo si es necesario.',
-  trap:'El octágono es PARE, que sí obliga a detenerse siempre.',
-  tip:'El triángulo «apunta al suelo»: baja la velocidad.',ref:'Manual de Dispositivos de Control del Tránsito (MTC).'},
- {id:'s3',t:'sen',q:'Las señales preventivas, que advierten un peligro, son:',o:['Círculos con borde rojo','Rombos amarillos con símbolo negro','Rectángulos azules','Octágonos rojos'],a:1,fig:SVG.rombo,
-  why:'Las preventivas son rombos amarillos con símbolo negro: avisan de una curva, un cruce o un peligro. Reduce y ponte alerta.',
-  trap:'El círculo con borde rojo es reglamentaria: obliga o prohíbe.',
-  tip:'Amarillo avisa, rojo manda, verde o azul informa.',ref:'Manual de Dispositivos de Control del Tránsito (MTC).'},
- {id:'s4',t:'sen',q:'Las señales reglamentarias, que obligan o prohíben, son en general:',o:['Círculo blanco con borde rojo','Rombo amarillo','Rectángulo verde','Triángulo amarillo'],a:0,fig:SVG.r6,
-  why:'Reglamentaria = círculo con borde rojo, como la R-6 de la figura. Las excepciones de forma son PARE (octágono) y CEDA EL PASO (triángulo invertido).',
-  trap:'El rombo amarillo solo advierte; no obliga.',
-  tip:'Rojo manda.',ref:'Manual de Dispositivos de Control del Tránsito (MTC).'},
- {id:'s5',t:'sen',q:'Las señales informativas (destinos, rutas, servicios) son:',o:['Rombos amarillos','Rectángulos verdes o azules','Círculos con borde rojo','Octágonos'],a:1,fig:SVG.infoPair,
-  why:'Las informativas son rectángulos: verdes para destinos y rutas, azules para servicios.',
-  trap:'No obligan a nada: solo orientan.',
-  tip:'Verde o azul informa.',ref:'Manual de Dispositivos de Control del Tránsito (MTC).'},
- {id:'s6',t:'sen',q:'Esta señal (R-6) significa:',img:SVG.r6,o:['Prohibido voltear a la izquierda, pero el giro en U está permitido','Prohibido voltear a la izquierda y, por lo tanto, también el giro en U','Prohibido seguir de frente','Curva peligrosa a la izquierda'],a:1,
-  why:'Si no puedes voltear a la izquierda, tampoco puedes dar la vuelta en U, porque la U empieza con un giro a la izquierda.',
-  trap:'La opción «el giro en U está permitido» es el distractor clásico de esta pregunta.',
-  tip:'La U empieza por la izquierda.',ref:'Balotario MTC (pregunta de la señal R-6) y Manual de Dispositivos.'},
- {id:'s7',t:'sen',q:'Una línea central amarilla discontinua (a trazos) indica que:',img:SVG.road(false),o:['Está prohibido cruzarla','Puedes cruzarla para adelantar, si es seguro hacerlo','Es zona de estacionamiento','Es carril exclusivo de buses'],a:1,
-  why:'La línea discontinua permite pasar al otro carril para adelantar, siempre que sea seguro.',
-  trap:'«Permite» no significa «obliga» ni «siempre»: solo si es seguro.',
-  tip:'Trazos = puedes pasar. Continua = muro.',ref:'Balotario MTC y Manual de Dispositivos.'},
- {id:'s8',t:'sen',q:'Una doble línea amarilla continua en el centro de la pista indica:',img:SVG.road(true),o:['Puedes adelantar con cuidado','Prohibido cruzarla para adelantar','Zona de estacionamiento','Carril exclusivo de buses'],a:1,
-  why:'Una línea continua no se cruza ni se circula sobre ella.',
-  trap:'La doble línea continua prohíbe adelantar en ambos sentidos.',
-  tip:'Continua = muro.',ref:'Art. 137 RNT y Manual de Dispositivos.'},
-
- {id:'f1',t:'sem',fig:SVG.jer,q:'En una esquina con semáforo, un policía dirige el tránsito. ¿A quién obedeces?',o:['Al semáforo','Al policía','A la señal vertical','Al que llegó primero'],a:1,
-  why:'Las indicaciones del policía de tránsito prevalecen sobre el semáforo, y el semáforo sobre las demás señales.',
-  trap:'Aunque el semáforo esté en verde, si el policía te detiene, te detienes.',
-  tip:'Policía > semáforo > señales > marcas en el piso.',ref:'Art. 57 RNT (modificado por DS 011-2026-MTC).'},
- {id:'f2',t:'sem',q:'La luz ámbar (amarilla) fija del semáforo indica que:',img:SVG.sem('amber'),o:['Debes acelerar para pasar antes del rojo','Debes detenerte antes de la intersección si tu velocidad y ubicación lo permiten','Puedes girar libremente','El semáforo está malogrado'],a:1,
-  why:'El ámbar anuncia el rojo: te detienes antes de la intersección si puedes hacerlo con seguridad. Si ya estás tan cerca que no puedes, cruzas y despejas la intersección.',
-  trap:'Acelerar «para ganarle al rojo» es justo lo contrario.',
-  tip:'Ámbar = prepárate para parar.',ref:'Balotario MTC y RNT (semáforos).'},
- {id:'f3',t:'sem',q:'La luz roja intermitente del semáforo significa:',img:SVG.sem('redblink'),o:['Lo mismo que el ámbar','Detenerte y luego avanzar con precaución, como en un PARE','Pasar sin detenerte','Semáforo apagado: ignorarlo'],a:1,
-  why:'La roja intermitente equivale a un PARE: detención total y luego avanzas con precaución.',
-  trap:'No es un semáforo «apagado».',
-  tip:'Rojo que parpadea = PARE.',ref:'Art. 49 RNT.'},
- {id:'f4',t:'sem',q:'La luz ámbar intermitente del semáforo significa:',img:SVG.sem('amberblink'),o:['Detenerte siempre','Avanzar con precaución y velocidad reducida','Prohibido pasar','Solo para peatones'],a:1,
-  why:'El ámbar intermitente indica precaución: reduces y avanzas atento, sin obligación de detenerte.',
-  trap:'No lo confundas con el rojo intermitente, que sí obliga a parar.',
-  tip:'Ámbar que parpadea = ojo, pero sigue.',ref:'Art. 49 RNT.'},
- {id:'f5',t:'sem',q:'Una flecha verde en el semáforo indica:',img:SVG.sem('arrow'),o:['Que todos los carriles pueden avanzar','Que puedes avanzar con precaución solo en la dirección de la flecha y desde el carril que controla','Que ese giro está prohibido','Que debes detenerte'],a:1,
-  why:'La flecha verde permite el movimiento solo hacia donde apunta y desde el carril al que corresponde.',
-  trap:'No habilita a los demás carriles ni otras direcciones.',
-  tip:'La flecha manda solo en su carril.',ref:'Balotario MTC.'},
-
- {id:'p1',t:'pre',q:'En un óvalo (rotonda), tiene preferencia:',img:SVG.ovalo,o:['El que entra al óvalo','El que ya circula dentro del óvalo','El vehículo más grande','El que toca claxon primero'],a:1,
-  why:'Manda quien ya circula dentro del óvalo. El que quiere entrar cede el paso.',
-  trap:'En una intersección común el de la derecha tiene preferencia, pero en el óvalo no se aplica esa regla: manda el de adentro.',
-  tip:'Adentro manda.',ref:'Art. 181 RNT.'},
- {id:'p2',t:'pre',q:'Dos vehículos llegan al mismo tiempo a una intersección sin semáforo ni señales. Tiene preferencia el que:',img:SVG.cruce,o:['Viene por la izquierda del otro','Viene por la derecha del otro','Va más rápido','Es más grande'],a:1,
-  why:'Si llegan a la vez a una intersección no regulada, pasa el que se aproxima por la derecha del otro. En la figura, B está a la derecha de A: pasa B.',
-  trap:'Esta regla es para cuando llegan al mismo tiempo; si uno ya está cruzando, se le cede el paso.',
-  tip:'Mano derecha, mano que manda.',ref:'Art. 178 RNT.'},
- {id:'p3',t:'pre',q:'Llegas a una intersección sin semáforo ni señales y otro vehículo ya la está cruzando. Debes:',o:['Pasar si vienes por su derecha','Cederle el paso','Tocar claxon para que se detenga','Acelerar para cruzar primero'],a:1,
-  why:'En una intersección no regulada cedes el paso al vehículo que ya la está cruzando: tiene preferencia quien ingresó primero.',
-  trap:'La regla de la derecha solo decide cuando llegan al mismo tiempo.',
-  tip:'El que ya está adentro, termina.',ref:'Arts. 176 y 179 RNT.'},
- {id:'p4',t:'pre',fig:SVG.pref,q:'Si llegas por una vía secundaria a una vía preferencial (principal):',o:['Tienes preferencia porque llegaste primero','Debes ceder el paso a los vehículos que circulan por la vía preferencial','Pasa el que venga por la derecha','Pasa el más rápido'],a:1,
-  why:'Quien llega a una vía preferencial cede el paso a los que ya circulan por ella.',
-  trap:'La regla de la derecha no se aplica cuando una vía es preferencial.',
-  tip:'La principal manda.',ref:'Art. 177 RNT.'},
- {id:'p5',t:'pre',fig:SVG.ambu,q:'Una ambulancia tiene preferencia de paso cuando:',o:['Siempre, aunque no use señales','Solo lleva las luces encendidas','Emite señales audibles y visibles (sirena y luces)','Solo lleva la sirena'],a:2,
-  why:'Debes dar preferencia a vehículos de emergencia y oficiales cuando emiten sus señales audibles y visibles. Facilítale el paso orillándote.',
-  trap:'Las opciones de «solo luces» o «solo sirena» son el distractor: el reglamento menciona las dos.',
-  tip:'Suena y brilla = pasa.',ref:'Arts. 125 y 129 RNT.'},
- {id:'p6',t:'pre',img:SVG.peaton,q:'Un peatón ya empezó a cruzar por el crucero peatonal y no hay semáforo. Tiene preferencia:',o:['El vehículo','El peatón','El que llegue primero','El transporte público'],a:1,
-  why:'El peatón que ya inició el cruce por el paso peatonal tiene preferencia. Te detienes antes del crucero, no encima.',
-  trap:'No importa que tengas «vía libre» si el peatón ya está cruzando.',
-  tip:'Cebra con gente = pie en el freno.',ref:'Art. 186 RNT.'},
- {id:'p7',t:'pre',img:SVG.tren,q:'Al llegar a un cruce ferroviario a nivel:',o:['El vehículo tiene preferencia','El tren tiene preferencia: reduce, mira y escucha','Acelera para cruzar rápido','Toca claxon y pasa'],a:1,
-  why:'Los vehículos que circulan por la vía férrea tienen preferencia: un tren no puede frenar como un auto.',
-  trap:'Ninguna opción que diga «acelera» es correcta en el examen.',
-  tip:'El tren siempre gana.',ref:'Art. 52 RNT.'},
-
- {id:'e1',t:'est',fig:SVG.park(20),q:'Está prohibido estacionar a menos de ¿cuántos metros de un cruce ferroviario a nivel?',o:['5 m','10 m','15 m','20 m'],a:3,
-  why:'La distancia más grande de la lista: 20 metros del cruce ferroviario a nivel.',
-  trap:'10 m es la distancia de un paso peatonal o un paradero.',
-  tip:'3, 5, 10, 20: cuanto más peligro, más lejos. El tren es el mayor: 20.',ref:'Art. 215 RNT.'},
- {id:'e2',t:'est',fig:SVG.park(10),q:'Está prohibido estacionar a menos de ¿cuántos metros de un paso peatonal o de una intersección?',o:['3 m','5 m','10 m','20 m'],a:2,
-  why:'10 metros de un paso peatonal o de una intersección.',
-  trap:'5 m es para la bocacalle, hidrantes, bomberos y entradas de hospitales. La bocacalle es la boca de la calle transversal; si la pregunta dice «intersección», responde 10.',
-  tip:'Peatón, intersección y paradero = 10.',ref:'Art. 215 RNT.'},
- {id:'e3',t:'est',fig:SVG.park(5),q:'Está prohibido estacionar a menos de 5 metros de:',o:['Un hidrante contra incendios','Un cruce ferroviario','La puerta de un teatro','Un paradero de buses'],a:0,
-  why:'5 metros: bocacalles, hidrantes contra incendios, cuerpos de bomberos y entradas de hospitales o centros de asistencia médica.',
-  trap:'Teatro = 3 m; paradero = 10 m; tren = 20 m.',
-  tip:'Emergencias (bomberos, hidrante, hospital) = 5.',ref:'Art. 215 RNT.'},
- {id:'e4',t:'est',fig:SVG.park(3),q:'Está prohibido estacionar a menos de 3 metros de:',o:['Las puertas de colegios, teatros, iglesias y hoteles','Un cruce ferroviario','Un paso peatonal','Una bocacalle'],a:0,
-  why:'3 metros de las puertas de establecimientos educativos, teatros, iglesias y hoteles (salvo vehículos ligados al local).',
-  trap:'La bocacalle es 5 m y el paso peatonal 10 m.',
-  tip:'Puerta = 3, la distancia más corta.',ref:'Art. 215 RNT.'},
- {id:'e5',t:'est',fig:SVG.park(10),q:'Respecto a un paradero de buses, está prohibido estacionar:',o:['Solo en el paradero mismo','A 3 m antes o después','A 10 m antes o después, y en el propio paradero','A 20 m antes'],a:2,
-  why:'No puedes estacionar 10 metros antes ni 10 metros después de un paradero, ni en el propio sitio de parada.',
-  trap:'No basta con no ocupar el paradero: también cuentan los 10 m a cada lado.',
-  tip:'Peatón y paradero = 10.',ref:'Art. 215 RNT.'},
- {id:'e6',t:'est',q:'¿Dónde está prohibido estacionar aunque no haya una señal que lo indique?',o:['En un puente o un túnel','En una calle residencial amplia','En una playa de estacionamiento','Junto a la vereda, en una cuadra larga'],a:0,
-  why:'El reglamento prohíbe estacionar en curvas, puentes, túneles, pasos a nivel, sobre la vereda o rampas, en doble fila, dentro de una intersección, frente a garajes y en la ciclovía, aunque no haya señal.',
-  trap:'No hace falta un letrero para que esté prohibido.',
-  tip:'Si estorba o no se ve, no se estaciona.',ref:'Art. 215 RNT.'},
-
- {id:'a1',t:'alc',fig:SVG.alc(.5),q:'Para un conductor particular, el máximo de alcohol en sangre que fija la ley es:',o:['0.0 g/L','0.25 g/L','0.50 g/L','0.80 g/L'],a:2,
-  why:'Para conductores en general, superar 0.50 gramos por litro es delito de conducción en estado de ebriedad y falta muy grave.',
-  trap:'0.25 g/L es para conductores de transporte público de pasajeros o de carga.',
-  tip:'Particular 0.5; transporte público o de carga, la mitad: 0.25. Lo seguro: cero.',ref:'Art. 274 del Código Penal y art. 307 RNT.'},
- {id:'a2',t:'alc',fig:SVG.alc(.25),q:'Para un conductor de transporte público de pasajeros o de carga, el máximo de alcohol en sangre es:',o:['0.0 g/L','0.25 g/L','0.50 g/L','0.80 g/L'],a:1,
-  why:'Para quien presta servicio de transporte público de pasajeros, mercancías o carga, el máximo es 0.25 g/L.',
-  trap:'0.50 g/L es para el conductor particular.',
-  tip:'Transporte público o de carga = la mitad del particular.',ref:'Art. 274 del Código Penal.'},
- {id:'a3',t:'alc',q:'Si la policía te pide el examen de alcoholemia (dosaje etílico) y te niegas:',o:['Solo te ponen una multa leve','Se sanciona igual que conducir ebrio','No pasa nada si no hubo accidente','Te dan una advertencia'],a:1,
-  why:'Negarse al examen se tipifica junto con conducir con alcohol por encima del límite: falta muy grave, con multa y suspensión o cancelación de la licencia.',
-  trap:'Negarse no te salva: te sancionan como si hubieras dado positivo.',
-  tip:'Negarse = positivo.',ref:'Cuadro de infracciones del RNT (M.1 y M.2).'},
- {id:'a4',t:'alc',fig:SVG.puntos,q:'Si acumulas 100 puntos firmes en el sistema de control de licencias por puntos:',o:['Te mandan una carta de aviso','Te suspenden la licencia','Te regalan puntos','No pasa nada'],a:1,
-  why:'Llegar a 100 puntos firmes acumulados genera la suspensión de la licencia; para recuperarla hay que llevar cursos.',
-  trap:'Los puntos se suman con cada infracción firme; no se «descuentan» de un saldo inicial.',
-  tip:'100 puntos = te quedas a pie.',ref:'Reglamento del Sistema de Control de Licencias por Puntos.'},
-
- {id:'m1',t:'man',fig:SVG.dir('ciudad'),q:'En zona urbana, antes de girar debes poner la direccional al menos:',o:['5 metros antes','10 metros antes','20 metros antes','50 metros antes'],a:2,
-  why:'En vía urbana, la señal de giro va por lo menos 20 metros antes de la maniobra; en carretera, 30 metros.',
-  trap:'30 m es para carretera.',
-  tip:'Direccional: 20 en la ciudad, 30 en carretera, 3 segundos para cambiar de carril.',ref:'Art. 154 RNT.'},
- {id:'m2',t:'man',fig:SVG.dir('carretera'),q:'En carretera, la direccional para girar se pone al menos:',o:['10 metros antes','20 metros antes','30 metros antes','100 metros antes'],a:2,
-  why:'En carreteras, la señal de giro va al menos 30 metros antes.',
-  trap:'20 m es para la ciudad.',
-  tip:'Ciudad 20, carretera 30.',ref:'Art. 154 RNT.'},
- {id:'m3',t:'man',q:'Para cambiar de carril, la direccional se activa al menos:',o:['1 segundo antes','3 segundos antes','10 segundos antes','Solo si viene otro auto'],a:1,
-  why:'Para cambiar de carril, señalizas por lo menos 3 segundos antes.',
-  trap:'Se señaliza siempre, venga o no otro vehículo.',
-  tip:'Cuenta «mil uno, mil dos, mil tres» y recién cambias.',ref:'Art. 154 RNT.'},
- {id:'m4',t:'man',fig:SVG.adelantar,q:'Como regla general, el adelantamiento se hace:',o:['Por la derecha','Por la izquierda','Por la berma','Por cualquier lado'],a:1,
-  why:'Se adelanta por el carril izquierdo, con la vía libre y sin empezar en una intersección, curva, túnel, puente o cima.',
-  trap:'Adelantar por la berma o por la derecha no es la regla.',
-  tip:'Adelanta por la izquierda, vuelve a la derecha.',ref:'Art. 169 RNT.'},
- {id:'m5',t:'man',q:'¿Dónde está prohibido adelantar?',o:['En una recta con buena visibilidad','En una curva o un puente','En una carretera de dos carriles con línea discontinua','En una vía expresa'],a:1,
-  why:'Prohibido adelantar en curvas, puentes, viaductos, túneles, cimas de cuesta, pasos peatonales, cruces a nivel y con visibilidad insuficiente.',
-  trap:'La línea discontinua sí permite adelantar si es seguro.',
-  tip:'Si no ves lo que viene, no adelantes.',ref:'Art. 171 RNT.'},
- {id:'m6',t:'man',fig:SVG.luces,q:'Las luces altas se pueden usar:',o:['En cualquier calle de noche','Solo en carreteras y caminos, cambiando a bajas antes de cruzarte con otro vehículo o al acercarte a uno que va delante','Para avisar que vas a adelantar en la ciudad','Siempre que llueva'],a:1,
-  why:'La luz alta se usa solo en carreteras y caminos. Cambias a baja momentos antes de cruzarte con un vehículo que viene de frente o al acercarte a uno que va delante.',
-  trap:'En la ciudad se circula con luz baja.',
-  tip:'Ves luces cerca (de frente o delante) → baja las tuyas.',ref:'Art. 153 RNT.'},
- {id:'m7',t:'man',fig:SVG.hazard,q:'Las luces intermitentes de emergencia (hazard) se usan para:',o:['Estacionar un ratito en zona prohibida','Indicar que estás detenido o estacionado en una zona peligrosa, o que haces una maniobra riesgosa','Circular con lluvia ligera','Agradecer a otro conductor'],a:1,
-  why:'Sirven para advertir que estás detenido, parado o estacionado en una zona peligrosa, que haces una maniobra riesgosa o que circulas en zona de neblina señalizada.',
-  trap:'No te autorizan a estacionar donde está prohibido.',
-  tip:'Hazard = «aquí hay un peligro», no «permiso para parar».',ref:'Art. 153 RNT.'},
- {id:'m8',t:'man',fig:SVG.cel,q:'Mientras conduces, manipular el celular está:',o:['Permitido si vas despacio','Prohibido: debes llevar las manos en el volante; solo lo usas con el auto estacionado','Permitido en un semáforo en rojo','Permitido para mensajes cortos'],a:1,
-  why:'Conduces con ambas manos en el volante y sin usar dispositivos que te obliguen a soltarlo.',
-  trap:'En un semáforo en rojo sigues conduciendo: tampoco se puede.',
-  tip:'Celular en el bolsillo; si urge, estaciónate.',ref:'Art. 86 RNT.'},
- {id:'m9',t:'man',q:'Como mínimo, el cinturón de seguridad lo deben usar:',o:['Solo el conductor','El conductor y el acompañante del asiento delantero','Solo en carretera','Solo los pasajeros de atrás'],a:1,
-  why:'El cinturón es obligatorio para el conductor y los ocupantes de los asientos delanteros. Lo seguro es que todos lo usen.',
-  trap:'También es obligatorio en la ciudad, no solo en carretera.',
-  tip:'Primero el clic, luego la llave.',ref:'Art. 85 RNT.'},
-
- {id:'d1',t:'doc',q:'El SOAT cubre:',o:['Solo los daños materiales del auto','A ocupantes y terceros no ocupantes que sufran lesiones o mueran en un accidente de tránsito','Solo al conductor','Solo si el conductor no tuvo la culpa'],a:1,
-  why:'El SOAT cubre a todas las personas, ocupantes o terceros no ocupantes, que sufran lesiones o mueran en un accidente de tránsito.',
-  trap:'No cubre daños materiales: cubre personas.',
-  tip:'SOAT = personas, no latas.',ref:'Art. 30 de la Ley 27181 (Ley General de Transporte y Tránsito Terrestre).'}
+/* ---------- puntos de referencia: una sola regla corta (veo / hago) en todas las pestañas ---------- */
+const PUNTOS=[
+ {id:"p1",m:"par",st:3,n:"Ref 1",src:"ref",veo:"Miro a la derecha: palito en la manija trasera del copiloto",hago:"Paro. Intermitentes, R, TODO DERECHA",
+  mas:"Pegado lo más a la derecha posible, avanzo hasta ahí."},
+ {id:"p2",m:"par",st:3,n:"Ref 2",src:"ref",veo:"Miro a la izquierda: palito al medio de la manija detrás de mí",hago:"TODO IZQUIERDA y sigo en R",
+  mas:"Como se dictó: «girando para la izquierda, en la manija del asiento detrás mío, aproximadamente al medio, el siguiente palito»."},
+ {id:"p3",m:"par",st:3,n:"Ref 3",src:"ref",veo:"Palo delantero izquierdo al centro del timón",hago:"D, avanzo y ENDEREZO",
+  mas:"Para verlo das un vistazo al frente estando en R: por confirmar con el instructor."},
+ {id:"p4",m:"par",st:3,n:"Al terminar",src:"ref",veo:"Auto recto en el cajón",hago:"Espero al instructor",mas:""},
+ {id:"p5",m:"par",st:4,n:"Salida",src:"ej",veo:"",hago:"",
+  mas:"Ejemplo de un blog: en R hasta ver el palito de adelante al centro del volante y salir por la izquierda. Varía según auto y estatura."},
+ {id:"d1",m:"diag",st:7,n:"Ref 1",src:"ref",veo:"Palito al medio de mi manija",hago:"TODO IZQUIERDA",
+  mas:"Entrada de frente. Por confirmar: qué manija y qué palito."},
+ {id:"d2",m:"diag",st:7,n:"Enderezar",src:"ej",veo:"",hago:"",mas:"Ejemplo: el palo del fondo se ve centrado frente a ti. Varía según auto y estatura."},
+ {id:"d3",m:"diag",st:7,n:"Detenerte",src:"ej",veo:"",hago:"",mas:"Ejemplo: el fondo llega a una marca fija de tu auto. Varía según auto y estatura."},
+ {id:"d4",m:"diag",st:8,n:"Salida en R",src:"ej",veo:"",hago:"",mas:"Ejemplo de un blog: girar cuando la línea llega a la ventanita trasera (sus cajones estaban al otro lado)."}
 ];
-const BYID=Object.fromEntries(Q.map(x=>[x.id,x]));
-
-const TIPS=[
- 'Lee la pregunta hasta el final: palabras como «siempre», «solo», «como regla general» o «salvo» cambian la respuesta.',
- 'Si dos opciones se parecen, una suele ser la trampa con el valor antiguo o el de otro caso (por ejemplo, 0.25 g/L frente a 0.50 g/L).',
- 'Las distancias para estacionar suben con el peligro: puerta 3, bocacalle o hidrante 5, peatón, intersección o paradero 10, tren 20.',
- 'Velocidades: calle 30, avenida 50, vía expresa 80, carretera 100, camino rural 60.',
- 'Formas de señales: amarillo avisa (rombo), rojo manda (círculo), verde o azul informa (rectángulo).',
- 'Antes del examen haz 2 o 3 simulacros en sierdgtt.mtc.gob.pe: usan la redacción y las imágenes oficiales.',
- 'Tienes unos 40 minutos para 40 preguntas: un minuto por pregunta. Si una te traba, no te quedes ahí.',
- 'Una opción que te hace acelerar, tocar claxon o «ganar» el paso casi nunca es la correcta.',
- 'Preferencia: adentro del óvalo manda; si llegan a la vez, manda la derecha; la vía principal manda sobre la secundaria.',
- 'Repasa tus errores al final del día y otra vez por la mañana: lo que fallas dos veces es lo que más se te va a quedar.'
-];
-
-/* ---------- Estado guardado ---------- */
-const KEY='simA1.v2';
-let S=load();
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.st)return s;}catch(e){}return {st:{},best:0,sims:[]};}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-function stat(id){return S.st[id]||(S.st[id]={ok:0,ko:0,run:0,last:-1});}
-function mastered(id){const s=S.st[id];return !!s&&s.run>=2;}
-function pending(id){const s=S.st[id];return !!s&&s.last===0;}
-function record(id,ok){const s=stat(id);if(ok){s.ok++;s.run++;s.last=1;}else{s.ko++;s.run=0;s.last=0;}save();}
-
-/* ---------- Utilidades ---------- */
-const app=document.getElementById('app'),dock=document.getElementById('dock'),dockIn=document.getElementById('dockIn'),hdr=document.getElementById('hdr');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const L='ABCD';
-function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
-function topicVars(t){return `--c:${TOPICS[t].c}`;}
-function setDock(html){if(html){dockIn.innerHTML=html;dock.hidden=false;}else{dock.hidden=true;dockIn.innerHTML='';}}
-function go(html){app.innerHTML=`<div class="enter">${html}</div>`;window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});}
-function buzz(ms){try{const ua=navigator.userActivation;if(navigator.vibrate&&(!ua||ua.hasBeenActive))navigator.vibrate(ms);}catch(e){}}
-let timerId=null;function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
-
-/* ---------- Inicio ---------- */
-function home(){
-  stopTimer();run=null;setDock('');hdr.innerHTML='';
-  const total=Q.length,dom=Q.filter(x=>mastered(x.id)).length,seen=Q.filter(x=>S.st[x.id]).length,err=Q.filter(x=>pending(x.id)).length;
-  const C=2*Math.PI*40,off=C*(1-dom/total);
-  const tip=TIPS[Math.floor(Math.random()*TIPS.length)];
-  const topics=Object.entries(TOPICS).map(([k,v])=>{const qs=Q.filter(x=>x.t===k),d=qs.filter(x=>mastered(x.id)).length;
-    return `<button class="topic" style="${topicVars(k)}" data-topic="${k}" aria-label="${v.n}: ${d} de ${qs.length} dominadas"><b>${icon(k)}${v.n}</b><span class="mut small">${d} de ${qs.length} dominadas</span><span class="mini"><i style="width:${Math.round(d/qs.length*100)}%"></i></span></button>`;}).join('');
-  go(`
-  <h1>Repasa las reglas de tránsito con explicaciones</h1>
-  <p class="mut small" style="margin:0">Licencia A-I, Perú. ${total} preguntas sobre las trampas más frecuentes, con el porqué de cada respuesta. <b>No es el balotario oficial</b> (200 preguntas): termina con el simulacro del MTC en <a href="https://sierdgtt.mtc.gob.pe/" target="_blank" rel="noopener">sierdgtt.mtc.gob.pe</a> (Clase A · Categoría I).</p>
-  <section class="card">
-    <div class="hero">
-      <div class="ring" aria-label="${dom} de ${total} preguntas dominadas">
-        <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="var(--ok)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>
-        <div class="lbl">${Math.round(dom/total*100)}%<span>dominado</span></div>
-      </div>
-      <div>
-        <div style="font-weight:800">${dom===total?'¡Dominaste todo el banco!':dom?'Vas avanzando':'Empieza por la práctica rápida'}</div>
-        <div class="mut small">Una pregunta queda dominada cuando la aciertas dos veces seguidas. Tu avance se guarda en este dispositivo.</div>
-        <div class="stats"><span class="pill">${seen}/${total} vistas</span><span class="pill" style="${err?'color:var(--bad)':''}">${err} por repasar</span>${S.best?`<span class="pill">Mejor simulacro: ${S.best}%</span>`:''}</div>
-      </div>
-    </div>
-    <div class="stack" style="margin-top:16px">
-      <button class="btn" id="bQuick">Práctica rápida <small>· 10 preguntas</small></button>
-      <div class="grid2">
-        <button class="btn sec" id="bErr" ${err?'':'disabled'}>Mis errores (${err})</button>
-        <button class="btn sec" id="bSim">Simulacro</button>
-      </div>
-    </div>
-  </section>
-  <section class="card">
-    <h2>Practica por tema</h2>
-    <div class="topics">${topics}</div>
-    <div class="stack" style="margin-top:12px">
-      <button class="btn sec" id="bAll">Todo el banco (${total})</button>
-      <button class="btn sec" id="bCheat">Chuleta de repaso</button>
-    </div>
-  </section>
-  <section class="card">
-    <div class="tip"><div class="ico" aria-hidden="true">!</div><div><p id="tipTxt">${tip}</p><button class="linkbtn" id="bTip">Otro consejo</button></div></div>
-  </section>
-  <p class="note">El examen real tiene 40 preguntas tomadas al azar del balotario oficial; según las guías publicadas, apruebas con 35 correctas (87.5 %) en 40 minutos. Confírmalo al sacar tu cita. Cada explicación indica su base legal; las marcadas con «Ojo» conviene contrastarlas con el simulacro oficial.
-  <br><button class="linkbtn" id="bReset">Borrar mi avance</button></p>`);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=document.getElementById('ringArc');if(a)a.style.strokeDashoffset=off;}));
-  document.getElementById('bQuick').onclick=()=>start('quick',pickSmart(10),'Práctica rápida');
-  document.getElementById('bErr').onclick=()=>start('err',shuffle(Q.filter(x=>pending(x.id)).map(x=>x.id)),'Mis errores');
-  document.getElementById('bSim').onclick=simIntro;
-  document.getElementById('bAll').onclick=()=>start('all',shuffle(Q.map(x=>x.id)),'Todo el banco');
-  document.getElementById('bCheat').onclick=cheat;
-  document.getElementById('bTip').onclick=()=>{const p=document.getElementById('tipTxt');let t;do{t=TIPS[Math.floor(Math.random()*TIPS.length)];}while(t===p.textContent&&TIPS.length>1);p.textContent=t;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');};
-  document.getElementById('bReset').onclick=()=>{if(confirm('¿Borrar todo tu avance guardado en este dispositivo?')){S={st:{},best:0,sims:[]};save();home();}};
-  app.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{const k=b.dataset.topic;start('topic',shuffle(Q.filter(x=>x.t===k).map(x=>x.id)),TOPICS[k].n);});
-}
-function pickSmart(n){
-  const w=Q.map(x=>{const s=S.st[x.id];let p=!s?3:s.last===0?4:s.run<2?2:0;return {id:x.id,p:p+Math.random()*1.5};});
-  return w.sort((a,b)=>b.p-a.p).slice(0,n).map(x=>x.id);
-}
-
-/* ---------- Práctica ---------- */
-let run=null;
-function start(mode,ids,title){
-  if(!ids.length)return home();
-  run={mode,ids,title,i:0,score:0,wrong:[],streak:0,answers:[],exam:mode==='sim'};
-  if(run.exam){run.end=Date.now()+ids.length*60000;tick();timerId=setInterval(tick,1000);}
-  show();
-}
-function hdrPills(){
-  if(!run)return '';
-  if(run.exam){const left=Math.max(0,run.end-Date.now()),m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
-    return `<span class="pill timer ${left<120000?'low':''}" id="timer" aria-label="Tiempo restante">${m}:${String(s).padStart(2,'0')}</span>`;}
-  return run.streak>=2?`<span class="pill streak pop" aria-label="Racha de aciertos">Racha ×${run.streak}</span>`:'';
-}
-function tick(){if(!run||!run.exam)return stopTimer();const left=run.end-Date.now();hdr.innerHTML=hdrPills();if(left<=0){stopTimer();finish(true);}}
-function show(){
-  if(run.i>=run.ids.length)return finish();
-  const x=BYID[run.ids[run.i]],order=shuffle(x.o.map((_,k)=>k));
-  run.order=order;run.answered=false;
-  hdr.innerHTML=hdrPills();
-  go(`
-  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${run.ids.length}" aria-valuenow="${run.i}"><i id="pbar" style="width:${run.i/run.ids.length*100}%"></i></div>
-  <div class="qhead"><span class="tag" style="${topicVars(x.t)}">${icon(x.t)}${TOPICS[x.t].n}</span><span class="mut small">${run.title} · ${run.i+1} de ${run.ids.length}</span></div>
-  <section class="card" id="qcard">
-    <div class="q">${x.q}</div>
-    ${x.img?`<div class="fig">${x.img}</div>`:''}
-    <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${L[j]}</span><span>${x.o[k]}</span></button>`).join('')}</div>
-    <div id="fb"></div>
-  </section>`);
-  setDock(`<button class="btn sec" id="bQuit" style="flex:0 0 auto;width:auto;padding:12px 18px">Salir</button><button class="btn" id="bNext" disabled>${run.exam?'Siguiente':'Responde para seguir'}</button>`);
-  document.getElementById('bQuit').onclick=()=>{if(run.i===0||confirm('¿Salir? Lo que ya respondiste queda guardado.'))home();};
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));
-}
-function answer(k,btn){
-  if(run.answered)return;
-  const x=BYID[run.ids[run.i]],ok=k===x.a;
-  if(run.exam){
-    app.querySelectorAll('.opt').forEach(o=>o.classList.toggle('pick',o===btn));
-    run.pick=k;const n=document.getElementById('bNext');n.disabled=false;n.onclick=nextExam;return;
+const PKEY="rb.puntos.v2",BKEY="rb.borrador.v2";
+const NOMBRE={par:"Paralelo",diag:"Diagonal"};
+function guardados(){
+  const v=store.get(PKEY,{}),r={};
+  if(!esObj(v))return r;
+  for(const[id,e]of Object.entries(v)){
+    if(!esObj(e))continue;
+    if(PUNTOS.some(p=>p.id===id))r[id]={veo:txt(e.veo),hago:txt(e.hago)};
+    else if(/^x\d{1,16}$/.test(id)&&(e.m==="par"||e.m==="diag"))r[id]={m:e.m,n:txt(e.n).slice(0,80)||"Otro",veo:txt(e.veo),hago:txt(e.hago)};
   }
-  run.answered=true;record(x.id,ok);
-  const pb=document.getElementById('pbar');if(pb)pb.style.width=((run.i+1)/run.ids.length*100)+'%';
-  run.answers.push({id:x.id,k,ok});
-  app.querySelectorAll('.opt').forEach(o=>{o.disabled=true;const kk=+o.dataset.k;if(kk===x.a)o.classList.add('ok');else if(o!==btn)o.classList.add('dim');});
-  if(ok){run.score++;run.streak++;btn.classList.add('pop');buzz(15);}
-  else{btn.classList.add('bad','shake');run.wrong.push(x.id);run.streak=0;buzz([40,40,40]);}
-  hdr.innerHTML=hdrPills();
-  const correctLetter=L[run.order.indexOf(x.a)];
-  const praise=['¡Correcto!','¡Bien!','¡Exacto!','¡Así es!'][Math.floor(Math.random()*4)];
-  const fb=document.getElementById('fb');
-  fb.innerHTML=`<div class="fb ${ok?'ok':'bad'} enter">
-    <div class="hd">${ok?`${praise}${run.streak>=3?` · ${run.streak} seguidas`:''}`:`No era esa. La correcta es la ${correctLetter}.`}</div>
-    <div class="bd">
-      <div class="sec"><b>Por qué</b>${x.why}</div>
-      ${x.fig?`<div class="fig">${x.fig}</div>`:''}
-      <div class="sec trap"><b>La trampa</b>${x.trap}</div>
-      <div class="sec memo"><b>Para recordarlo</b>${x.tip}</div>
-      ${x.ojo?`<div class="sec ojo"><b>Ojo</b>${x.ojo}</div>`:''}
-      <div class="ref">Base: ${x.ref}</div>
-    </div></div>`;
-  const n=document.getElementById('bNext');n.disabled=false;n.textContent=run.i+1<run.ids.length?'Siguiente':'Ver resultado';n.onclick=()=>{run.i++;show();};
-  setTimeout(()=>{const r=fb.getBoundingClientRect();if(r.top>innerHeight*0.55)fb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});},60);
-  n.focus({preventScroll:true});
+  return r;
 }
-function nextExam(){
-  const x=BYID[run.ids[run.i]],ok=run.pick===x.a;
-  record(x.id,ok);run.answers.push({id:x.id,k:run.pick,ok});if(ok)run.score++;else run.wrong.push(x.id);
-  run.pick=undefined;run.i++;show();
+function puntos(){
+  const g=guardados();
+  const lista=PUNTOS.map(p=>{const e=g[p.id];return e?{...p,veo:e.veo,hago:e.hago,src:e.veo||e.hago?"ref":"ej",editado:true}:{...p}});
+  for(const[id,e]of Object.entries(g))if(id[0]==="x")lista.push({id,m:e.m,n:e.n,st:e.m==="par"?3:7,veo:e.veo,hago:e.hago,src:"ref",extra:true,mas:""});
+  return lista;
 }
-document.addEventListener('keydown',e=>{
-  if(!run||e.ctrlKey||e.metaKey||e.altKey)return;
-  const key=e.key.toUpperCase(),j='1234'.indexOf(key)>=0?'1234'.indexOf(key):L.indexOf(key);
-  const opts=app.querySelectorAll('.opt');
-  if(j>=0&&j<opts.length&&!opts[j].disabled){opts[j].click();e.preventDefault();}
-  else if(e.key==='Enter'){const n=document.getElementById('bNext');if(n&&!n.disabled&&document.activeElement!==n){n.click();e.preventDefault();}}
-});
+const punto=id=>puntos().find(p=>p.id===id);
+const lleno=p=>!!(p&&(p.veo||p.hago));
+const nombre=p=>`${NOMBRE[p.m]} · ${p.n}`;
+const regla=p=>lleno(p)
+  ?`<div class="l"><i>VEO</i><span>${esc(p.veo)||"—"}</span></div><div class="l"><i>HAGO</i><span>${esc(p.hago)||"—"}</span></div>`
+  :`<div class="l"><i>VEO</i><span class="mut">sin anotar (ponlo en Puntos)</span></div>`;
+const corta=p=>lleno(p)?`${esc(p.veo)} → <b>${esc(p.hago)}</b>`:"sin anotar";
+const mas=p=>p.mas?`<details><summary>Más sobre este punto</summary><p class="pre">${esc(p.mas)}</p></details>`:"";
 
-/* ---------- Simulacro ---------- */
-function simIntro(){
-  setDock('');hdr.innerHTML='';
-  const n=Q.length;
-  go(`<section class="card">
-    <h1>Simulacro</h1>
-    <p>Las ${n} preguntas del banco en orden aleatorio, <b>sin explicaciones hasta el final</b> y con un minuto por pregunta (${n} minutos), como en el examen.</p>
-    <p class="mut small">Para aprobar el examen real necesitas 87.5 % (35 de 40). Al terminar verás el porqué de cada error.</p>
-    <div class="stack"><button class="btn" id="go">Empezar simulacro</button><button class="btn sec" id="back">Volver</button></div>
-  </section>`);
-  document.getElementById('go').onclick=()=>start('sim',shuffle(Q.map(x=>x.id)),'Simulacro');
-  document.getElementById('back').onclick=home;
+/* ---------- fallos guardados: salen tras 2 aciertos seguidos ---------- */
+const FKEY="rb.fallos.v1";
+function fallos(){
+  const v=store.get(FKEY,{}),r={};
+  if(esObj(v))for(const[k,n]of Object.entries(v))if(/^[a-z0-9]{1,20}$/.test(k)&&(n===0||n===1))r[k]=n;
+  return r;
+}
+function anotar(id,bien){
+  const f=fallos();
+  if(!bien)f[id]=0;else if(tiene(f,id)){if(f[id]>=1)delete f[id];else f[id]=1}
+  store.set(FKEY,f);
 }
 
-/* ---------- Resultado ---------- */
-function finish(timeout){
-  stopTimer();
-  const r=run,answered=r.answers.length,total=r.ids.length,pct=Math.round(r.score/total*100),pass=r.score/total>=0.875;
-  if(r.exam){S.best=Math.max(S.best||0,pct);S.sims.push({d:Date.now(),p:pct});S.sims=S.sims.slice(-20);save();}
-  const unanswered=total-answered;
-  const wrongIds=[...new Set(r.wrong)];
-  hdr.innerHTML='';
-  const msg=pass?(pct===100?'Perfecto. Ahora haz el simulacro oficial para ver la redacción real.':'Por encima de la nota del examen. Repasa los fallos y prueba el simulacro oficial.'):(pct>=70?'Cerca. Repasa tus errores y vuelve a intentarlo.':'Toca repasar: usa la chuleta y repite tus errores.');
-  const rev=wrongIds.map(id=>{const x=BYID[id],a=r.answers.find(z=>z.id===id);
-    return `<details class="rev"><summary>${x.q}</summary><p><b style="color:var(--ok)">Correcta:</b> ${x.o[x.a]}</p>${a&&a.k!==undefined?`<p><b style="color:var(--bad)">Marcaste:</b> ${x.o[a.k]}</p>`:''}<p>${x.why}</p><p class="mut small"><b>Para recordarlo:</b> ${x.tip}</p></details>`;}).join('');
-  go(`<section class="card" style="text-align:center">
-    <div class="mut small">${r.title}${timeout?' · se acabó el tiempo':''}</div>
-    <div class="score" style="margin-top:6px">${r.score}<span class="mut" style="font-size:1.4rem"> / ${total}</span></div>
-    <div class="verdict ${pass?'ok':'bad'}">${pct} % · ${pass?'aprobarías':'aún no aprobarías'}</div>
-    <p class="mut" style="margin:12px 0 0">${msg}${unanswered?` Quedaron ${unanswered} sin responder.`:''}</p>
-  </section>
-  ${wrongIds.length?`<section class="card"><h2>Tus errores (${wrongIds.length})</h2><p class="mut small" style="margin-top:-4px">Toca cada uno para ver la explicación.</p>${rev}</section>`:''}`);
-  setDock(`${wrongIds.length?`<button class="btn" id="bRe">Repasar estos ${wrongIds.length}</button>`:''}<button class="btn sec" id="bHome">Inicio</button>`);
-  if(wrongIds.length)document.getElementById('bRe').onclick=()=>start('re',shuffle(wrongIds),'Repaso de errores');
-  document.getElementById('bHome').onclick=home;
-  run=null;
-  if(pass&&!reduce)confetti();
+/* ---------- ruta ---------- */
+const PALITOS=["ojo","Guías privadas: tocar palitos, vallas o piezas es ELIMINATORIO."];
+const R_=id=>()=>{const p=punto(id);return `${p.n}: ${corta(p)}`};
+/* a: [acción, etiqueta, clave de OJO] */
+const EST=[
+ {n:"Cabina",pos:[1040,805],d:"M1040 806L1040 805",
+  a:[["Cerrar la puerta","guia"],["Ajustar asiento y 3 espejos","guia"],["Ponerte el cinturón","guia"],["Freno pisado, palanca en P y encender","guia"],["Luces bajas","guia"]],
+  truco:"Puerta, asiento, espejos, cinturón, llave.",notas:[],
+  mas:["Auto automático (usa P, D y R). El orden fino es una sugerencia."]},
+ {n:"Salida",pos:[1040,745],d:"M1040 805L1040 745",
+  a:[["Direccional izquierda","guia","dir"],["Mirar el espejo y sacar la cabeza","guia","cab"],["Meter D y soltar el freno de mano","guia"],["Avanzar sin demorarte","tu","lento"]],
+  truco:"Luz y cabeza antes de rueda.",notas:[],
+  mas:["Direccional y cabeza están confirmadas «al salir»; por confirmar si también en esta partida."]},
+ {n:"Recta y semáforo",pos:[1040,565],d:"M1040 745L1040 565",
+  a:[["Respetar el semáforo","guia"],["Avanzar fluido, cerca de 25-30 km/h","guia","lento"]],
+  truco:"Recta libre = ritmo.",notas:[],
+  mas:["Confirmado: ir muy lento descuenta.","25-30 km/h es consejo de una guía; no se conoce mínima oficial. Una guía: máximo 30 en rectas y 10 en curvas."]},
+ {n:"Paralelo: entrar",pos:[625,362],ida:"M1040 565V450C1040 410 1005 390 960 390H570",d:"M1040 565V450C1040 410 1005 390 960 390H570C595 390 600 362 625 362",man:"parin",
+  a:[["Escuchar número y color, y estacionar donde indique","tu"],[R_("p1"),"ref"],[R_("p2"),"ref"],[R_("p3"),"ref"],["Al avanzar, apagar intermitentes (deducido)","ej"],["Esperar al instructor","ref"]],
+  truco:"3 movimientos: R derecha, R izquierda, D enderezo.",notas:[PALITOS],
+  mas:["En R: intermitentes. Miras atrás/izquierda hasta la Ref 2; para la Ref 3, vistazo al frente (timón): por confirmar con el instructor.","Hay un PARE ligado al momento de estacionar. Ubicación por confirmar; quizá sea el PARE final.","Número y color: por confirmar a qué se refieren.","Guías: máximo 3 minutos. Distancia al cajón: se contradicen (20-30 cm o 40-50 cm); lo dictado es «pegado lo más a la derecha»."]},
+ {n:"Paralelo: salir",pos:[500,390],d:"M625 362C605 362 590 390 560 390H500",man:"parout",
+  a:[["Direccional (izquierda, según guías)","tu","dir"],["Sacar la cabeza unos 5 s","tu","cab"],["Salir sin tocar los palitos","guia"]],
+  truco:"Luz, cabeza (cuenta 5), recién rueda.",notas:[PALITOS],
+  mas:['<a href="https://www.brevete.net.pe/circuitos/circuito-vial-lima-norte-comas" target="_blank" rel="noopener noreferrer">brevete.net.pe</a> pide girar la cabeza sobre el hombro izquierdo.',"Si retrocedes para salir: intermitentes solo mientras vas en R."]},
+ {n:"Óvalo",pos:[45,486],d:"M500 390H280C220 390 170 414 115 414C70 414 45 446 45 486",
+  a:[["Reducir y mirar","guia"],["Ceder el paso a quien ya está dentro","guia"],["Entrar con direccional izquierda","guia"],["Salir con direccional derecha","guia"]],
+  truco:"Entro izquierda, salgo derecha. El de adentro manda.",notas:[],
+  mas:["Una guía: 10 km/h en curvas."]},
+ {n:"Vuelta y semáforos",pos:[560,710],d:"M45 486C45 525 75 558 115 558C160 558 180 520 190 480C200 445 215 437 240 437C300 437 300 470 330 520C360 580 375 598 420 598H930C975 598 1000 620 1000 655C1000 690 975 710 930 710H560",
+  a:[["Direccional en cada giro","guia"],["Semáforos sin pisar la línea","guia"],["Reductor despacio; curvas a 10 km/h","guia"],["Con pista libre, mantener el ritmo","tu","lento"]],
+  truco:"Luz antes de girar, ritmo en la recta.",notas:[],
+  mas:["Este tramo largo solo aparece en el esquema de un sitio privado: confírmalo."]},
+ {n:"Diagonal: entrar",pos:[592,505],d:"M560 710H290C240 710 220 680 190 600C175 560 180 500 190 480C200 445 220 440 300 442C345 445 340 540 410 540H550C575 540 580 525 592 505",man:"diagin",
+  a:[["Escuchar número y color, y estacionar donde indique","tu"],["Direccional hacia el cajón","guia"],["Bajar a menos de 10 km/h","guia"],[R_("d1"),"ref"],["Entrar DE FRENTE, centrado, y parar sin tocar","tu","pieza"]],
+  truco:"Palito en la manija: todo a la izquierda.",notas:[PALITOS],
+  mas:["De frente; solo retrocedes al salir. Si dudas, frena antes."]},
+ {n:"Diagonal: salir",pos:[545,540],d:"M592 505C580 525 575 540 545 540",rev:true,man:"diagout",
+  a:[["Encender intermitentes y meter R","tu"],["Mirar atrás (guías: cabeza y torso)","tu","cab"],["Retroceder despacio","guia","pieza"],["Detenerte y APAGAR intermitentes","tu"],["Direccional DERECHA","tu","dir"],["Meter D y avanzar","tu"]],
+  truco:"En R: intermitentes. Antes de D: apago y direccional derecha.",notas:[PALITOS],
+  mas:["Por confirmar si aquí también exigen sacar la cabeza."]},
+ {n:"Ciclovía roja",pos:[546,757],d:"M545 540H900C970 545 1000 590 1000 650C1000 710 940 736 880 736H600C565 736 546 742 546 757",
+  a:[["Frenar antes de la franja roja","guia"],["Quedar en 0 km/h 3 segundos","guia"],["Mirar y avanzar","guia"]],
+  truco:"Roja = 3.",notas:[],mas:["Guías privadas: saltarse esta parada desaprueba."]},
+ {n:"PARE final",pos:[546,806],d:"M546 757V806",
+  a:[["Frenar antes de la línea, sin pisarla","guia"],["Contar 5 segundos","guia"],["Esperar la indicación","guia"]],
+  truco:"Roja 3, PARE 5.",notas:[],mas:["Los 5 s salen de una sola fuente privada.","Quizá el PARE ligado al estacionamiento sea este: por confirmar."]}
+];
+const CLAVES={lento:"No ir muy lento",cab:"Sacar la cabeza / mirar",dir:"Direccional antes de moverte",pieza:"No tocar piezas blancas"};
+const EST_OJO={2:["lento"],4:["dir","cab"],7:["pieza"],8:["pieza"]};
+
+function mapaSVG(act){
+  const bayP=Array.from({length:9},(_,i)=>`<path d="M${344+i*51} 347V374"/><circle cx="${369+i*51}" cy="360" r="4"/>`).join("");
+  const bayD=Array.from({length:9},(_,i)=>`<path d="M${458+i*32} 527L${502+i*32} 480"/>`).join("");
+  const t=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`;
+  return `<svg id="mapa" viewBox="0 325 1100 515" role="img" aria-label="Esquema de la ruta B, no a escala">
+  <path fill="var(--road)" d="M115 374H344V345H802V374H960C1018 374 1063 418 1063 477V820H977V790C977 768 958 750 936 750H610L575 783V820H518V778C518 760 508 750 490 750H287C244 750 215 731 197 699L151 624L78 588C39 570 14 531 14 487C14 425 59 374 115 374Z"/>
+  <g fill="var(--grass)"><circle cx="115" cy="486" r="40"/>
+  <path d="M215 465Q240 445 290 468L368 614H455V664H300C255 664 235 640 190 560C185 545 205 490 215 465Z"/>
+  <path d="M365 410H930C975 410 990 450 990 480C990 520 975 520 930 520H760L795 478H500L458 520H390L347 435C343 420 350 410 365 410Z"/>
+  <path d="M773 614H955Q978 616 978 638V650Q975 686 935 688H320L370 664H773Z"/></g>
+  <g stroke="var(--paint)" stroke-width="2" fill="none">${bayP}${bayD}</g>
+  <rect x="518" y="765" width="57" height="12" fill="#d92d20"/>
+  <path d="M518 808H575M518 815H575" stroke="var(--paint)" stroke-width="3"/>
+  <g fill="#111">${[[1078,575],[416,682],[416,771]].map(([x,y])=>`<rect x="${x-7}" y="${y-19}" width="14" height="38" rx="3"/><circle cx="${x}" cy="${y-11}" r="4" fill="#ef4444"/><circle cx="${x}" cy="${y}" r="4" fill="#f59e0b"/><circle cx="${x}" cy="${y+11}" r="4" fill="#22c55e"/>`).join("")}</g>
+  <g fill="var(--ink)" font-size="19" font-weight="800" text-anchor="middle">${t(480,339,"PARALELO")}${t(660,458,"DIAGONAL")}${t(115,492,"ÓVALO")}${t(655,788,"CICLOVÍA")}${t(455,815,"PARE")}${t(920,800,"INICIO")}</g>
+  ${EST.map((e,i)=>`<path id="seg${i}" d="${e.d}" fill="none" stroke="#ffb020" stroke-width="${i===act?9:3}" stroke-dasharray="${i===act?"":"9 9"}" opacity="${i===act?1:.4}"/>`).join("")}
+  <path id="ida" d="${EST[act].ida||"M0 0"}" fill="none" stroke="none"/>
+  ${EST.map((e,i)=>`<g data-est="${i}" style="cursor:pointer"><circle cx="${e.pos[0]}" cy="${e.pos[1]}" r="${i===act?17:14}" fill="${i===act?"#ffb020":EST_OJO[i]?"#dc2626":"#1f2937"}" stroke="#fff" stroke-width="2"/><text x="${e.pos[0]}" y="${e.pos[1]+6}" text-anchor="middle" font-size="17" font-weight="800" fill="${i===act?"#111":"#fff"}">${i}</text></g>`).join("")}
+  <g id="auto" pointer-events="none"><rect x="-24" y="-13" width="48" height="26" rx="8" fill="var(--car)" stroke="#fff" stroke-width="3"/><rect x="5" y="-9" width="9" height="18" rx="2" fill="#cfe8ff"/></g></svg>`;
 }
-function confetti(){
-  const c=document.createElement('div');c.className='confetti';const cols=['#3730a3','#15803d','#f5c400','#c8102e','#0369a1'];
-  for(let k=0;k<36;k++){const i=document.createElement('i');i.style.left=Math.random()*100+'%';i.style.background=cols[k%cols.length];i.style.animationDelay=(Math.random()*.5)+'s';i.style.transform=`rotate(${Math.random()*180}deg)`;c.appendChild(i);}
-  document.body.appendChild(c);setTimeout(()=>c.remove(),2600);
+let verTodo=false,estAct=0;
+function moverAuto(i){
+  const svg=$("#mapa"),path=$("#seg"+i),auto=$("#auto"),e=EST[i];
+  const L=path.getTotalLength(),ida=e.ida?$("#ida").getTotalLength():null;
+  const poner=k=>{
+    const s=L*k;
+    const rev=e.rev||(ida!==null&&s>ida);
+    const lim=ida===null?[0,L]:s>ida?[ida,L]:[0,ida];
+    const p=path.getPointAtLength(s),a=path.getPointAtLength(Math.max(lim[0],s-6)),b=path.getPointAtLength(Math.min(lim[1],s+6));
+    let ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+    if(rev)ang+=180;if(i===0)ang=-90;
+    auto.setAttribute("transform",`translate(${p.x} ${p.y}) rotate(${ang})`);
+    auto.dataset.rev=rev?"1":"0";
+    if(verTodo)svg.setAttribute("viewBox","0 320 1100 515");
+    else{const w=480,h=320;const x=Math.max(0,Math.min(1100-w,p.x-w/2)),y=Math.max(320,Math.min(835-h,p.y-h/2));svg.setAttribute("viewBox",`${x} ${y} ${w} ${h}`)}
+  };
+  poner(0);animar(Math.max(500,Math.min(2800,L*2.2)),poner);
+}
+function vistaRuta(arg){
+  const na=Number(arg);
+  if(arg!==undefined&&arg!==""&&Number.isInteger(na)&&na>=0&&na<EST.length)estAct=na;
+  const i=estAct,e=EST[i],os=EST_OJO[i]||[],marcadas=new Set();
+  app.innerHTML=`<h1>${i}. ${e.n}</h1>
+  <div class="map">${mapaSVG(i)}</div>
+  <div class="maplbl"><span>Esquema, NO a escala (redibujado de un mapa privado)</span><button class="link" id="zoom" style="margin:0">${verTodo?"Seguir auto":"Ver todo"}</button></div>
+  <div class="dots">${EST.map((x,k)=>`<button data-est="${k}" class="${k===i?"on":EST_OJO[k]?"f":""}" aria-label="${k}. ${x.n}">${k}</button>`).join("")}</div>
+  ${os.length?`<div class="nota ojo">${OJO} ${os.map(f=>CLAVES[f]).join(" · ")}</div>`:""}
+  <div class="card"><ol class="acc">${e.a.map(([t,tag,f])=>{
+    const marca=f&&os.includes(f)&&!marcadas.has(f);if(marca)marcadas.add(f);
+    return `<li class="${marca?"f":""}">${typeof t==="function"?t():t} ${tag==="tu"?"":chip(tag)} ${marca?OJO:""}</li>`}).join("")}</ol>
+  <p class="small mut">Sin etiqueta = ${chip("tu")}</p>
+  ${e.notas.map(([t,x])=>`<div class="nota ${t}">${x}</div>`).join("")}
+  <div class="truco">${e.truco}</div>
+  ${e.mas.length?`<details><summary>Detalles</summary>${e.mas.map(x=>`<p>${x}</p>`).join("")}</details>`:""}
+  ${e.man?`<button class="btn sec" id="verman">Ver la maniobra animada</button>`:""}</div>
+  <div class="row"><button class="btn sec" id="ant" ${i?"":"disabled"}>Anterior</button><button class="btn" id="sig">${i<EST.length-1?"Siguiente":"Ir al examen"}</button></div>
+  <details class="card"><summary>Cómo leer las etiquetas</summary><p>${chip("tu")} vivido en el examen.<br>${chip("ref")} punto dictado.<br>${chip("guia")} sitio privado, no oficial.<br>${chip("gente")} foros y blogs.<br>${chip("ej")} no confirmado; varía.<br>${OJO} punto a cuidar.</p><p class="mut">Simulador no oficial.</p></details>`;
+  moverAuto(i);
+  const ir=k=>{estAct=k;ruteo("ruta/"+k)};
+  app.querySelectorAll("[data-est]").forEach(b=>b.onclick=()=>ir(+b.dataset.est));
+  $("#zoom").onclick=()=>{verTodo=!verTodo;limpiar();vistaRuta()};
+  $("#ant").onclick=()=>ir(i-1);
+  $("#sig").onclick=()=>i<EST.length-1?ir(i+1):ruteo("examen");
+  if(e.man)$("#verman").onclick=()=>ruteo("maniobras/"+e.man+"/0");
 }
 
-/* ---------- Chuleta ---------- */
-function cheat(){
-  stopTimer();run=null;hdr.innerHTML='';
-  const sec=(t,body)=>`<section class="card cheat" style="${topicVars(t)}"><h2><span class="tag" style="${topicVars(t)}">${icon(t)}${TOPICS[t].n}</span></h2>${body}</section>`;
-  go(`<h1>Chuleta de repaso</h1><p class="mut small" style="margin:0">Lo esencial de cada tema, con su base legal. Léela antes de dormir y otra vez antes de entrar.</p>
-  ${sec('vel',`<div class="fig">${SVG.urb('')}</div><div class="fig">${SVG.veh('')}</div><table>
-    <tr><td>30 km/h</td><td>Calles y jirones · zona escolar y de hospital</td></tr>
-    <tr><td>50 km/h</td><td>Avenidas</td></tr>
-    <tr><td>80 km/h</td><td>Vías expresas urbanas · carga en carretera</td></tr>
-    <tr><td>100 km/h</td><td>Carretera: autos, camionetas y motos</td></tr>
-    <tr><td>90 km/h</td><td>Carretera: buses de pasajeros</td></tr>
-    <tr><td>70 km/h</td><td>Carretera: transporte escolar y mercancías peligrosas</td></tr>
-    <tr><td>60 km/h</td><td>Caminos rurales</td></tr>
-    <tr><td>30 / 50</td><td>Carretera que cruza un centro poblado: zona comercial 30, residencial 50</td></tr>
-    <tr><td>20 km/h</td><td>Precautoria: cruce ferroviario sin barrera ni semáforo; cerca de un colegio mientras entran o salen alumnos</td></tr>
-    <tr><td>÷ 2</td><td>Con neblina, lluvia intensa o humo: la mitad del máximo de la vía</td></tr>
-  </table><div class="memo"><b>Truco:</b> calle 30 → avenida 50 → expresa 80 → carretera 100.</div><p class="note" style="margin-top:8px">Arts. 162 a 167 RNT (DS 025-2021-MTC). Ojo: antes de 2021 eran calles 40 y avenidas 60; si el simulacro oficial usa otra cifra, manda el balotario.</p>`)}
-  ${sec('est',`<div class="fig">${SVG.park(0)}</div><table>
-    <tr><td>3 m</td><td>Puertas de colegios, teatros, iglesias y hoteles</td></tr>
-    <tr><td>5 m</td><td>Bocacalle, hidrantes, bomberos, entradas de hospitales</td></tr>
-    <tr><td>10 m</td><td>Paso peatonal o intersección · paradero de buses (antes y después)</td></tr>
-    <tr><td>20 m</td><td>Cruce ferroviario a nivel</td></tr>
-  </table><ul><li>Siempre prohibido: vereda, rampas, doble fila, dentro de una intersección, curvas, puentes, túneles, pasos a nivel, frente a garajes, ciclovía.</li></ul><div class="memo"><b>Truco:</b> 3-5-10-20: puerta, emergencia, peatón, tren.</div><p class="note" style="margin-top:8px">Art. 215 RNT.</p>`)}
-  ${sec('sen',`<div class="signs"><div>${SVG.rombo}<br>Preventiva<br><span class="mut">avisa</span></div><div>${SVG.r6}<br>Reglamentaria<br><span class="mut">manda</span></div><div>${SVG.info.replace('viewBox','style="height:52px" viewBox')}<br>Informativa<br><span class="mut">orienta</span></div><div>${SVG.pare}<br>PARE<br><span class="mut">parada total</span></div><div>${SVG.ceda}<br>CEDA EL PASO<br><span class="mut">reduce y cede</span></div><div>${SVG.road(false).replace('viewBox','style="height:52px" viewBox')}<br>Línea a trazos<br><span class="mut">puedes adelantar</span></div></div>
-  <ul><li>R-6 «Prohibido voltear a la izquierda» también prohíbe el giro en U.</li><li>Línea continua: no se cruza.</li></ul>`)}
-  ${sec('sem',`<div class="fig">${SVG.jer}</div><ul><li><b>Orden:</b> policía &gt; semáforo &gt; señales &gt; marcas en el piso (art. 57).</li><li><b>Ámbar fijo:</b> detente antes si puedes hacerlo con seguridad.</li><li><b>Rojo intermitente:</b> como un PARE.</li><li><b>Ámbar intermitente:</b> precaución, sin obligación de parar.</li><li><b>Flecha verde:</b> solo esa dirección y desde su carril.</li></ul>`)}
-  ${sec('pre',`<ul><li><b>Óvalo:</b> manda el que ya circula dentro (art. 181).</li><li><b>Llegan a la vez</b> sin señales: pasa el de la derecha (art. 178).</li><li><b>Alguien ya cruza:</b> se le cede el paso (arts. 176 y 179).</li><li><b>Vía principal</b> sobre secundaria (art. 177).</li><li><b>Emergencias:</b> con señales audibles y visibles (art. 129).</li><li><b>Peatón</b> que ya inició el cruce (art. 186) · <b>tren</b> siempre.</li></ul>`)}
-  ${sec('alc',`<div class="fig">${SVG.alc(0)}</div><ul><li><b>0.50 g/L:</b> máximo para conductor particular.</li><li><b>0.25 g/L:</b> transporte público de pasajeros o carga.</li><li><b>Negarte al dosaje</b> se sanciona igual que conducir ebrio.</li><li><b>100 puntos firmes:</b> suspensión de la licencia.</li></ul><p class="note" style="margin-top:8px">Art. 274 del Código Penal; cuadro de infracciones del RNT; reglamento de licencias por puntos.</p>`)}
-  ${sec('man',`<div class="fig">${SVG.dir('')}</div><ul><li><b>Direccional:</b> 20 m antes en la ciudad, 30 m en carretera, 3 s antes de cambiar de carril (art. 154).</li><li><b>Adelantar:</b> por la izquierda; nunca en curvas, puentes, túneles, cimas, cruces a nivel ni pasos peatonales (arts. 169 y 171).</li><li><b>Luz alta:</b> solo en carreteras y caminos; baja al cruzarte o al seguir a otro (art. 153).</li><li><b>Hazard:</b> detenido en zona peligrosa o maniobra riesgosa; no da permiso para estacionar.</li><li><b>Celular:</b> manos en el volante; solo estacionado (art. 86).</li><li><b>Cinturón:</b> conductor y asientos delanteros como mínimo (art. 85).</li></ul>`)}
-  ${sec('doc',`<ul><li><b>SOAT:</b> cubre lesiones o muerte de ocupantes y terceros no ocupantes; no cubre daños materiales (Ley 27181, art. 30).</li></ul>`)}
-  <p class="note">Resumen de estudio, no texto oficial. Fuentes: Reglamento Nacional de Tránsito (TUO, DS 016-2009-MTC, con sus modificaciones), Código Penal, Ley 27181 y balotario del MTC.</p>`);
-  setDock(`<button class="btn" id="bQ">Practicar</button><button class="btn sec" id="bH">Inicio</button>`);
-  document.getElementById('bQ').onclick=()=>start('quick',pickSmart(10),'Práctica rápida');
-  document.getElementById('bH').onclick=home;
+/* ---------- maniobras (vista desde arriba) ----------
+   Mundo en metros: r = derecha, u = adelante. Ángulo t en radianes, horario.
+   Origen del auto = eje trasero. dir: 1 = D, -1 = R, 0 = quieto. vol: 1 derecha, -1 izquierda. */
+const RAD=Math.PI/180,R=4.5,OJO_Y=1.55,DIAG_L=6.6,DIAG_W=4.2;
+const MAN={
+ parin:{c:"Paralelo entrar",ini:[-1.3,4.24,0],view:[-4.6,-.8,3.4,11.6],
+  nota:"El dibujo es un ejemplo para memorizar la secuencia, no distancias.",
+  fases:[
+   {dir:1,vol:0,d:2.5,t:"D: avanza pegado a la derecha",mira:"A la derecha",g:120,luz:"no",esp:["der"],ref:"p1",obj:[0,7],manija:[.9,.7],lp:[1.35,.75],lm:[1.4,-.6],lg:[-1.7,.2]},
+   {dir:-1,vol:1,d:R*46.4*RAD,t:"R, volante TODO a la derecha",mira:"Atrás, hacia la izquierda",g:-135,luz:"ambas",esp:["izq"],ref:"p2",obj:[0,0],manija:[-.9,.7],lp:[1.45,.1],lm:[-1.35,.1],lg:[1.8,-.7]},
+   {dir:-1,vol:-1,d:R*34.4*RAD,t:"R, volante TODO a la izquierda",mira:"Atrás; al final, vistazo al timón",g:180,gf:-4,luz:"ambas",esp:["izq","der"],ref:"p3",obj:[0,7],lp:[1.4,.1],lg:[-1.8,-.4],nota:"El vistazo al frente para la Ref 3: por confirmar con el instructor."},
+   {dir:1,vol:1,vt:"ENDEREZA",d:R*12*RAD,t:"D: avanza y endereza",mira:"Adelante",g:0,luz:"no",esp:["der"],ref:"p4",nota:"Apagar intermitentes al avanzar: deducido de la regla de la diagonal. Direccional aquí: por confirmar."}]},
+ parout:{c:"Paralelo salir",ini:[1.3,2.1,0],view:[-4.6,-.8,3.4,12.8],
+  nota:"El recorrido de salida es un ejemplo (de un blog). Confirmado: direccional, cabeza unos 5 s e intermitentes al retroceder.",
+  fases:[
+   {dir:-1,vol:1,d:.8,t:"Si falta espacio: R un poco",hago:"Intermitentes y R un poco",mira:"Atrás",g:180,luz:"ambas",esp:["der"],ref:"p5"},
+   {dir:0,vol:-1,d:0,t:"Alto antes de salir",hago:"Direccional (izq. según guías) y CABEZA 5 s",mira:"Cabeza afuera, atrás izquierda",g:-140,luz:"izq",esp:["izq"],fuera:true,ojo:"Direccional y cabeza antes de mover."},
+   {dir:1,vol:-1,d:3.375,t:"D: salir",hago:"D y salgo por la izquierda, sin tocar palitos",mira:"Adelante y espejo izquierdo",g:-35,luz:"izq",esp:["izq"]},
+   {dir:1,vol:1,vt:"ENDEREZA",d:4.18,t:"Enderezar",hago:"Enderezo en el carril",mira:"Adelante",g:0,luz:"no",esp:[]}]},
+ diagin:{c:"Diagonal entrar",ini:[2.6,-4.86,0],view:[-5.2,-6.4,4.6,9.2],
+  nota:"Confirmado: entras de frente. Distancias y lado de los cajones: ejemplo.",
+  fases:[
+   {dir:1,vol:0,d:2.5,t:"D: despacio",mira:"A la izquierda",g:-80,luz:"izq",esp:["izq"],ref:"d1",obj:[0,0],manija:[-.9,1.7],lp:[-1.2,-.7],lm:[-.7,1.15],lg:[1.8,0]},
+   {dir:1,vol:-1,d:R*45*RAD,t:"Girando a la izquierda",mira:"Adelante y a las piezas",g:-25,luz:"izq",esp:["izq","der"],ref:"d2",hago:"Sigo girando a la izquierda"},
+   {dir:1,vol:0,vt:"ENDEREZA",d:3.7,t:"Entra centrado y para",mira:"Adelante: el fondo",g:0,luz:"izq",esp:["izq","der"],ref:"d3",hago:"Enderezo, entro centrado y paro",ojo:"No toques las piezas blancas."}]},
+ diagout:{c:"Diagonal salir",ini:[-1.335,3.439,-45*RAD],view:[-5.2,-6.4,4.6,9.2],
+  nota:"El recorrido es un ejemplo. Confirmado: solo retrocedes al salir; antes de avanzar apagas y direccional derecha.",
+  fases:[
+   {dir:-1,vol:0,d:3.7,t:"R recto",hago:"Intermitentes y R, mirando atrás",mira:"Atrás",g:180,luz:"ambas",esp:["izq","der"],ref:"d4",ojo:"Despacio: no toques las piezas blancas."},
+   {dir:-1,vol:-1,d:R*45*RAD,t:"R girando",hago:"R girando a la izquierda hasta quedar recto",mira:"Atrás",g:160,luz:"ambas",esp:["izq","der"]},
+   {dir:0,vol:0,d:0,t:"Alto",hago:"APAGO intermitentes y direccional DERECHA",mira:"Adelante y espejos",g:0,luz:"der",esp:["der"]},
+   {dir:1,vol:1,vt:"DERECHA",d:1.4,t:"D: avanzar",hago:"D y avanzo a la derecha",mira:"Adelante",g:20,luz:"der",esp:["der"]}]}
+};
+function avanzar([r,u,t],f,k){
+  const s=f.dir*f.d*k;
+  if(!f.vol||!f.d)return[r+s*Math.sin(t),u+s*Math.cos(t),t];
+  const t2=t+s*f.vol/R,c=R*f.vol;
+  return[r+c*(Math.cos(t)-Math.cos(t2)),u+c*(Math.sin(t2)-Math.sin(t)),t2];
+}
+const poses=m=>{const a=[m.ini];m.fases.forEach(f=>a.push(avanzar(a[a.length-1],f,1)));return a};
+const mundo=([r,u,t],[b,a])=>[r+Math.sin(t)*a+Math.cos(t)*b,u+Math.cos(t)*a-Math.sin(t)*b];
+const palito=([r,u])=>`<circle cx="${r}" cy="${-u}" r=".22" fill="#fff" stroke="#111" stroke-width=".07"/>`;
+const rotulo=(x,y,s,color)=>`<text x="${x}" y="${y}" font-size=".52" font-weight="900" text-anchor="middle" fill="${color}" stroke="#111" stroke-width=".13" paint-order="stroke">${s}</text>`;
+const pkDiag=(u0,k)=>[-Math.SQRT1_2*k,u0+Math.SQRT1_2*k];
+function fondo(key){
+  const pt='stroke="var(--paint)" stroke-width=".09" fill="none"';
+  if(key.startsWith("par"))return`<rect x="2.6" y="-14" width="6" height="18" fill="var(--grass)"/>
+    <path d="M0 0H2.6M0 -7H2.6M2.6 2V-13" ${pt}/><path d="M0 0V-7" ${pt} stroke-dasharray=".5 .3"/>
+    ${[[0,0],[2.6,0],[0,7],[2.6,7]].map(palito).join("")}`;
+  let s="";
+  [-DIAG_W,0,DIAG_W].forEach(u0=>{const e=pkDiag(u0,DIAG_L);s+=`<path d="M0 ${-u0}L${e[0]} ${-e[1]}" ${pt}/>`});
+  const a=pkDiag(-DIAG_W,DIAG_L),b=pkDiag(DIAG_W,DIAG_L);s+=`<path d="M${a[0]} ${-a[1]}L${b[0]} ${-b[1]}" ${pt}/>`;
+  [0,DIAG_W].forEach(u0=>[0,DIAG_L/2,DIAG_L].forEach(k=>s+=palito(pkDiag(u0,k))));
+  return s;
+}
+function autoSVG(pose,f,fin){
+  const[r,u,t]=pose;
+  const g=fin&&f.gf!==undefined?f.gf:f.g,gr=g*RAD,hx=f.fuera?-1.2:-.35;
+  const rueda=(x,a,ang)=>`<rect x="${x-.12}" y="${-a-.32}" width=".24" height=".64" rx=".07" fill="#111" transform="rotate(${ang} ${x} ${-a})"/>`;
+  const luz=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="${on?.22:.1}" fill="${on?"#ffa400":"#c9b48a"}" class="${on?"blink":""}"/>`;
+  const izq=f.luz==="izq"||f.luz==="ambas",der=f.luz==="der"||f.luz==="ambas";
+  const esp=(x,on)=>`<rect x="${x-.18}" y="-2.65" width=".36" height=".2" rx=".05" fill="${on?"#22d3ee":"#222"}" stroke="${on?"#fff":"none"}" stroke-width=".05"/>`;
+  const manija=a=>[-.9,.9].map(x=>`<rect x="${x-.07}" y="${-a-.18}" width=".14" height=".36" fill="#fff"/>`).join("");
+  /* rótulo MIRO: junto al cono; si hay objetivo rotulado, se aparta para no taparlo (desplazamiento en pantalla) */
+  const apartar=fin&&f.lg,hw=mundo(pose,[hx,OJO_Y]);
+  const mp=apartar?[hw[0]+f.lg[0],-hw[1]+f.lg[1]]:[mundo(pose,[hx+Math.sin(gr)*2.2,OJO_Y+Math.cos(gr)*2.2])[0],-mundo(pose,[hx+Math.sin(gr)*2.2,OJO_Y+Math.cos(gr)*2.2])[1]];
+  return`<g transform="translate(${r} ${-u}) rotate(${t/RAD})">
+   ${rueda(-.86,0,0)}${rueda(.86,0,0)}${rueda(-.86,2.6,f.vol*32)}${rueda(.86,2.6,f.vol*32)}
+   <rect x="-.9" y="-3.5" width="1.8" height="4.4" rx=".42" fill="var(--car)" fill-opacity=".88" stroke="#fff" stroke-width=".07"/>
+   <path d="M-.72 -2.65Q0 -2.95 .72 -2.65L.66 -2.35H-.66Z" fill="#cfe8ff"/><rect x="-.65" y="-.3" width="1.3" height=".42" rx=".1" fill="#cfe8ff"/>
+   ${esp(-1.06,f.esp.includes("izq"))}${esp(1.06,f.esp.includes("der"))}${manija(1.7)}${manija(.7)}
+   <circle id="timon" cx="-.35" cy="-2.1" r=".27" fill="none" stroke="#111" stroke-width=".1"/>
+   <g transform="translate(${hx} ${-OJO_Y}) rotate(${g})"><path d="M0 0L-.85 -1.8Q0 -2.15 .85 -1.8Z" fill="#ffe14d" opacity=".4"/><circle id="cabeza" r=".28" fill="#ffd1a6" stroke="#111" stroke-width=".05"/><circle cy="-.24" r=".08" fill="#111"/></g>
+   ${luz(-.72,-3.38,izq)}${luz(-.72,.78,izq)}${luz(.72,-3.38,der)}${luz(.72,.78,der)}
+   ${f.dir<0?'<rect x="-.35" y=".82" width=".7" height=".13" fill="#fff"/>':""}
+  </g>${rotulo(mp[0],mp[1]+.15,"MIRO","#ffe14d")}`;
+}
+function visual(pose,f){
+  if(!f.obj)return"";
+  const eye=mundo(pose,[-.35,OJO_Y]),o=f.obj;
+  let s=`<path d="M${eye[0]} ${-eye[1]}L${o[0]} ${-o[1]}" stroke="#ffe14d" stroke-width=".09" stroke-dasharray=".25 .15"/><circle cx="${o[0]}" cy="${-o[1]}" r=".55" fill="none" stroke="#ffe14d" stroke-width=".16"/>`;
+  s+=rotulo(o[0]+f.lp[0],-o[1]+f.lp[1],"PALITO","#ffe14d");
+  if(f.manija){const m=mundo(pose,f.manija);s+=`<circle cx="${m[0]}" cy="${-m[1]}" r=".36" fill="none" stroke="#22d3ee" stroke-width=".15"/>`+rotulo(m[0]+f.lm[0],-m[1]+f.lm[1],"MANIJA","#22d3ee")}
+  return s;
+}
+const volante=`<svg viewBox="-30 -30 60 60" id="vol" aria-hidden="true"><circle r="25" fill="none" stroke="currentColor" stroke-width="6"/><circle r="6" fill="currentColor"/><path d="M-25 0H25M0 0V25" stroke="currentColor" stroke-width="5"/><circle cy="-25" r="5" fill="#ffa400"/></svg>`;
+let manAct="parin",faseAct=0,adivina=store.get("rb.adivina",false)===true,revelado=false;
+function vistaManiobras(arg,arg2){
+  if(tiene(MAN,arg)&&arg!==manAct){manAct=arg;faseAct=0;revelado=false}
+  const n2=Number(arg2);
+  if(arg2!==undefined&&Number.isInteger(n2)){const v=Math.max(0,Math.min(MAN[manAct].fases.length-1,n2));if(v!==faseAct)revelado=false;faseAct=v}
+  const m=MAN[manAct],P=poses(m),[x0,u0,x1,u1]=m.view,f=m.fases[faseAct],ult=m.fases.length-1;
+  const p=f.ref?punto(f.ref):null,oculto=adivina&&!revelado;
+  const volTxt=f.vt||(f.vol>0?"TODO DERECHA →":f.vol<0?"← TODO IZQUIERDA":"RECTO");
+  let reg;
+  if(oculto)reg=`<div class="regla"><b>Paso ${faseAct+1}: ¿qué VES y qué HACES?</b> <span class="small">Dilo en voz alta.</span><button class="btn" id="rev">Ver respuesta</button></div>`;
+  else{
+    const hago=f.hago?`<div class="l"><i>HAGO</i><span>${f.hago}</span></div>`:"";
+    const hasta=p&&lleno(p)?`<small>${f.d?"Hasta ver":"Aquí"} · ${esc(p.n)}</small>${regla(p)}`:"";
+    reg=`<div class="regla">${hago}${hasta||(f.hago?"":`<small>${f.t}</small>${p?regla(p):""}`)}</div>`;
+  }
+  app.innerHTML=`<div class="seg">${Object.entries(MAN).map(([k,v])=>`<button data-m="${k}" class="${k===manAct?"on":""}">${v.c}</button>`).join("")}</div>
+  <label class="chk"><input type="checkbox" id="adiv" ${adivina?"checked":""}> Adivina primero</label>
+  <div class="man">
+  <div class="m-regla">${oculto?"":`<h1>${faseAct+1}/${m.fases.length} · ${f.t}</h1>`}${reg}</div>
+  <div class="m-esc"><div class="scene"><svg viewBox="${x0} ${-u1} ${x1-x0} ${u1-u0}" role="img" aria-label="${m.c}, vista desde arriba">${fondo(manAct)}<g id="rastro"></g><g id="coche"></g><g id="vis"></g></svg></div>
+   <input type="range" id="slide" min="0" max="100" value="0" aria-label="Avance del movimiento">
+   <div class="row"><button class="btn sec" id="fa" style="margin-top:0">Atrás</button><button class="btn" id="play" style="margin-top:0">▶ Mover</button><button class="btn sec" id="fs" style="margin-top:0">Siguiente</button></div></div>
+  <div class="m-resto">${oculto?"":`<div class="dash"><div class="wheel">${volante}<span>${volTxt}</span></div><div class="tiles">
+   <div><small>Marcha</small>${f.dir>0?"D (adelante)":f.dir<0?"R (reversa)":"Detenido"}</div>
+   <div class="${f.luz==="no"?"":"lit"}"><small>Luces</small>${{no:"Apagadas",izq:"Direccional izq.",der:"Direccional der.",ambas:"Intermitentes"}[f.luz]}</div>
+   <div><small>Miro</small>${f.mira}</div></div></div>
+  ${f.ojo?`<div class="nota ojo">${OJO} ${f.ojo} Tocarlos es eliminatorio según guías.</div>`:""}
+  <details><summary>Detalles</summary>
+   <p>Espejos (sugerido): ${f.esp.length?f.esp.map(e=>e==="izq"?"izquierdo":"derecho").join(" y "):"—"}.</p>
+   ${f.nota?`<p>${f.nota}</p>`:""}${p&&p.mas?`<p class="pre">${esc(p.mas)}</p>`:""}<p class="mut">${m.nota}</p>
+   <p class="mut">Cono amarillo: hacia dónde miras. Celeste: espejo y manija objetivo. Círculos blancos: palitos o piezas. Sin escala; dónde cae la referencia en el dibujo es una interpretación.</p>
+   ${p?`<button class="link" id="edit">Editar este punto</button>`:""}</details>`}</div>
+  </div>`;
+  const pintar=k=>{
+    const pose=avanzar(P[faseAct],f,k),fin=k>=1||!f.d;
+    $("#coche").innerHTML=autoSVG(pose,f,fin);
+    $("#vis").innerHTML=fin&&!oculto?visual(pose,f):"";
+    $("#slide").value=Math.round(k*100);
+  };
+  let tr="";for(let j=0;j<=24;j++){const q=avanzar(P[faseAct],f,j/24),c=mundo(q,[0,1.3]);tr+=(j?"L":"M")+c[0].toFixed(2)+" "+(-c[1]).toFixed(2)}
+  $("#rastro").innerHTML=f.d&&!oculto?`<path d="${tr}" fill="none" stroke="#fff" stroke-width=".08" stroke-dasharray=".15 .2" opacity=".7"/>`:"";
+  const fin=!oculto&&location.hash.endsWith("/fin");
+  pintar(oculto?0:f.d?(fin?1:0):1);
+  if(oculto){
+    $("#coche").innerHTML=autoSVG(P[faseAct],{...f,g:0,gf:undefined,vol:0,luz:"no",esp:[],fuera:false,dir:0},false);
+    $("#rev").onclick=()=>{revelado=true;limpiar();vistaManiobras()};
+  }else{
+    $("#vol").style.transform=`rotate(${f.vol*140}deg)`;
+    if(p)$("#edit").onclick=()=>ruteo("puntos/"+p.m);
+  }
+  const parar=()=>{timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf)};
+  const mover=()=>{parar();animar(Math.max(900,f.d*650),pintar)};
+  $("#play").onclick=mover;
+  $("#play").disabled=$("#slide").disabled=!f.d||oculto;
+  $("#slide").onpointerdown=parar;
+  $("#slide").oninput=e=>{parar();pintar(e.target.value/100)};
+  $("#adiv").onchange=e=>{adivina=e.target.checked;revelado=false;store.set("rb.adivina",adivina);limpiar();vistaManiobras()};
+  $("#fa").disabled=!faseAct;
+  $("#fs").disabled=faseAct===ult;
+  const ir=d=>{faseAct+=d;revelado=false;limpiar();vistaManiobras()};
+  $("#fa").onclick=()=>ir(-1);
+  $("#fs").onclick=()=>ir(1);
+  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>ruteo("maniobras/"+b.dataset.m+"/0"));
+  if(f.d&&!fin&&!oculto)timers.push(setTimeout(mover,500));
 }
 
-document.getElementById('homeBtn').onclick=()=>{if(run&&run.i>0&&!confirm('¿Salir? Lo que ya respondiste queda guardado.'))return;home();};
-home();
+/* ---------- puntos: memorizar y editar ---------- */
+let pMan="par",editando=null,flash=null;
+const borrador=()=>{const v=store.get(BKEY,{});return esObj(v)?v:{}};
+let borradores=borrador();
+const guardaBorrador=()=>store.set(BKEY,borradores);
+const bor=k=>esObj(borradores[k])?borradores[k]:null;
+function vistaPuntos(arg){
+  if((arg==="par"||arg==="diag")&&arg!==pMan){pMan=arg;flash=null}
+  if(flash){tarjeta();return}
+  const lista=puntos().filter(p=>p.m===pMan),nuevo=bor("nuevo-"+pMan)||{};
+  app.innerHTML=`<h1>Tus puntos: veo y hago</h1>
+  <p class="small mut">Valen para tu auto y tu estatura. Se guardan en este navegador.</p>
+  <div class="seg"><button data-p="par" class="${pMan==="par"?"on":""}">Paralelo</button><button data-p="diag" class="${pMan==="diag"?"on":""}">Diagonal</button></div>
+  <button class="btn" id="rep">Memorizar: preguntarme uno por uno</button><p class="small" id="aviso" role="status"></p>
+  ${lista.map(p=>{
+    const ed=editando===p.id,b=bor(p.id);
+    return `<section class="card pt" id="c-${p.id}">${chip(p.src)}${p.editado?' <span class="small mut">editado</span>':""}<h2 style="margin:4px 0 0">${esc(p.n)}</h2>
+    ${ed?`<label for="e1">VEO</label><textarea id="e1" maxlength="300">${esc(b?txt(b.veo):p.veo)}</textarea><label for="e2">HAGO</label><textarea id="e2" maxlength="300">${esc(b?txt(b.hago):p.hago)}</textarea><div class="row"><button class="btn" id="ok">Guardar</button><button class="btn sec" id="no">Cancelar</button></div><p class="small" id="emsg" role="status"></p>`
+    :`<div class="regla">${regla(p)}</div>${mas(p)}${b?'<p class="small">Hay un borrador sin guardar.</p>':""}<button class="link" data-ed="${p.id}">${lleno(p)?"Editar":"Anotar el mío"}</button>${p.extra?`<button class="link" data-del="${p.id}">Borrar</button>`:p.editado?`<button class="link" data-del="${p.id}">Volver al original</button>`:""}`}</section>`}).join("")}
+  <details class="card" ${nuevo.n||nuevo.veo||nuevo.hago?"open":""}><summary>Añadir otro punto</summary><label for="n0">MOMENTO</label><textarea id="n0" maxlength="80" style="min-height:44px">${esc(txt(nuevo.n))}</textarea><label for="n1">VEO</label><textarea id="n1" maxlength="300">${esc(txt(nuevo.veo))}</textarea><label for="n2">HAGO</label><textarea id="n2" maxlength="300">${esc(txt(nuevo.hago))}</textarea><button class="btn sec" id="add">Añadir</button><p class="small" id="msg" role="status"></p></details>`;
+  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{editando=null;ruteo("puntos/"+b.dataset.p)});
+  app.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{editando=b.dataset.ed;vistaPuntos();$("#c-"+editando).scrollIntoView({block:"nearest"})});
+  app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!confirm("¿Seguro? Se pierde lo escrito en este punto."))return;const g=guardados();delete g[b.dataset.del];if(store.set(PKEY,g)){delete borradores[b.dataset.del];guardaBorrador()}vistaPuntos()});
+  if(editando&&$("#ok")){
+    const id=editando;
+    $("#e1").oninput=$("#e2").oninput=()=>{borradores[id]={veo:$("#e1").value,hago:$("#e2").value};guardaBorrador()};
+    $("#ok").onclick=()=>{
+      const g=guardados();g[id]={...g[id],veo:txt($("#e1").value.trim()),hago:txt($("#e2").value.trim())};
+      if(!store.set(PKEY,g)){$("#emsg").textContent="No se pudo guardar en este navegador. Tu texto sigue aquí: cópialo.";return}
+      delete borradores[id];guardaBorrador();editando=null;vistaPuntos();
+    };
+    $("#no").onclick=()=>{delete borradores[id];guardaBorrador();editando=null;vistaPuntos()};
+  }
+  const k="nuevo-"+pMan;
+  ["#n0","#n1","#n2"].forEach(s=>$(s).oninput=()=>{borradores[k]={n:$("#n0").value,veo:$("#n1").value,hago:$("#n2").value};guardaBorrador()});
+  $("#add").onclick=()=>{
+    const[n,veo,hago]=["#n0","#n1","#n2"].map(s=>$(s).value.trim());
+    if(!n||!(veo||hago)){$("#msg").textContent="Escribe el momento y qué veo o qué hago.";return}
+    const g=guardados();g["x"+Date.now()]={m:pMan,n,veo,hago};
+    if(!store.set(PKEY,g)){$("#msg").textContent="No se pudo guardar. Tu texto sigue aquí.";return}
+    delete borradores[k];guardaBorrador();vistaPuntos();
+  };
+  $("#rep").onclick=()=>{
+    const l=puntos().filter(p=>p.m===pMan&&lleno(p)).map(p=>p.id);
+    if(!l.length){$("#aviso").textContent="Todavía no hay puntos con texto en esta maniobra. Anota alguno primero.";return}
+    flash={l,i:0,mal:[]};tarjeta();
+  };
+}
+function tarjeta(){
+  const{l,i,mal}=flash;
+  bloquear();scrollTo(0,0);
+  if(i>=l.length){
+    app.innerHTML=`<h1>${mal.length?`Repasa ${mal.length}`:"Los dijiste todos"}</h1><div class="card">${mal.length?mal.map(id=>{const p=punto(id);return p?`<p><b>${esc(p.n)}</b></p><div class="regla">${regla(p)}</div>`:""}).join(""):"<p>Repítelo mañana sin mirar.</p>"}</div>
+    ${mal.length?'<button class="btn" id="otra">Repetir los fallados</button>':""}<button class="btn sec" id="volver">Volver</button>`;
+    if(mal.length)$("#otra").onclick=()=>{flash={l:mal,i:0,mal:[]};tarjeta()};
+    $("#volver").onclick=()=>{flash=null;vistaPuntos()};return;
+  }
+  const p=punto(l[i]);
+  if(!p){flash.i++;tarjeta();return}
+  app.innerHTML=`<h1>Punto ${i+1} de ${l.length}</h1><div class="card"><h2>${esc(nombre(p))}</h2><p>Di en voz alta: <b>qué ves</b> y <b>qué haces</b>.</p><div id="resp"></div><button class="btn" id="ver">Mostrar</button></div><button class="btn sec" id="volver">Salir</button>`;
+  $("#volver").onclick=()=>{flash=null;vistaPuntos()};
+  $("#ver").onclick=()=>{bloquear();$("#ver").remove();$("#resp").innerHTML=`<div class="regla">${regla(p)}</div><div class="row"><button class="btn" id="si">Lo sabía</button><button class="btn sec" id="mal">Fallé</button></div>`;
+    const fin=bien=>{anotar(p.id,bien);if(!bien)mal.push(p.id);flash.i++;tarjeta()};
+    $("#si").onclick=()=>fin(true);$("#mal").onclick=()=>fin(false)};
+}
+
+/* ---------- examen ----------
+   antes: pares [i,j] de índices de o: i debe ir antes que j. Solo donde el orden está confirmado o dictado;
+   lo demás se califica como conjunto. */
+const O=(id,st,t,s,o,x,extra={})=>({id,tipo:"orden",st,t,s,o,x,antes:[],...extra});
+const accion=id=>{const p=punto(id);return `${p.n} → ${lleno(p)?p.hago||p.veo:"(sin anotar)"}`};
+const qDePunto=p=>({id:p.id,tipo:"punto",st:p.st,t:nombre(p)});
+function banco(){
+  const con=st=>puntos().filter(p=>p.st===st&&lleno(p)).map(qDePunto);
+  return [
+  O("cab",0,"Antes de salir","Subes al auto automático.",["Cerrar la puerta","Ajustar asiento y 3 espejos","Ponerte el cinturón","Freno pisado, palanca en P y encender","Luces bajas"],["Meter D antes del cinturón"],{tag:"guia"}),
+  O("sal",1,"Salida","Te dan la orden de partir.",["Direccional izquierda","Mirar el espejo y sacar la cabeza","Meter D y soltar el freno de mano","Avanzar sin demorarte"],["Avanzar y poner la direccional en el camino","Revisar solo con los ojos, sin mover la cabeza"],{antes:[[0,3],[1,3]],tag:"guia",f:"dir"}),
+  {id:"rec",tipo:"una",st:2,t:"Recta",s:"Pista libre y semáforo en verde.",o:"Avanzar fluido, cerca de 25-30 km/h",x:["Ir a paso de persona para no equivocarte","Acelerar bien por encima de 30 km/h"],tag:"guia",f:"lento",n:"Confirmado: ir muy lento descuenta. La cifra es de una guía."},
+  {id:"voz1",tipo:"voz",st:3,t:"Orden del instructor",tag:"tu"},
+  {id:"pare",tipo:"una",st:3,t:"El PARE al estacionar",s:"Hay un PARE ligado al momento de estacionar.",o:"Detenerme por completo",x:["Pasarlo despacio","Ignorarlo porque ya voy a estacionar"],tag:"tu",n:"Ubicación por confirmar; quizá sea el PARE final."},
+  O("par",3,"Paralelo: la maniobra","Auto en carril. Elige y ordena.",[accion("p1"),accion("p2"),accion("p3"),"Esperar al instructor"],["Retroceder sin intermitentes","TODO IZQUIERDA apenas meto R"],{antes:[[0,1],[1,2],[2,3]],tag:"ref"}),
+  ...con(3),
+  {id:"mir",tipo:"una",st:3,t:"Mirada en reversa",s:"Retrocedes buscando la Ref 2. ¿Dónde miras?",o:"Atrás, hacia la izquierda",x:["Solo al capó","Al tablero"],tag:"ref",n:"Para la Ref 3 va un vistazo al frente (timón): por confirmar con el instructor."},
+  O("sp",4,"Paralelo: salir","Ya estacionaste y te indican salir.",["Direccional (izquierda según guías)","Sacar la cabeza unos 5 s","Salir sin tocar los palitos"],["Salir y después poner la direccional","Mirar solo por el espejo"],{antes:[[0,2],[1,2]],tag:"tu",f:"dir"}),
+  ...con(4),
+  {id:"h1",tipo:"aguanta",st:4,t:"Cabeza afuera",s:"Mantén apretado mientras miras. Cuenta tú y suelta a los 5 segundos.",h:5,max:7.5,tag:"tu",f:"cab"},
+  O("ova",5,"Óvalo","Llegas al óvalo.",["Reducir y mirar","Ceder el paso a quien está dentro","Entrar con direccional izquierda","Salir con direccional derecha"],["Entrar primero porque llegaste rápido","Salir sin direccional"],{tag:"guia"}),
+  {id:"sem",tipo:"una",st:6,t:"Semáforo en ámbar",s:"Cambia a ámbar y aún no llegas a la línea.",o:"Detenerme antes de la línea",x:["Acelerar para pasar","Frenar encima de la línea"],tag:"guia"},
+  {id:"voz2",tipo:"voz",st:7,t:"Orden del instructor",tag:"tu"},
+  O("di",7,"Diagonal: entrar","Te indicaron dónde estacionar.",["Direccional hacia el cajón","Bajar a menos de 10 km/h",accion("d1"),"Entrar de frente, centrado, y parar"],["Entrar en retroceso","Seguir aunque vea que voy a tocar la pieza"],{tag:"guia",f:"pieza",n:"Tocar piezas: eliminatorio según guías."}),
+  ...con(7),
+  {id:"pz",tipo:"una",st:8,t:"La pieza blanca",s:"Retrocediendo, dudas si vas a tocar una pieza.",o:"Frenar y mirar antes de seguir",x:["Seguir y confiar","Mirar el tablero y calcular de memoria"],tag:"ej",f:"pieza",n:"Tocarla es eliminatorio según guías."},
+  O("ds",8,"Diagonal: salir","Toca salir retrocediendo.",["Encender intermitentes","Meter R","Retroceder despacio mirando atrás","Apagar intermitentes","Direccional derecha","Meter D y avanzar"],["Avanzar con las intermitentes puestas","Retroceder mirando solo los espejos","Direccional izquierda para avanzar"],{antes:[[0,1],[1,2],[2,3],[3,5],[4,5]],tag:"tu",f:"cab"}),
+  ...con(8),
+  {id:"h2",tipo:"aguanta",st:9,t:"Ciclovía roja",s:"Frenaste antes de la franja. Mantén apretado y suelta a los 3 segundos.",h:3,max:6,tag:"guia"},
+  {id:"h3",tipo:"aguanta",st:10,t:"PARE final",s:"Frenaste antes de la línea. Mantén apretado y suelta a los 5 segundos.",h:5,max:8,tag:"guia"}
+  ];
+}
+function colaFallos(){
+  const b=banco(),ids=Object.keys(fallos());
+  return ids.map(id=>b.find(q=>q.id===id)||(lleno(punto(id))?qDePunto(punto(id)):null)).filter(Boolean);
+}
+let ex=null,enMenu=true,usaVoz=store.get("rb.voz",true)!==false;
+const hayVoz=()=>"speechSynthesis"in window&&"SpeechSynthesisUtterance"in window;
+function hablar(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-PE";const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("es"));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}}
+const empezar=(cola,modo)=>{ex={cola:cola.slice(),i:0,mal:[],modo};pregunta()};
+function vistaExamen(){
+  enMenu=true;ex=null;bloquear();
+  const m=store.get("rb.mejor",null),best=Number.isInteger(m)&&m>=0&&m<1000?m:null,n=colaFallos().length;
+  app.innerHTML=`<h1>Modo examen</h1><div class="card"><p>Ruta B completa: acciones con trampas, segundos, orden hablada y tus puntos.</p><p class="small mut">No da puntaje: no se conoce la tabla oficial de este circuito.</p>
+  ${best!==null?`<p>Mejor ruta completa: <b>${best} fallos</b></p>`:""}
+  <label class="chk"><input type="checkbox" id="voz" ${usaVoz&&hayVoz()?"checked":""} ${hayVoz()?"":"disabled"}> Orden del instructor en voz alta</label>
+  <button class="btn" id="go">Empezar la ruta completa</button>
+  <button class="btn sec" id="gor" ${n?"":"disabled"}>Repasar mis fallos (${n})</button>
+  <button class="btn sec" id="gof">Solo los puntos OJO</button></div>`;
+  $("#voz").onchange=e=>{usaVoz=e.target.checked;store.set("rb.voz",usaVoz)};
+  $("#go").onclick=()=>empezar(banco(),"completo");
+  $("#gor").onclick=()=>empezar(colaFallos(),"repaso");
+  $("#gof").onclick=()=>empezar(banco().filter(q=>q.f),"ojo");
+  scrollTo(0,0);
+}
+function pregunta(){
+  limpiar();enMenu=false;
+  if(ex.i>=ex.cola.length)return resultado();
+  const q=ex.cola[ex.i];bloquear();
+  app.innerHTML=`<div class="bar"><i style="width:${ex.i/ex.cola.length*100}%"></i></div>
+  <div class="card"><div class="small mut">${ex.i+1} de ${ex.cola.length} · ${EST[q.st].n}</div><h1>${esc(q.t)}</h1>${q.s?`<p>${q.s}</p>`:""}<div id="z"></div></div>
+  <button class="btn sec" id="salir">Salir del examen</button>`;
+  $("#salir").onclick=()=>{if(!confirm("¿Salir del examen? Se pierde este intento."))return;limpiar();vistaExamen()};
+  ({orden:qOrden,una:qOrden,aguanta:qAguanta,voz:qVoz,punto:qPunto})[q.tipo](q,$("#z"));
+  scrollTo(0,0);
+}
+function cerrar(q,z,bien,msg,detalle){
+  anotar(q.id,bien);
+  if(!bien)ex.mal.push({q,msg,detalle});
+  /* en repaso, la pregunta vuelve hasta lograr 2 aciertos seguidos */
+  if(ex.modo==="repaso"&&tiene(fallos(),q.id))ex.cola.push(q);
+  bloquear();
+  z.insertAdjacentHTML("beforeend",`<div class="res ${bien?"":"no"}" role="status"><b>${bien?"✓":"✗"} ${msg}</b> ${q.tag?chip(q.tag):""}${bien?"":detalle||""}${q.n?`<p class="small">${q.n}</p>`:""}${!bien&&q.f?`<p class="small">${OJO} ${CLAVES[q.f]}</p>`:""}</div>
+   <button class="btn" id="seguir">Siguiente</button>`);
+  $("#seguir").onclick=()=>{ex.i++;pregunta()};
+  $("#seguir").scrollIntoView({block:"nearest"});
+}
+function qOrden(q,z){
+  const una=q.tipo==="una",buenas=una?[q.o]:q.o,antes=q.antes||[],sel=[];
+  const todas=buenas.concat(q.x),ops=mezcla(todas.map((_,k)=>k));
+  z.innerHTML=`<p class="small mut">${una?"Elige una.":antes.length?"Marca todas las correctas, en orden. Hay trampas.":"Marca todas las correctas (aquí el orden no cuenta). Hay trampas."}</p>${ops.map(k=>`<button class="opt" data-k="${k}" aria-pressed="false"><b></b><span>${esc(todas[k])}<em></em></span></button>`).join("")}<button class="btn" id="rev" disabled>Revisar</button>`;
+  const bs=[...z.querySelectorAll(".opt")];
+  bs.forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k,j=sel.indexOf(k);
+    if(j>=0)sel.splice(j,1);else{if(una)sel.length=0;sel.push(k)}
+    bs.forEach(x=>{const n=sel.indexOf(+x.dataset.k);x.classList.toggle("on",n>=0);x.setAttribute("aria-pressed",n>=0);x.querySelector("b").textContent=n>=0?n+1:""});
+    $("#rev").disabled=!sel.length;
+  });
+  $("#rev").onclick=()=>{
+    const pos=k=>sel.indexOf(k);
+    const rotas=antes.filter(([i,j])=>pos(i)>=0&&pos(j)>=0&&pos(i)>pos(j));
+    const trampa=sel.some(k=>k>=buenas.length),faltan=buenas.some((_,k)=>pos(k)<0);
+    const bien=!trampa&&!faltan&&!rotas.length;
+    bs.forEach(b=>{
+      const k=+b.dataset.k,es=k<buenas.length,marcada=pos(k)>=0,mal=rotas.find(([i,j])=>j===k);
+      let cls="",nota="";
+      if(es&&marcada&&!mal){cls="v";nota="✓ Bien"}
+      else if(es&&marcada){cls="m";nota=`✗ Va después de: ${buenas[mal[0]]}`}
+      else if(es){cls="m";nota="✗ Faltó marcarla"}
+      else if(marcada){cls="m";nota="✗ Trampa"}
+      else{cls="v";nota="✓ Bien no marcarla"}
+      b.classList.remove("on");b.classList.add(cls);b.querySelector("em").textContent=nota;b.disabled=true;
+    });
+    $("#rev").remove();
+    const msg=bien?"Correcto":trampa?"Marcaste una trampa":faltan?"Faltaron pasos":"Orden equivocado";
+    cerrar(q,z,bien,msg,`<${antes.length?"ol":"ul"}>${buenas.map(t=>`<li>${esc(t)}</li>`).join("")}</${antes.length?"ol":"ul"}>`);
+  };
+}
+function qAguanta(q,z){
+  z.innerHTML=`<button class="hold" id="h">Mantén apretado</button><p class="small mut" id="hmsg" role="status" style="text-align:center"></p>`;
+  const b=$("#h"),aviso=$("#hmsg");let quien=null,t0=0;
+  const reset=m=>{quien=null;b.classList.remove("on");if(!b.disabled){b.textContent="Mantén apretado";aviso.textContent=m||""}};
+  const ini=id=>{if(quien!==null||b.disabled)return false;quien=id;t0=performance.now();b.classList.add("on");b.textContent="Contando…";aviso.textContent="";return true};
+  const fin=id=>{
+    if(quien!==id||b.disabled)return;
+    const s=(performance.now()-t0)/1000;
+    if(s<.5){reset("Toque muy corto: mantén el dedo apretado.");return}
+    quien=null;b.disabled=true;b.classList.remove("on");b.textContent=s.toFixed(1)+" s";soltarHold=null;
+    const bien=s>=q.h-.3&&s<=q.max;
+    cerrar(q,z,bien,bien?"Bien contado":s<q.h?`Muy corto: eran ${q.h} s`:`Muy largo: eran ${q.h} s`,`<p>Cuenta «mil uno, mil dos…» hasta ${q.h}.</p>`);
+  };
+  b.onpointerdown=e=>{e.preventDefault();if(ini(e.pointerId))try{b.setPointerCapture(e.pointerId)}catch{}};
+  b.onpointerup=e=>fin(e.pointerId);
+  b.onpointercancel=e=>{if(e.pointerId===quien)reset("Se interrumpió. Inténtalo de nuevo.")};
+  b.onkeydown=e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();ini("k")}};
+  b.onkeyup=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();fin("k")}};
+  b.oncontextmenu=e=>e.preventDefault();
+  soltarHold=()=>{if(quien!==null)reset()};
+}
+function qVoz(q,z){
+  const colores=["rojo","blanco","gris","azul","negro","verde"];
+  const sol={num:1+Math.floor(Math.random()*9),color:azar(colores)};
+  const frase=`Número ${sol.num}, color ${sol.color}.`;
+  const voz=usaVoz&&hayVoz(),resp={};
+  const grupo=(k,titulo,vals)=>`<label>${titulo}</label><div class="grid" data-g="${k}">${vals.map(v=>`<button data-v="${v}">${v}</button>`).join("")}</div>`;
+  z.innerHTML=`<p>${voz?"Escucha":"Lee"} y memoriza.</p><div class="nota" id="frase" ${voz?"hidden":""}><b>«${frase}»</b></div>
+  ${voz?'<button class="btn sec" id="oir">▶ Escuchar la orden</button><button class="link" id="leer">No oigo: ver el texto</button>':""}
+  <button class="btn" id="ya">Ya la tengo, responder</button><div id="r" hidden>${grupo("num","NÚMERO",[1,2,3,4,5,6,7,8,9])}${grupo("color","COLOR",colores)}<button class="btn" id="rev" disabled>Revisar</button></div>
+  <details><summary>Detalles</summary><p>La frase es de práctica. Confirmado: el instructor dice un número y un color, y hay que estacionar donde indique. A qué se refieren: por confirmar.</p></details>`;
+  if(voz){$("#oir").onclick=()=>hablar(frase);$("#leer").onclick=()=>$("#frase").hidden=false;hablar(frase)}
+  $("#ya").onclick=()=>{bloquear();$("#frase").hidden=true;$("#r").hidden=false;["#ya","#oir","#leer"].forEach(s=>$(s)&&$(s).remove());try{speechSynthesis.cancel()}catch{}};
+  z.querySelectorAll("[data-g] button").forEach(b=>b.onclick=()=>{const g=b.parentElement;[...g.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");resp[g.dataset.g]=b.dataset.v;$("#rev").disabled=Object.keys(resp).length<2});
+  $("#rev").onclick=()=>{
+    const bien=resp.num==sol.num&&resp.color===sol.color;
+    z.querySelectorAll("[data-g] button").forEach(b=>{
+      const k=b.parentElement.dataset.g,v=b.dataset.v;
+      b.classList.remove("on");b.disabled=true;
+      if(v==sol[k])b.classList.add("v");else if(v===resp[k])b.classList.add("m");
+    });
+    $("#rev").remove();
+    cerrar(q,z,bien,bien?"Escuchaste bien":"No era eso",`<p>«${frase}»</p>`);
+  };
+}
+function qPunto(q,z){
+  const p=punto(q.id);
+  if(!lleno(p)){z.innerHTML='<p>Este punto ya no tiene texto.</p><button class="btn" id="seguir">Siguiente</button>';anotar(q.id,true);anotar(q.id,true);$("#seguir").onclick=()=>{ex.i++;pregunta()};return}
+  z.innerHTML=`<p>Di en voz alta qué ves y qué haces.</p><button class="btn" id="ver">Mostrar</button>`;
+  $("#ver").onclick=()=>{bloquear();$("#ver").remove();z.insertAdjacentHTML("beforeend",`<div class="regla">${regla(p)}</div><div class="row" id="dos"><button class="btn" id="si">Lo dije bien</button><button class="btn sec" id="mal">Fallé</button></div>`);
+    const fin=bien=>{$("#dos").remove();cerrar(q,z,bien,bien?"Bien":"A repasar","")};
+    $("#si").onclick=()=>fin(true);$("#mal").onclick=()=>fin(false);$("#dos").scrollIntoView({block:"nearest"})};
+}
+function resultado(){
+  const{mal,cola,modo}=ex,n=cola.length;
+  ex=null;bloquear();
+  if(modo==="completo"){const b=store.get("rb.mejor",null);if(!Number.isInteger(b)||mal.length<b)store.set("rb.mejor",mal.length)}
+  const unicos=[...new Map(mal.map(m=>[m.q.id,m])).values()],quedan=colaFallos().length;
+  app.innerHTML=`<h1>${modo==="repaso"?"Repaso terminado":unicos.length?`${unicos.length} de ${n} por corregir`:"Sin fallos"}</h1>
+  ${quedan?`<button class="btn" id="rf">Repasar mis fallos (${quedan})</button><p class="small mut">Cada uno sale de la lista con 2 aciertos seguidos.</p>`:'<div class="card"><p>No quedan fallos guardados.</p></div>'}
+  ${unicos.map(m=>`<div class="card"><div class="small mut">${EST[m.q.st].n}</div><b>${esc(m.q.t)}</b> ${m.q.f?OJO:""}<div class="res no"><b>${m.msg}</b>${m.q.tipo==="punto"&&punto(m.q.id)?`<div class="regla">${regla(punto(m.q.id))}</div>`:m.detalle||""}</div></div>`).join("")}
+  <button class="btn sec" id="rt">Menú del examen</button>`;
+  if(quedan)$("#rf").onclick=()=>empezar(colaFallos(),"repaso");
+  $("#rt").onclick=()=>vistaExamen();
+  scrollTo(0,0);
+}
+
+/* ---------- consejos de la gente ---------- */
+const F={
+ touring:["Foros Perú: «Examen de manejo», pág. 3","https://www.forosperu.net/temas/examen-de-manejo.243885/pagina-3"],
+ rutas:["Foros Perú: «Puntos a tomar a la hora del examen»","https://www.forosperu.net/temas/puntos-a-tomar-a-la-hora-del-examen-de-manejo-en-las-rutas.1098923/"],
+ sobre:["Foros Perú: «Sobre examen de manejo Touring»","https://www.forosperu.net/temas/sobre-examen-de-manejo-touring.473914/"],
+ tips:["Foros Perú: «Tips para estacionar auto»","https://www.forosperu.net/temas/tips-para-estacionar-auto.459062/"],
+ blog:["Blog Anibalismo, 2021","https://anibalismo.wordpress.com/2021/12/29/prueba-de-manejo-estacionamientos/"]
+};
+const GENTE={
+ "Paralelo":[
+  ["Detenerte cuando el palito delantero esté al centro del volante, girar a la derecha y avanzar. Se parece a la Ref 3.","blog","auto automático; no dice país ni circuito"],
+  ["Si te alineaste mal, no lo corrijas a mitad.","blog","no confirmado para Comas"],
+  ["Saca la cabeza y espera a que pase hasta el último auto detrás.","sobre","2013, Touring"],
+  ["Errores comunes: no sacar la cabeza al salir y pisar líneas.","touring","2012, Touring"],
+  ["Tras poner la direccional, cuenta con calma antes de avanzar.","rutas","2017"],
+  ["Como referencia, la ventanita triangular trasera.","tips","2013, consejo de calle"]],
+ "Diagonal":[
+  ["A un postulante, la referencia ajena «gira cuando el palo pase el espejo» le hizo chocar. Prueba las tuyas en tu auto.","sobre","2013, circuito alterno"],
+  ["No te detengas a mitad de la diagonal si no toca.","touring","2012, Touring; puede no valer en Comas"],
+  ["Queda alineado, con las ruedas rectas.","touring","2012, Touring"],
+  ["Al salir: luces de emergencia y mirar por la luna trasera.","blog","sus cajones estaban al otro lado"]],
+ "Cabeza y mirada":[
+  ["Gira bien la cabeza para que los inspectores vean que miras; no dependas del espejo.","rutas","2017"],
+  ["En reversa, fija la vista en tu punto: mirar a otro lado se anotaría como «no sabe dónde mirar».","rutas","2017"],
+  ["Opinión contraria: mira como te acomodes; contar 3 segundos sería un mito. Lo confirmado aquí son unos 5 s.","rutas","2017"]],
+ "Antes del examen":[
+  ["Practica varias veces en un circuito alterno.","rutas","2017"],
+  ["Las medidas de los circuitos alternos pueden no coincidir con el oficial.","sobre","2013"],
+  ["A un usuario le advertían en simulacros que iba muy lento.","sobre","2013"]]
+};
+const ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+function vistaGente(){
+  app.innerHTML=`<h1>Consejos de la gente</h1>
+  <div class="nota gente">Opiniones sin verificar, casi todas antiguas (2012-2017) y de OTRO circuito (Touring). No encontré relatos escritos sobre Comas ruta B.</div>
+  ${Object.entries(GENTE).map(([t,l])=>`<details class="card gcard"><summary>${t} (${l.length})</summary>${l.map(([x,f,c])=>`<p>${x}<br><span class="src">${c} · ${ext(F[f][1],F[f][0])}</span></p>`).join("")}</details>`).join("")}
+  <details class="card"><summary>Videos de ruta B (no vistos)</summary><p class="small mut">Solo conozco su título.</p>
+   <p>${ext("https://www.tiktok.com/@brevetedriverlima/video/7657949765832903957","TikTok: ruta B Comas, faltas comunes")}</p>
+   <p>${ext("https://www.tiktok.com/@brevetedriverlima/video/7635694358758509844","TikTok: ruta B, circuito oficial")}</p></details>
+  <details class="card"><summary>Guías privadas usadas</summary><p>${ext("https://www.brevete.net.pe/circuitos/circuito-vial-lima-norte-comas","brevete.net.pe: circuito Comas")}</p><p>${ext("https://www.brevete.net.pe/circuitos/circuito-vial-lima-norte-comas/simulador","brevete.net.pe: mapa y simulador")}</p><p>${ext("https://www.brevete.net.pe/blog/10-errores-mas-comunes-en-el-examen-de-manejo-comas-lima-norte","brevete.net.pe: 10 errores")}</p><p>${ext("https://github.com/datevid/brevete-peru-balotario-oficial-mtc/blob/main/circuitos-evaluacion/CIRCUITO_OFICIAL_COMAS_LIMA_NORTE.md","Repositorio de GitHub (no oficial)")}</p>
+  <p class="small mut">Se contradicen en la distancia al cajón (20-30 cm o 40-50 cm) y en el número de cajones diagonales.</p></details>`;
+}
+
+/* ---------- chuleta ---------- */
+function vistaChuleta(){
+  const c=(t,h)=>`<div class="card chu"><h2>${t}</h2>${h}</div>`;
+  const lista=m=>puntos().filter(p=>p.m===m&&lleno(p)).map(p=>`<div><b>${esc(p.n)}:</b> ${corta(p)}</div>`).join("");
+  app.innerHTML=`<h1 style="font-size:.98rem;margin:4px 0 0">Chuleta para la cola</h1>
+  ${c(`${OJO}`,`<span class="f">RITMO · CABEZA 5 s · DIRECCIONAL</span><div class="f">Tocar palitos o piezas: eliminatorio (guías)</div>`)}
+  ${c("Orden",`Salida → <b>PARALELO</b> → óvalo → vuelta → <b>DIAGONAL</b> → ciclovía → PARE`)}
+  ${c("Paralelo",`${lista("par")}<div>Salir: direccional (izq., guías) + cabeza ~5 s</div>`)}
+  ${c("Diagonal (de frente)",`${lista("diag")}<div>Salir en R. Antes de D: apaga y <b>direccional DERECHA</b></div>`)}
+  ${c("Siempre",`<div>Escucha número y color · en R: intermitentes y mirar atrás · no ir muy lento · PARE al estacionar (¿dónde? quizá el final)</div>`)}
+  ${c(`Guías ${chip("guia")}`,`<div>10 km/h: entrando a la diagonal y en curvas · ciclovía <b>3 s</b> · PARE final <b>5 s</b> · óvalo: ceder, izq. entro, der. salgo</div>`)}`;
+}
+
+/* ---------- navegación ---------- */
+const VISTAS={ruta:["Ruta","◎",vistaRuta],examen:["Examen","✓",vistaExamen],maniobras:["Maniobras","⇅",vistaManiobras],puntos:["Puntos","★",vistaPuntos],gente:["Gente","❝",vistaGente],chuleta:["Chuleta","≡",vistaChuleta]};
+$("#nav").innerHTML=Object.entries(VISTAS).map(([k,v])=>`<button data-v="${k}"><i aria-hidden="true">${v[1]}</i>${v[0]}</button>`).join("");
+$("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>ruteo(b.dataset.v));
+let actual=null,examenGuardado=null;
+function pintarRuta(){
+  limpiar();
+  const[v,a,b]=location.hash.slice(1).split("/");
+  const k=tiene(VISTAS,v)?v:"ruta";
+  $("#nav").querySelectorAll("button").forEach(x=>x.dataset.v===k?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
+  /* el examen (pregunta, corrección o resultado) se aparta entero y vuelve tal cual */
+  if(actual==="examen"&&k!=="examen"&&!enMenu){const fr=document.createDocumentFragment();fr.append(...app.childNodes);examenGuardado={fr,y:scrollY}}
+  const previo=actual;actual=k;
+  if(k==="examen"){
+    if(examenGuardado){app.replaceChildren(examenGuardado.fr);scrollTo(0,examenGuardado.y);examenGuardado=null;return}
+    if(previo==="examen"&&!enMenu)return;
+  }
+  scrollTo(0,0);
+  VISTAS[k][2](a,b);
+}
+function ruteo(h){if(location.hash==="#"+h)pintarRuta();else location.hash=h}
+addEventListener("hashchange",pintarRuta);
+pintarRuta();
 </script>
 </body>
 </html>
