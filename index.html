@@ -75,8 +75,20 @@ h2{font-size:1.08rem;margin:0 0 10px}
 @media (prefers-color-scheme:dark){.tag{color:color-mix(in srgb,var(--c) 55%,white)}}
 .q{font-size:1.18rem;font-weight:700;line-height:1.35;margin:10px 0 4px;letter-spacing:-.01em}
 .fig{display:flex;justify-content:center;margin:12px 0 4px}
-.fig svg{width:auto;height:118px;max-width:100%}
-.fig.wide svg{height:132px}
+.fig svg{display:block;width:100%;height:auto;max-width:124px}
+.fig svg.sq{max-width:190px}
+.fig svg.w{max-width:360px}
+.fig svg.tl{max-width:50px}
+svg .tx{fill:var(--ink)} svg .tm{fill:var(--mut)} svg .lo{fill:var(--line)} svg .hl{fill:var(--pri)}
+svg .hls{stroke:var(--pri)} svg .lns{stroke:var(--mut)} svg .bgp{fill:var(--soft)}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+.growx{transform-box:fill-box;transform-origin:0 50%;animation:growx .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes growx{from{transform:scaleX(0)}to{transform:none}}
+.tico{display:inline-flex;width:22px;height:22px;flex:none;color:var(--c)}
+.tico svg{width:22px;height:22px}
+.tag .tico,.tag .tico svg{width:16px;height:16px;color:inherit}
+@media (prefers-color-scheme:dark){.topic .tico{color:color-mix(in srgb,var(--c) 60%,white)}}
 .opts{margin-top:10px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;margin-top:10px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:1rem;transition:transform .12s ease,border-color .15s,background .2s}
 .opt:hover:not([disabled]){border-color:var(--pri)}
@@ -140,6 +152,8 @@ details.rev p{margin:8px 0 0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+.fb .fig{margin:12px -6px 4px}
+@media (max-width:400px){.wrap{padding-left:10px;padding-right:10px}.card{padding:16px 14px}.fb .bd{padding:4px 12px 12px}}
 @media (min-width:640px){.q{font-size:1.28rem}.fig svg{height:140px}}
 </style>
 </head>
@@ -169,11 +183,54 @@ const SVG={
   sem:(s)=>{const d='#3b3f4a';const r=s==='red'||s==='redblink'?'#ef2b2b':d, a=s==='amber'||s==='amberblink'?'#ffb000':d, g=s==='green'?'#22c55e':d;
     const bl=(x)=>s.endsWith('blink')&&s.startsWith(x)?' class="blink"':'';
     const arrow=s==='arrow'?`<circle cx="30" cy="126" r="15" fill="${d}"/><path d="M19 126 H39 M31 117 L40 126 L31 135" stroke="#22c55e" stroke-width="5" fill="none"/>`:`<circle cx="30" cy="126" r="15" fill="${g}"/>`;
-    return `<svg viewBox="0 0 60 152" role="img" aria-label="Semáforo"><rect x="4" y="4" width="52" height="144" rx="12" fill="#14161c"/><circle cx="30" cy="30" r="15" fill="${r}"${bl('red')}/><circle cx="30" cy="78" r="15" fill="${a}"${bl('amber')}/>${arrow}</svg>`;},
-  road:(dbl)=>`<svg viewBox="0 0 220 110" role="img" aria-label="${dbl?'Doble línea amarilla continua':'Línea central amarilla discontinua'}"><rect width="220" height="110" fill="#4b5160" rx="10"/><line x1="0" y1="10" x2="220" y2="10" stroke="#fff" stroke-width="3"/><line x1="0" y1="100" x2="220" y2="100" stroke="#fff" stroke-width="3"/>${dbl?'<line x1="0" y1="51" x2="220" y2="51" stroke="#f5c400" stroke-width="4"/><line x1="0" y1="59" x2="220" y2="59" stroke="#f5c400" stroke-width="4"/>':'<line x1="0" y1="55" x2="220" y2="55" stroke="#f5c400" stroke-width="5" stroke-dasharray="22 16"/>'}<rect x="30" y="68" width="40" height="22" rx="6" fill="#60a5fa"/><rect x="140" y="20" width="40" height="22" rx="6" fill="#fb923c"/></svg>`,
-  ovalo:`<svg viewBox="0 0 160 160" role="img" aria-label="Óvalo: un auto circula dentro y otro quiere entrar"><rect width="160" height="160" rx="12" fill="#4b5160"/><rect x="62" y="0" width="36" height="160" fill="#5b6273"/><rect x="0" y="62" width="160" height="36" fill="#5b6273"/><circle cx="80" cy="80" r="56" fill="#5b6273"/><circle cx="80" cy="80" r="30" fill="#3f8f4f" stroke="#fff" stroke-width="2"/><path d="M80 32 A48 48 0 0 0 32 80" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/><polygon points="26,74 38,74 32,86" fill="#fff" opacity=".8"/><rect x="29" y="92" width="16" height="26" rx="4" fill="#60a5fa"/><text x="4" y="138" font-size="12" font-weight="800" fill="#fff" font-family="Arial,sans-serif">dentro</text><rect x="83" y="134" width="16" height="24" rx="4" fill="#fb923c"/><text x="104" y="152" font-size="12" font-weight="800" fill="#fff" font-family="Arial,sans-serif">entra</text></svg>`,
-  cruce:`<svg viewBox="0 0 160 160" role="img" aria-label="Intersección: A sube desde abajo, B llega por la derecha de A"><rect width="160" height="160" rx="12" fill="#3f8f4f"/><rect x="58" y="0" width="44" height="160" fill="#5b6273"/><rect x="0" y="58" width="160" height="44" fill="#5b6273"/><rect x="82" y="112" width="16" height="26" rx="4" fill="#60a5fa"/><text x="104" y="132" font-size="16" font-weight="900" fill="#fff" font-family="Arial,sans-serif">A</text><rect x="112" y="62" width="26" height="16" rx="4" fill="#fb923c"/><text x="118" y="56" font-size="16" font-weight="900" fill="#fff" font-family="Arial,sans-serif">B</text></svg>`
+    return `<svg class="tl" viewBox="0 0 60 152" role="img" aria-label="Semáforo"><rect x="4" y="4" width="52" height="144" rx="12" fill="#14161c"/><circle cx="30" cy="30" r="15" fill="${r}"${bl('red')}/><circle cx="30" cy="78" r="15" fill="${a}"${bl('amber')}/>${arrow}</svg>`;},
+  road:(dbl)=>`<svg class="w" viewBox="0 0 220 110" role="img" aria-label="${dbl?'Doble línea amarilla continua':'Línea central amarilla discontinua'}"><rect width="220" height="110" fill="#4b5160" rx="10"/><line x1="0" y1="10" x2="220" y2="10" stroke="#fff" stroke-width="3"/><line x1="0" y1="100" x2="220" y2="100" stroke="#fff" stroke-width="3"/>${dbl?'<line x1="0" y1="51" x2="220" y2="51" stroke="#f5c400" stroke-width="4"/><line x1="0" y1="59" x2="220" y2="59" stroke="#f5c400" stroke-width="4"/>':'<line x1="0" y1="55" x2="220" y2="55" stroke="#f5c400" stroke-width="5" stroke-dasharray="22 16"/>'}<rect x="30" y="68" width="40" height="22" rx="6" fill="#60a5fa"/><rect x="140" y="20" width="40" height="22" rx="6" fill="#fb923c"/></svg>`,
+  ovalo:`<svg class="sq" viewBox="0 0 160 160" role="img" aria-label="Óvalo: un auto circula dentro y otro quiere entrar"><rect width="160" height="160" rx="12" fill="#4b5160"/><rect x="62" y="0" width="36" height="160" fill="#5b6273"/><rect x="0" y="62" width="160" height="36" fill="#5b6273"/><circle cx="80" cy="80" r="56" fill="#5b6273"/><circle cx="80" cy="80" r="30" fill="#3f8f4f" stroke="#fff" stroke-width="2"/><path d="M80 32 A48 48 0 0 0 32 80" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/><polygon points="26,74 38,74 32,86" fill="#fff" opacity=".8"/><rect x="29" y="92" width="16" height="26" rx="4" fill="#60a5fa"/><text x="4" y="138" font-size="12" font-weight="800" fill="#fff" font-family="Arial,sans-serif">dentro</text><rect x="83" y="134" width="16" height="24" rx="4" fill="#fb923c"/><text x="104" y="152" font-size="12" font-weight="800" fill="#fff" font-family="Arial,sans-serif">entra</text></svg>`,
+  cruce:`<svg class="sq" viewBox="0 0 160 160" role="img" aria-label="Intersección: A sube desde abajo, B llega por la derecha de A"><rect width="160" height="160" rx="12" fill="#3f8f4f"/><rect x="58" y="0" width="44" height="160" fill="#5b6273"/><rect x="0" y="58" width="160" height="44" fill="#5b6273"/><rect x="82" y="112" width="16" height="26" rx="4" fill="#60a5fa"/><text x="104" y="132" font-size="16" font-weight="900" fill="#fff" font-family="Arial,sans-serif">A</text><rect x="112" y="62" width="26" height="16" rx="4" fill="#fb923c"/><text x="118" y="56" font-size="16" font-weight="900" fill="#fff" font-family="Arial,sans-serif">B</text></svg>`,
+  infoPair:`<svg class="w" style="max-width:250px" viewBox="0 0 250 90" role="img" aria-label="Señales informativas: rectángulo verde de destino y rectángulo azul de servicio"><rect x="3" y="3" width="144" height="84" rx="8" fill="#0f7a3d" stroke="#fff" stroke-width="3"/><text x="62" y="55" font-size="24" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">Centro</text><path d="M110 45 H134 M124 35 L134 45 L124 55" stroke="#fff" stroke-width="5" fill="none"/><rect x="163" y="3" width="84" height="84" rx="8" fill="#1d4ed8" stroke="#fff" stroke-width="3"/><text x="205" y="62" font-size="44" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">H</text></svg>`,
+  /* Barras de velocidad: items [[etiqueta, valor, clave]], hl = clave resaltada */
+  bars:(items,hl,label)=>{const W=320,g=W/items.length,bw=Math.min(46,g-16),mx=Math.max(...items.map(i=>i[1]));
+    return `<svg class="w" viewBox="0 0 320 146" role="img" aria-label="${label}"><text x="0" y="11" font-size="13" class="tm" font-family="system-ui,sans-serif">km/h</text><rect x="0" y="114" width="320" height="2" class="lo"/>${items.map(([t,v,k],i)=>{const x=i*g+(g-bw)/2,h=v/mx*76,y=114-h,on=k===hl;
+      return `<rect class="grow ${on?'hl':'lo'}" style="animation-delay:${i*70}ms" x="${x}" y="${y}" width="${bw}" height="${h}" rx="6"/><text x="${x+bw/2}" y="${y-6}" text-anchor="middle" font-size="${on?17:14}" font-weight="800" class="${on?'hl':'tx'}" font-family="system-ui,sans-serif">${v}</text><text x="${x+bw/2}" y="133" text-anchor="middle" font-size="13" font-weight="${on?800:500}" class="${on?'tx':'tm'}" font-family="system-ui,sans-serif">${t}</text>`;}).join('')}</svg>`;},
+  urb:(hl)=>SVG.bars([['Calle',30,'calle'],['Avenida',50,'av'],['Rural',60,'rural'],['Expresa',80,'exp'],['Carretera',100,'carr']],hl,'Límites: calle 30, avenida 50, camino rural 60, vía expresa 80, carretera 100 km/h'),
+  veh:(hl)=>SVG.bars([['Auto',100,'auto'],['Bus',90,'bus'],['Carga',80,'carga'],['Escolar',70,'esc']],hl,'Carretera: auto 100, bus 90, carga 80, transporte escolar 70 km/h'),
+  /* Regla de distancias para estacionar */
+  park:(hl)=>{const X=d=>24+d*13.5,f='font-family="system-ui,sans-serif"';
+    const m=[[3,'puertas','up'],[5,'bocacalle · hidrante','dn'],[10,'peatón, intersección','up'],[20,'tren','dn']];
+    return `<svg class="w" viewBox="0 0 320 112" role="img" aria-label="Distancias mínimas para estacionar: 3, 5, 10 y 20 metros"><rect x="24" y="54" width="270" height="6" rx="3" class="lo"/><rect class="growx hl" x="24" y="54" width="${X(hl)-24}" height="6" rx="3"/><circle cx="24" cy="57" r="5" class="tx"/>${m.map(([d,t,p])=>{const x=X(d),on=d===hl,c=on?'hl':'tm',a=d===20?'end':d===3||d===10?'start':'middle',tx=d===20?x+6:d===3?x-14:d===10?x-10:x;
+      return `<circle cx="${x}" cy="57" r="${on?8:5}" class="${on?'hl':'tm'}"/>${p==='up'?`<text x="${tx}" y="42" text-anchor="${a}" font-size="16" font-weight="800" class="${on?'hl':'tx'}" ${f}>${d} m</text><text x="${tx}" y="26" text-anchor="${a}" font-size="13" class="${c}" ${f}>${t}</text>`:`<text x="${tx}" y="82" text-anchor="${a}" font-size="16" font-weight="800" class="${on?'hl':'tx'}" ${f}>${d} m</text><text x="${tx}" y="98" text-anchor="${a}" font-size="13" class="${c}" ${f}>${t}</text>`}`;}).join('')}</svg>`;},
+  /* Termómetro de alcohol */
+  alc:(hl)=>{const X=v=>20+v*350,f='font-family="system-ui,sans-serif"';
+    return `<svg class="w" viewBox="0 0 320 118" role="img" aria-label="Alcohol en sangre: 0.25 g/L transporte público y carga, 0.50 g/L particular"><defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#22c55e"/><stop offset=".45" stop-color="#facc15"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs><rect x="20" y="50" width="280" height="14" rx="7" fill="url(#ga)"/><text x="20" y="84" font-size="13" class="tm" ${f}>0</text><text x="300" y="84" text-anchor="end" font-size="13" class="tm" ${f}>0.80 g/L</text>
+      <line x1="${X(.25)}" y1="34" x2="${X(.25)}" y2="70" stroke-width="3" class="${hl===.25?'hls':'lns'}"/><text x="${X(.25)}" y="28" text-anchor="middle" font-size="16" font-weight="800" class="${hl===.25?'hl':'tx'}" ${f}>0.25</text><text x="${X(.25)}" y="13" text-anchor="middle" font-size="13" class="${hl===.25?'hl':'tm'}" ${f}>transporte público y carga</text>
+      <line x1="${X(.5)}" y1="44" x2="${X(.5)}" y2="80" stroke-width="3" class="${hl===.5?'hls':'lns'}"/><text x="${X(.5)}" y="96" text-anchor="middle" font-size="16" font-weight="800" class="${hl===.5?'hl':'tx'}" ${f}>0.50</text><text x="${X(.5)}" y="110" text-anchor="middle" font-size="13" class="${hl===.5?'hl':'tm'}" ${f}>particular</text></svg>`;},
+  /* Direccional antes de girar */
+  dir:(hl)=>{const f='font-family="system-ui,sans-serif"',c20=hl==='ciudad',c30=hl==='carretera';
+    return `<svg class="w" viewBox="0 0 320 124" role="img" aria-label="Direccional: 20 metros antes en ciudad, 30 metros en carretera"><rect x="0" y="62" width="320" height="44" fill="#5b6273"/><rect x="262" y="62" width="44" height="62" fill="#5b6273"/><line x1="0" y1="84" x2="262" y2="84" stroke="#f5c400" stroke-width="3" stroke-dasharray="14 10"/><rect x="58" y="89" width="38" height="13" rx="4" fill="#60a5fa"/><circle cx="95" cy="101" r="4" fill="#ffb000" class="blink"/><path d="M110 96 H258 Q284 96 284 118" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5"/><polygon points="278,112 290,112 284,122" fill="#fff"/>
+      <line x1="82" y1="18" x2="262" y2="18" stroke-width="2.5" class="${c30?'hls':'lns'}"/><line x1="82" y1="12" x2="82" y2="56" stroke-width="2.5" class="${c30?'hls':'lns'}"/><text x="172" y="13" text-anchor="middle" font-size="13.5" font-weight="800" class="${c30?'hl':'tm'}" ${f}>30 m · carretera</text>
+      <line x1="142" y1="42" x2="262" y2="42" stroke-width="2.5" class="${c20?'hls':'lns'}"/><line x1="142" y1="36" x2="142" y2="56" stroke-width="2.5" class="${c20?'hls':'lns'}"/><text x="202" y="37" text-anchor="middle" font-size="13.5" font-weight="800" class="${c20?'hl':'tm'}" ${f}>20 m · ciudad</text><line x1="262" y1="10" x2="262" y2="62" stroke-width="2" class="lns" stroke-dasharray="3 3"/></svg>`;},
+  adelantar:`<svg class="w" viewBox="0 0 320 112" role="img" aria-label="Adelantamiento por la izquierda"><rect x="0" y="12" width="320" height="88" rx="10" fill="#5b6273"/><line x1="0" y1="56" x2="320" y2="56" stroke="#f5c400" stroke-width="3" stroke-dasharray="16 12"/><rect x="170" y="68" width="44" height="22" rx="6" fill="#fb923c"/><rect x="34" y="68" width="44" height="22" rx="6" fill="#60a5fa"/><path d="M82 79 C112 79 112 34 146 34 L226 34 C258 34 258 79 286 79" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/><polygon points="284,72 298,79 284,86" fill="#fff"/><text x="186" y="27" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">por la izquierda</text></svg>`,
+  luces:`<svg class="w" viewBox="0 0 320 116" role="img" aria-label="Dos autos de noche se cruzan con luces bajas"><rect width="320" height="116" rx="12" fill="#0b1226"/><circle cx="286" cy="22" r="8" fill="#e5e7eb"/><circle cx="281" cy="19" r="8" fill="#0b1226"/><rect x="0" y="52" width="320" height="56" fill="#2b3142"/><line x1="0" y1="80" x2="320" y2="80" stroke="#f5c400" stroke-width="2" stroke-dasharray="12 10"/><polygon points="66,92 132,84 132,106" fill="#fde68a" opacity=".55"/><rect x="22" y="84" width="44" height="18" rx="5" fill="#60a5fa"/><polygon points="254,64 188,56 188,78" fill="#fde68a" opacity=".55"/><rect x="254" y="57" width="44" height="18" rx="5" fill="#fb923c"/><text x="160" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">Al cruzarte: luz baja</text></svg>`,
+  jer:`<svg class="w" viewBox="0 0 320 140" role="img" aria-label="Orden de prioridad: policía, semáforo, señales, marcas en el piso">${[['1','Policía de tránsito',300],['2','Semáforo',260],['3','Señales verticales',220],['4','Marcas en el piso',180]].map(([n,t,w],i)=>`<g class="enter" style="animation-delay:${i*90}ms"><rect x="${(320-w)/2}" y="${4+i*34}" width="${w}" height="28" rx="8" class="${i?'lo':'hl'}"/><text x="160" y="${23+i*34}" text-anchor="middle" font-size="13.5" font-weight="800" ${i?'class="tx"':'fill="#fff"'} font-family="system-ui,sans-serif">${n} · ${t}</text></g>`).join('')}</svg>`,
+  peaton:`<svg class="w" viewBox="0 0 320 124" role="img" aria-label="Peatón cruzando por el crucero peatonal y auto detenido antes de la línea"><rect x="0" y="14" width="320" height="96" rx="10" fill="#5b6273"/>${[0,1,2,3,4,5].map(i=>`<rect x="176" y="${20+i*15}" width="44" height="9" fill="#f1f5f9"/>`).join('')}<line x1="164" y1="62" x2="164" y2="108" stroke="#fff" stroke-width="4"/><line x1="0" y1="62" x2="160" y2="62" stroke="#f5c400" stroke-width="3" stroke-dasharray="14 10"/><line x1="232" y1="62" x2="320" y2="62" stroke="#f5c400" stroke-width="3" stroke-dasharray="14 10"/><rect x="106" y="75" width="44" height="22" rx="6" fill="#60a5fa"/><circle cx="198" cy="40" r="7" fill="#fb923c" stroke="#111" stroke-width="1.5"/><path d="M198 47 V70 M198 70 L190 86 M198 70 L206 86 M188 56 H208" stroke="#fb923c" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`,
+  tren:`<svg class="sq" viewBox="0 0 200 140" role="img" aria-label="Cruce ferroviario a nivel"><rect width="200" height="140" rx="12" fill="#3f8f4f"/><rect x="78" y="0" width="44" height="140" fill="#5b6273"/>${Array.from({length:15},(_,i)=>`<rect x="${4+i*13.5}" y="50" width="6" height="30" fill="#7c5a3a"/>`).join('')}<rect x="0" y="56" width="200" height="4" fill="#cbd5e1"/><rect x="0" y="70" width="200" height="4" fill="#cbd5e1"/><rect x="102" y="102" width="16" height="26" rx="4" fill="#60a5fa"/><path d="M110 98 V88" stroke="#fff" stroke-width="2.5"/><polygon points="104,90 116,90 110,80" fill="#fff"/></svg>`,
+  pref:`<svg class="w" viewBox="0 0 280 140" role="img" aria-label="Vía principal y vía secundaria: quien llega por la secundaria cede el paso"><rect width="280" height="140" rx="12" fill="#3f8f4f"/><rect x="0" y="24" width="280" height="48" fill="#5b6273"/><rect x="110" y="72" width="44" height="68" fill="#5b6273"/><line x1="0" y1="48" x2="280" y2="48" stroke="#f5c400" stroke-width="3" stroke-dasharray="14 10"/><line x1="134" y1="78" x2="154" y2="78" stroke="#fff" stroke-width="4"/><rect x="30" y="54" width="40" height="15" rx="4" fill="#60a5fa"/><path d="M76 61 H100 M92 55 L100 61 L92 67" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="136" y="86" width="15" height="26" rx="4" fill="#fb923c"/><text x="210" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">vía principal</text><text x="218" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">secundaria:</text><text x="218" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">cede el paso</text></svg>`,
+  ambu:`<svg class="w" style="max-width:240px" viewBox="0 0 240 130" role="img" aria-label="Ambulancia con luces y sirena encendidas"><g class="blink"><line x1="76" y1="18" x2="66" y2="6" stroke="#f59e0b" stroke-width="3"/><line x1="98" y1="14" x2="98" y2="2" stroke="#f59e0b" stroke-width="3"/><line x1="120" y1="18" x2="130" y2="6" stroke="#f59e0b" stroke-width="3"/></g><rect x="76" y="20" width="22" height="10" rx="3" fill="#ef4444"/><rect x="98" y="20" width="22" height="10" rx="3" fill="#3b82f6"/><path d="M30 32 H150 V96 H30 Z" fill="#fff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/><path d="M150 50 H178 L196 70 V96 H150 Z" fill="#fff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/><path d="M156 56 H176 L188 70 H156 Z" fill="#bfdbfe"/><rect x="80" y="50" width="20" height="34" fill="#dc2626"/><rect x="73" y="57" width="34" height="20" fill="#dc2626"/><circle cx="62" cy="98" r="12" fill="#1f2937"/><circle cx="168" cy="98" r="12" fill="#1f2937"/><path d="M206 52 q10 14 0 28 M218 44 q16 22 0 44" fill="none" stroke-width="3" class="lns" stroke-linecap="round"/><text x="120" y="126" text-anchor="middle" font-size="12" font-weight="800" class="tx" font-family="system-ui,sans-serif">luces + sirena</text></svg>`,
+  hazard:`<svg viewBox="0 0 100 100" role="img" aria-label="Botón de luces intermitentes de emergencia"><rect x="6" y="6" width="88" height="88" rx="18" fill="#1f2937"/><polygon points="50,22 80,74 20,74" fill="none" stroke="#ef4444" stroke-width="7" stroke-linejoin="round" class="blink"/><polygon points="50,40 64,64 36,64" fill="none" stroke="#ef4444" stroke-width="5" stroke-linejoin="round"/></svg>`,
+  cel:`<svg viewBox="0 0 100 100" role="img" aria-label="Celular prohibido al conducir"><rect x="32" y="14" width="36" height="66" rx="7" fill="#1f2937"/><rect x="36" y="22" width="28" height="46" rx="2" fill="#93c5fd"/><circle cx="50" cy="50" r="42" fill="none" stroke="#dc2626" stroke-width="8"/><line x1="21" y1="21" x2="79" y2="79" stroke="#dc2626" stroke-width="8"/></svg>`,
+  puntos:`<svg class="w" viewBox="0 0 320 76" role="img" aria-label="Al acumular 100 puntos firmes se suspende la licencia"><rect x="10" y="30" width="300" height="16" rx="8" class="lo"/><rect class="growx" x="10" y="30" width="300" height="16" rx="8" fill="url(#gp)"/><defs><linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#facc15"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs><text x="10" y="64" font-size="12" class="tm" font-family="system-ui,sans-serif">0 puntos</text><text x="310" y="64" text-anchor="end" font-size="13" font-weight="800" fill="#dc2626" font-family="system-ui,sans-serif">100 = suspensión</text><text x="10" y="20" font-size="11" class="tm" font-family="system-ui,sans-serif">cada infracción firme suma puntos →</text></svg>`
 };
+const ICO={
+  vel:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/>',
+  sen:'<path d="M12 3l10 17H2z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".6"/>',
+  sem:'<rect x="8" y="2" width="8" height="20" rx="3"/><circle cx="12" cy="7" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="17" r="1.4"/>',
+  pre:'<path d="M3 12h18"/><path d="M15 6l6 6-6 6"/><path d="M8 3v6"/>',
+  est:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>',
+  alc:'<path d="M7 3h10l-1 8a4 4 0 0 1-8 0z"/><path d="M12 15v5M8 21h8"/>',
+  man:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.5 10.5h6.5M14 10.5h6.5M12 14v7"/>',
+  doc:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'
+};
+const icon=t=>`<span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[t]}</svg></span>`;
 
 /* ---------- Temas ---------- */
 const TOPICS={
@@ -192,31 +249,31 @@ const TOPICS={
    Cada dato lleva su base legal en ref. "ojo" marca lo que conviene contrastar con el simulacro oficial. */
 const OJO_VEL='El balotario oficial podría conservar redacción anterior a 2021 (calles 40, avenidas 60). En el simulacro de sierdgtt mira qué cifra marca como correcta.';
 const Q=[
- {id:'v1',t:'vel',q:'En zona urbana, la velocidad máxima en calles y jirones es:',o:['30 km/h','40 km/h','50 km/h','60 km/h'],a:0,
-  why:'El Reglamento Nacional de Tránsito fija 30 km/h en calles y jirones desde el cambio del DS 025-2021-MTC.',
+ {id:'v1',t:'vel',fig:SVG.urb('calle'),q:'En zona urbana, la velocidad máxima en calles y jirones es:',o:['30 km/h','40 km/h','50 km/h','60 km/h'],a:0,
+  why:'El Reglamento Nacional de Tránsito fija 30 km/h en calles y jirones desde la modificación del DS 025-2021-MTC.',
   trap:'40 km/h era el límite anterior. Aparece como distractor.',
   tip:'Escalera urbana: calle 30 → avenida 50 → vía expresa 80.',ref:'Art. 162 del Reglamento Nacional de Tránsito (RNT), modificado por DS 025-2021-MTC.',ojo:OJO_VEL},
- {id:'v2',t:'vel',q:'En zona urbana, la velocidad máxima en avenidas es:',o:['40 km/h','50 km/h','60 km/h','80 km/h'],a:1,
-  why:'En avenidas el máximo es 50 km/h; rige desde 2022.',
+ {id:'v2',t:'vel',fig:SVG.urb('av'),q:'En zona urbana, la velocidad máxima en avenidas es:',o:['40 km/h','50 km/h','60 km/h','80 km/h'],a:1,
+  why:'En avenidas el máximo es 50 km/h desde la modificación del DS 025-2021-MTC.',
   trap:'60 km/h era el límite anterior. 80 km/h es para vías expresas.',
   tip:'Calle 30, avenida 50: se suman 20.',ref:'Art. 162 RNT, modificado por DS 025-2021-MTC.',ojo:OJO_VEL},
- {id:'v3',t:'vel',q:'En una vía expresa urbana, la velocidad máxima es:',o:['60 km/h','70 km/h','80 km/h','100 km/h'],a:2,
+ {id:'v3',t:'vel',fig:SVG.urb('exp'),q:'En una vía expresa urbana, la velocidad máxima es:',o:['60 km/h','70 km/h','80 km/h','100 km/h'],a:2,
   why:'Las vías expresas urbanas tienen un máximo de 80 km/h.',
   trap:'100 km/h es para autos en carretera, no en la ciudad.',
   tip:'En la ciudad nada pasa de 80.',ref:'Art. 162 RNT.'},
- {id:'v4',t:'vel',q:'En una zona escolar o de hospital, la velocidad máxima es:',o:['20 km/h','30 km/h','40 km/h','50 km/h'],a:1,
+ {id:'v4',t:'vel',q:'En una zona escolar o de hospital, la velocidad máxima es:',o:['60 km/h','30 km/h','40 km/h','50 km/h'],a:1,
   why:'El límite de zona escolar y de hospital es 30 km/h.',
   trap:'Además, al pasar cerca de un colegio mientras los alumnos entran o salen, el reglamento pide una velocidad precautoria no mayor de 20 km/h. Si la pregunta habla de «zona escolar» a secas, responde 30.',
   tip:'Colegio y hospital = lo mismo que una calle: 30.',ref:'Arts. 162 y 164 RNT.'},
- {id:'v5',t:'vel',q:'En carretera, un automóvil no debe superar:',o:['80 km/h','90 km/h','100 km/h','120 km/h'],a:2,
+ {id:'v5',t:'vel',fig:SVG.veh('auto'),q:'En carretera, un automóvil no debe superar:',o:['80 km/h','90 km/h','100 km/h','120 km/h'],a:2,
   why:'Automóviles, camionetas y motocicletas: 100 km/h en carretera, salvo que una señal indique otro límite.',
   trap:'90 km/h es para buses de pasajeros y 80 km/h para vehículos de carga.',
   tip:'Carretera: auto 100, bus 90, camión 80.',ref:'Art. 162 RNT.'},
- {id:'v6',t:'vel',q:'En carretera, un bus del servicio público de pasajeros no debe superar:',o:['70 km/h','80 km/h','90 km/h','100 km/h'],a:2,
+ {id:'v6',t:'vel',fig:SVG.veh('bus'),q:'En carretera, un bus del servicio público de pasajeros no debe superar:',o:['70 km/h','80 km/h','90 km/h','100 km/h'],a:2,
   why:'El transporte público de pasajeros tiene un máximo de 90 km/h en carretera.',
   trap:'70 km/h es para transporte escolar y mercancías peligrosas.',
-  tip:'Cuanto más grande o delicada la carga, más bajo el límite: 100, 90, 80, 70.',ref:'Art. 162 RNT.'},
- {id:'v7',t:'vel',q:'En un camino rural, la velocidad máxima es:',o:['40 km/h','60 km/h','80 km/h','100 km/h'],a:1,
+  tip:'Cuanto más pesado o delicado lo que llevas, más bajo el límite: auto 100, bus 90, carga 80, escolares 70.',ref:'Art. 162 RNT.'},
+ {id:'v7',t:'vel',fig:SVG.urb('rural'),q:'En un camino rural, la velocidad máxima es:',o:['40 km/h','60 km/h','80 km/h','100 km/h'],a:1,
   why:'En caminos rurales el máximo es 60 km/h.',
   trap:'No le apliques el límite de carretera (100).',
   tip:'Rural = 60.',ref:'Art. 162 RNT.'},
@@ -228,7 +285,7 @@ const Q=[
   why:'Cuando la carretera cruza un centro poblado: zona comercial 30 km/h, zona residencial 50 km/h, zona escolar u hospital 30 km/h.',
   trap:'50 km/h es para la zona residencial.',
   tip:'Donde hay tiendas y gente cruzando, 30.',ref:'Art. 163 RNT.'},
- {id:'v10',t:'vel',q:'Al acercarte a un cruce ferroviario a nivel sin barrera ni semáforo, tu velocidad no debe superar:',o:['10 km/h','20 km/h','30 km/h','40 km/h'],a:1,
+ {id:'v10',t:'vel',img:SVG.tren,q:'Al acercarte a un cruce ferroviario a nivel sin barrera ni semáforo, tu velocidad no debe superar:',o:['10 km/h','20 km/h','30 km/h','40 km/h'],a:1,
   why:'Es una velocidad precautoria: no más de 20 km/h, y asegúrate de que no venga un tren.',
   trap:'30 km/h es el límite de una calle; junto a las vías del tren manda la precaución: 20.',
   tip:'Tren = 20: 20 km/h para acercarte y 20 m para estacionar.',ref:'Art. 164 RNT.'},
@@ -236,7 +293,7 @@ const Q=[
  {id:'s1',t:'sen',q:'Ante esta señal debes:',img:SVG.pare,o:['Reducir la velocidad y pasar si no viene nadie','Detenerte por completo y avanzar cuando sea seguro','Tocar el claxon y pasar','Detenerte solo si hay peatones'],a:1,
   why:'PARE obliga a detener el vehículo por completo (0 km/h), mirar y recién avanzar cuando no haya riesgo.',
   trap:'Pasar «rodando» despacio no cuenta como detenerse.',
-  tip:'Octágono = la única señal con 8 lados, la única que exige parar siempre.',ref:'Art. 44 RNT y Manual de Dispositivos de Control del Tránsito.'},
+  tip:'Octágono = la única señal vertical de 8 lados; exige detenerse siempre.',ref:'Art. 44 RNT y Manual de Dispositivos de Control del Tránsito.'},
  {id:'s2',t:'sen',q:'La señal CEDA EL PASO tiene forma de:',o:['Octágono','Triángulo con un vértice hacia abajo','Rombo','Círculo'],a:1,fig:SVG.ceda,
   why:'Es un triángulo invertido con borde rojo. Reduces y cedes el paso; te detienes solo si es necesario.',
   trap:'El octágono es PARE, que sí obliga a detenerse siempre.',
@@ -249,7 +306,7 @@ const Q=[
   why:'Reglamentaria = círculo con borde rojo, como la R-6 de la figura. Las excepciones de forma son PARE (octágono) y CEDA EL PASO (triángulo invertido).',
   trap:'El rombo amarillo solo advierte; no obliga.',
   tip:'Rojo manda.',ref:'Manual de Dispositivos de Control del Tránsito (MTC).'},
- {id:'s5',t:'sen',q:'Las señales informativas (destinos, rutas, servicios) son:',o:['Rombos amarillos','Rectángulos verdes o azules','Círculos con borde rojo','Octágonos'],a:1,fig:`<span style="display:flex;gap:12px;align-items:center">${SVG.info}${SVG.infoAzul}</span>`,
+ {id:'s5',t:'sen',q:'Las señales informativas (destinos, rutas, servicios) son:',o:['Rombos amarillos','Rectángulos verdes o azules','Círculos con borde rojo','Octágonos'],a:1,fig:SVG.infoPair,
   why:'Las informativas son rectángulos: verdes para destinos y rutas, azules para servicios.',
   trap:'No obligan a nada: solo orientan.',
   tip:'Verde o azul informa.',ref:'Manual de Dispositivos de Control del Tránsito (MTC).'},
@@ -263,10 +320,10 @@ const Q=[
   tip:'Trazos = puedes pasar. Continua = muro.',ref:'Balotario MTC y Manual de Dispositivos.'},
  {id:'s8',t:'sen',q:'Una doble línea amarilla continua en el centro de la pista indica:',img:SVG.road(true),o:['Puedes adelantar con cuidado','Prohibido cruzarla para adelantar','Zona de estacionamiento','Carril exclusivo de buses'],a:1,
   why:'Una línea continua no se cruza ni se circula sobre ella.',
-  trap:'La doble línea no «suma permiso»: prohíbe en ambos sentidos.',
+  trap:'La doble línea continua prohíbe adelantar en ambos sentidos.',
   tip:'Continua = muro.',ref:'Art. 137 RNT y Manual de Dispositivos.'},
 
- {id:'f1',t:'sem',q:'En una esquina con semáforo, un policía de tránsito dirige el tránsito. ¿A quién obedeces?',o:['Al semáforo','Al policía','A la señal vertical','Al que llegó primero'],a:1,
+ {id:'f1',t:'sem',fig:SVG.jer,q:'En una esquina con semáforo, un policía dirige el tránsito. ¿A quién obedeces?',o:['Al semáforo','Al policía','A la señal vertical','Al que llegó primero'],a:1,
   why:'Las indicaciones del policía de tránsito prevalecen sobre el semáforo, y el semáforo sobre las demás señales.',
   trap:'Aunque el semáforo esté en verde, si el policía te detiene, te detienes.',
   tip:'Policía > semáforo > señales > marcas en el piso.',ref:'Art. 57 RNT (modificado por DS 011-2026-MTC).'},
@@ -299,70 +356,70 @@ const Q=[
   why:'En una intersección no regulada cedes el paso al vehículo que ya la está cruzando: tiene preferencia quien ingresó primero.',
   trap:'La regla de la derecha solo decide cuando llegan al mismo tiempo.',
   tip:'El que ya está adentro, termina.',ref:'Arts. 176 y 179 RNT.'},
- {id:'p4',t:'pre',q:'Si llegas por una vía secundaria a una vía preferencial (principal):',o:['Tienes preferencia porque llegaste primero','Debes ceder el paso a los vehículos que circulan por la vía preferencial','Pasa el que venga por la derecha','Pasa el más rápido'],a:1,
+ {id:'p4',t:'pre',fig:SVG.pref,q:'Si llegas por una vía secundaria a una vía preferencial (principal):',o:['Tienes preferencia porque llegaste primero','Debes ceder el paso a los vehículos que circulan por la vía preferencial','Pasa el que venga por la derecha','Pasa el más rápido'],a:1,
   why:'Quien llega a una vía preferencial cede el paso a los que ya circulan por ella.',
   trap:'La regla de la derecha no se aplica cuando una vía es preferencial.',
   tip:'La principal manda.',ref:'Art. 177 RNT.'},
- {id:'p5',t:'pre',q:'Una ambulancia tiene preferencia de paso cuando:',o:['Siempre, aunque no use señales','Solo lleva las luces encendidas','Emite señales audibles y visibles (sirena y luces)','Solo lleva la sirena'],a:2,
+ {id:'p5',t:'pre',fig:SVG.ambu,q:'Una ambulancia tiene preferencia de paso cuando:',o:['Siempre, aunque no use señales','Solo lleva las luces encendidas','Emite señales audibles y visibles (sirena y luces)','Solo lleva la sirena'],a:2,
   why:'Debes dar preferencia a vehículos de emergencia y oficiales cuando emiten sus señales audibles y visibles. Facilítale el paso orillándote.',
   trap:'Las opciones de «solo luces» o «solo sirena» son el distractor: el reglamento menciona las dos.',
   tip:'Suena y brilla = pasa.',ref:'Arts. 125 y 129 RNT.'},
- {id:'p6',t:'pre',q:'Un peatón ya empezó a cruzar por el crucero peatonal y no hay semáforo. Tiene preferencia:',o:['El vehículo','El peatón','El que llegue primero','El transporte público'],a:1,
+ {id:'p6',t:'pre',img:SVG.peaton,q:'Un peatón ya empezó a cruzar por el crucero peatonal y no hay semáforo. Tiene preferencia:',o:['El vehículo','El peatón','El que llegue primero','El transporte público'],a:1,
   why:'El peatón que ya inició el cruce por el paso peatonal tiene preferencia. Te detienes antes del crucero, no encima.',
   trap:'No importa que tengas «vía libre» si el peatón ya está cruzando.',
   tip:'Cebra con gente = pie en el freno.',ref:'Art. 186 RNT.'},
- {id:'p7',t:'pre',q:'Al llegar a un cruce ferroviario a nivel:',o:['El vehículo tiene preferencia','El tren tiene preferencia: detente, mira y escucha','Acelera para cruzar rápido','Toca claxon y pasa'],a:1,
+ {id:'p7',t:'pre',img:SVG.tren,q:'Al llegar a un cruce ferroviario a nivel:',o:['El vehículo tiene preferencia','El tren tiene preferencia: reduce, mira y escucha','Acelera para cruzar rápido','Toca claxon y pasa'],a:1,
   why:'Los vehículos que circulan por la vía férrea tienen preferencia: un tren no puede frenar como un auto.',
   trap:'Ninguna opción que diga «acelera» es correcta en el examen.',
   tip:'El tren siempre gana.',ref:'Art. 52 RNT.'},
 
- {id:'e1',t:'est',q:'Está prohibido estacionar a menos de ¿cuántos metros de un cruce ferroviario a nivel?',o:['5 m','10 m','15 m','20 m'],a:3,
+ {id:'e1',t:'est',fig:SVG.park(20),q:'Está prohibido estacionar a menos de ¿cuántos metros de un cruce ferroviario a nivel?',o:['5 m','10 m','15 m','20 m'],a:3,
   why:'La distancia más grande de la lista: 20 metros del cruce ferroviario a nivel.',
   trap:'10 m es la distancia de un paso peatonal o un paradero.',
   tip:'3, 5, 10, 20: cuanto más peligro, más lejos. El tren es el mayor: 20.',ref:'Art. 215 RNT.'},
- {id:'e2',t:'est',q:'Está prohibido estacionar a menos de ¿cuántos metros de un paso peatonal o de una intersección?',o:['3 m','5 m','10 m','20 m'],a:2,
+ {id:'e2',t:'est',fig:SVG.park(10),q:'Está prohibido estacionar a menos de ¿cuántos metros de un paso peatonal o de una intersección?',o:['3 m','5 m','10 m','20 m'],a:2,
   why:'10 metros de un paso peatonal o de una intersección.',
-  trap:'5 m es para la bocacalle, hidrantes, bomberos y entradas de hospitales. Las dos aparecen en el mismo artículo y se confunden.',
-  tip:'Peatón y paradero = 10.',ref:'Art. 215 RNT.'},
- {id:'e3',t:'est',q:'Está prohibido estacionar a menos de 5 metros de:',o:['Un hidrante contra incendios','Un cruce ferroviario','La puerta de un teatro','Un paradero de buses'],a:0,
+  trap:'5 m es para la bocacalle, hidrantes, bomberos y entradas de hospitales. La bocacalle es la boca de la calle transversal; si la pregunta dice «intersección», responde 10.',
+  tip:'Peatón, intersección y paradero = 10.',ref:'Art. 215 RNT.'},
+ {id:'e3',t:'est',fig:SVG.park(5),q:'Está prohibido estacionar a menos de 5 metros de:',o:['Un hidrante contra incendios','Un cruce ferroviario','La puerta de un teatro','Un paradero de buses'],a:0,
   why:'5 metros: bocacalles, hidrantes contra incendios, cuerpos de bomberos y entradas de hospitales o centros de asistencia médica.',
   trap:'Teatro = 3 m; paradero = 10 m; tren = 20 m.',
   tip:'Emergencias (bomberos, hidrante, hospital) = 5.',ref:'Art. 215 RNT.'},
- {id:'e4',t:'est',q:'Está prohibido estacionar a menos de 3 metros de:',o:['Las puertas de colegios, teatros, iglesias y hoteles','Un cruce ferroviario','Un paso peatonal','Una bocacalle'],a:0,
+ {id:'e4',t:'est',fig:SVG.park(3),q:'Está prohibido estacionar a menos de 3 metros de:',o:['Las puertas de colegios, teatros, iglesias y hoteles','Un cruce ferroviario','Un paso peatonal','Una bocacalle'],a:0,
   why:'3 metros de las puertas de establecimientos educativos, teatros, iglesias y hoteles (salvo vehículos ligados al local).',
   trap:'La bocacalle es 5 m y el paso peatonal 10 m.',
   tip:'Puerta = 3, la distancia más corta.',ref:'Art. 215 RNT.'},
- {id:'e5',t:'est',q:'Respecto a un paradero de buses, está prohibido estacionar:',o:['Solo en el paradero mismo','A 3 m antes o después','A 10 m antes o después, y en el propio paradero','A 20 m antes'],a:2,
+ {id:'e5',t:'est',fig:SVG.park(10),q:'Respecto a un paradero de buses, está prohibido estacionar:',o:['Solo en el paradero mismo','A 3 m antes o después','A 10 m antes o después, y en el propio paradero','A 20 m antes'],a:2,
   why:'No puedes estacionar 10 metros antes ni 10 metros después de un paradero, ni en el propio sitio de parada.',
   trap:'No basta con no ocupar el paradero: también cuentan los 10 m a cada lado.',
   tip:'Peatón y paradero = 10.',ref:'Art. 215 RNT.'},
  {id:'e6',t:'est',q:'¿Dónde está prohibido estacionar aunque no haya una señal que lo indique?',o:['En un puente o un túnel','En una calle residencial amplia','En una playa de estacionamiento','Junto a la vereda, en una cuadra larga'],a:0,
-  why:'El reglamento prohíbe estacionar en curvas, puentes, túneles, pasos a nivel, sobre la vereda, en doble fila, dentro de una intersección, frente a garajes y en la ciclovía, aunque no haya señal.',
+  why:'El reglamento prohíbe estacionar en curvas, puentes, túneles, pasos a nivel, sobre la vereda o rampas, en doble fila, dentro de una intersección, frente a garajes y en la ciclovía, aunque no haya señal.',
   trap:'No hace falta un letrero para que esté prohibido.',
   tip:'Si estorba o no se ve, no se estaciona.',ref:'Art. 215 RNT.'},
 
- {id:'a1',t:'alc',q:'Para un conductor particular, el máximo de alcohol en sangre que fija la ley es:',o:['0.0 g/L','0.25 g/L','0.50 g/L','0.80 g/L'],a:2,
+ {id:'a1',t:'alc',fig:SVG.alc(.5),q:'Para un conductor particular, el máximo de alcohol en sangre que fija la ley es:',o:['0.0 g/L','0.25 g/L','0.50 g/L','0.80 g/L'],a:2,
   why:'Para conductores en general, superar 0.50 gramos por litro es delito de conducción en estado de ebriedad y falta muy grave.',
   trap:'0.25 g/L es para conductores de transporte público de pasajeros o de carga.',
-  tip:'Particular 0.5; profesional, la mitad: 0.25. Lo seguro: cero.',ref:'Art. 274 del Código Penal y art. 307 RNT.'},
- {id:'a2',t:'alc',q:'Para un conductor de transporte público de pasajeros o de carga, el máximo de alcohol en sangre es:',o:['0.0 g/L','0.25 g/L','0.50 g/L','0.80 g/L'],a:1,
+  tip:'Particular 0.5; transporte público o de carga, la mitad: 0.25. Lo seguro: cero.',ref:'Art. 274 del Código Penal y art. 307 RNT.'},
+ {id:'a2',t:'alc',fig:SVG.alc(.25),q:'Para un conductor de transporte público de pasajeros o de carga, el máximo de alcohol en sangre es:',o:['0.0 g/L','0.25 g/L','0.50 g/L','0.80 g/L'],a:1,
   why:'Para quien presta servicio de transporte público de pasajeros, mercancías o carga, el máximo es 0.25 g/L.',
   trap:'0.50 g/L es para el conductor particular.',
-  tip:'Profesional = la mitad del particular.',ref:'Art. 274 del Código Penal.'},
+  tip:'Transporte público o de carga = la mitad del particular.',ref:'Art. 274 del Código Penal.'},
  {id:'a3',t:'alc',q:'Si la policía te pide el examen de alcoholemia (dosaje etílico) y te niegas:',o:['Solo te ponen una multa leve','Se sanciona igual que conducir ebrio','No pasa nada si no hubo accidente','Te dan una advertencia'],a:1,
   why:'Negarse al examen se tipifica junto con conducir con alcohol por encima del límite: falta muy grave, con multa y suspensión o cancelación de la licencia.',
   trap:'Negarse no te salva: te sancionan como si hubieras dado positivo.',
   tip:'Negarse = positivo.',ref:'Cuadro de infracciones del RNT (M.1 y M.2).'},
- {id:'a4',t:'alc',q:'Si acumulas 100 puntos firmes en el sistema de control de licencias por puntos:',o:['Te mandan una carta de aviso','Te suspenden la licencia','Te regalan puntos','No pasa nada'],a:1,
+ {id:'a4',t:'alc',fig:SVG.puntos,q:'Si acumulas 100 puntos firmes en el sistema de control de licencias por puntos:',o:['Te mandan una carta de aviso','Te suspenden la licencia','Te regalan puntos','No pasa nada'],a:1,
   why:'Llegar a 100 puntos firmes acumulados genera la suspensión de la licencia; para recuperarla hay que llevar cursos.',
   trap:'Los puntos se suman con cada infracción firme; no se «descuentan» de un saldo inicial.',
   tip:'100 puntos = te quedas a pie.',ref:'Reglamento del Sistema de Control de Licencias por Puntos.'},
 
- {id:'m1',t:'man',q:'En zona urbana, antes de girar debes poner la direccional al menos:',o:['5 metros antes','10 metros antes','20 metros antes','50 metros antes'],a:2,
+ {id:'m1',t:'man',fig:SVG.dir('ciudad'),q:'En zona urbana, antes de girar debes poner la direccional al menos:',o:['5 metros antes','10 metros antes','20 metros antes','50 metros antes'],a:2,
   why:'En vía urbana, la señal de giro va por lo menos 20 metros antes de la maniobra; en carretera, 30 metros.',
   trap:'30 m es para carretera.',
   tip:'Direccional: 20 en la ciudad, 30 en carretera, 3 segundos para cambiar de carril.',ref:'Art. 154 RNT.'},
- {id:'m2',t:'man',q:'En carretera, la direccional para girar se pone al menos:',o:['10 metros antes','20 metros antes','30 metros antes','100 metros antes'],a:2,
+ {id:'m2',t:'man',fig:SVG.dir('carretera'),q:'En carretera, la direccional para girar se pone al menos:',o:['10 metros antes','20 metros antes','30 metros antes','100 metros antes'],a:2,
   why:'En carreteras, la señal de giro va al menos 30 metros antes.',
   trap:'20 m es para la ciudad.',
   tip:'Ciudad 20, carretera 30.',ref:'Art. 154 RNT.'},
@@ -370,7 +427,7 @@ const Q=[
   why:'Para cambiar de carril, señalizas por lo menos 3 segundos antes.',
   trap:'Se señaliza siempre, venga o no otro vehículo.',
   tip:'Cuenta «mil uno, mil dos, mil tres» y recién cambias.',ref:'Art. 154 RNT.'},
- {id:'m4',t:'man',q:'Como regla general, el adelantamiento se hace:',o:['Por la derecha','Por la izquierda','Por la berma','Por cualquier lado'],a:1,
+ {id:'m4',t:'man',fig:SVG.adelantar,q:'Como regla general, el adelantamiento se hace:',o:['Por la derecha','Por la izquierda','Por la berma','Por cualquier lado'],a:1,
   why:'Se adelanta por el carril izquierdo, con la vía libre y sin empezar en una intersección, curva, túnel, puente o cima.',
   trap:'Adelantar por la berma o por la derecha no es la regla.',
   tip:'Adelanta por la izquierda, vuelve a la derecha.',ref:'Art. 169 RNT.'},
@@ -378,15 +435,15 @@ const Q=[
   why:'Prohibido adelantar en curvas, puentes, viaductos, túneles, cimas de cuesta, pasos peatonales, cruces a nivel y con visibilidad insuficiente.',
   trap:'La línea discontinua sí permite adelantar si es seguro.',
   tip:'Si no ves lo que viene, no adelantes.',ref:'Art. 171 RNT.'},
- {id:'m6',t:'man',q:'Las luces altas se pueden usar:',o:['En cualquier calle de noche','Solo en carreteras y caminos, cambiando a bajas antes de cruzarte con otro vehículo o al acercarte a uno que va delante','Para avisar que vas a adelantar en la ciudad','Siempre que llueva'],a:1,
+ {id:'m6',t:'man',fig:SVG.luces,q:'Las luces altas se pueden usar:',o:['En cualquier calle de noche','Solo en carreteras y caminos, cambiando a bajas antes de cruzarte con otro vehículo o al acercarte a uno que va delante','Para avisar que vas a adelantar en la ciudad','Siempre que llueva'],a:1,
   why:'La luz alta se usa solo en carreteras y caminos. Cambias a baja momentos antes de cruzarte con un vehículo que viene de frente o al acercarte a uno que va delante.',
   trap:'En la ciudad se circula con luz baja.',
   tip:'Ves luces cerca (de frente o delante) → baja las tuyas.',ref:'Art. 153 RNT.'},
- {id:'m7',t:'man',q:'Las luces intermitentes de emergencia (hazard) se usan para:',o:['Estacionar un ratito en zona prohibida','Indicar que estás detenido o estacionado en una zona peligrosa, o una maniobra riesgosa','Circular con lluvia ligera','Agradecer a otro conductor'],a:1,
+ {id:'m7',t:'man',fig:SVG.hazard,q:'Las luces intermitentes de emergencia (hazard) se usan para:',o:['Estacionar un ratito en zona prohibida','Indicar que estás detenido o estacionado en una zona peligrosa, o que haces una maniobra riesgosa','Circular con lluvia ligera','Agradecer a otro conductor'],a:1,
   why:'Sirven para advertir que estás detenido, parado o estacionado en una zona peligrosa, que haces una maniobra riesgosa o que circulas en zona de neblina señalizada.',
   trap:'No te autorizan a estacionar donde está prohibido.',
   tip:'Hazard = «aquí hay un peligro», no «permiso para parar».',ref:'Art. 153 RNT.'},
- {id:'m8',t:'man',q:'Mientras conduces, manipular el celular está:',o:['Permitido si vas despacio','Prohibido: debes llevar las manos en el volante; solo lo usas con el auto estacionado','Permitido en un semáforo en rojo','Permitido para mensajes cortos'],a:1,
+ {id:'m8',t:'man',fig:SVG.cel,q:'Mientras conduces, manipular el celular está:',o:['Permitido si vas despacio','Prohibido: debes llevar las manos en el volante; solo lo usas con el auto estacionado','Permitido en un semáforo en rojo','Permitido para mensajes cortos'],a:1,
   why:'Conduces con ambas manos en el volante y sin usar dispositivos que te obliguen a soltarlo.',
   trap:'En un semáforo en rojo sigues conduciendo: tampoco se puede.',
   tip:'Celular en el bolsillo; si urge, estaciónate.',ref:'Art. 86 RNT.'},
@@ -405,12 +462,12 @@ const BYID=Object.fromEntries(Q.map(x=>[x.id,x]));
 const TIPS=[
  'Lee la pregunta hasta el final: palabras como «siempre», «solo», «como regla general» o «salvo» cambian la respuesta.',
  'Si dos opciones se parecen, una suele ser la trampa con el valor antiguo o el de otro caso (por ejemplo, 0.25 g/L frente a 0.50 g/L).',
- 'Las distancias para estacionar suben con el peligro: puerta 3, esquina o hidrante 5, peatón o paradero 10, tren 20.',
+ 'Las distancias para estacionar suben con el peligro: puerta 3, bocacalle o hidrante 5, peatón, intersección o paradero 10, tren 20.',
  'Velocidades: calle 30, avenida 50, vía expresa 80, carretera 100, camino rural 60.',
  'Formas de señales: amarillo avisa (rombo), rojo manda (círculo), verde o azul informa (rectángulo).',
  'Antes del examen haz 2 o 3 simulacros en sierdgtt.mtc.gob.pe: usan la redacción y las imágenes oficiales.',
  'Tienes unos 40 minutos para 40 preguntas: un minuto por pregunta. Si una te traba, no te quedes ahí.',
- 'Una pregunta que te hace acelerar, tocar claxon o «ganar» el paso casi nunca es la correcta.',
+ 'Una opción que te hace acelerar, tocar claxon o «ganar» el paso casi nunca es la correcta.',
  'Preferencia: adentro del óvalo manda; si llegan a la vez, manda la derecha; la vía principal manda sobre la secundaria.',
  'Repasa tus errores al final del día y otra vez por la mañana: lo que fallas dos veces es lo que más se te va a quedar.'
 ];
@@ -433,7 +490,7 @@ function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor
 function topicVars(t){return `--c:${TOPICS[t].c}`;}
 function setDock(html){if(html){dockIn.innerHTML=html;dock.hidden=false;}else{dock.hidden=true;dockIn.innerHTML='';}}
 function go(html){app.innerHTML=`<div class="enter">${html}</div>`;window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});}
-function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function buzz(ms){try{const ua=navigator.userActivation;if(navigator.vibrate&&(!ua||ua.hasBeenActive))navigator.vibrate(ms);}catch(e){}}
 let timerId=null;function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
 
 /* ---------- Inicio ---------- */
@@ -443,7 +500,7 @@ function home(){
   const C=2*Math.PI*40,off=C*(1-dom/total);
   const tip=TIPS[Math.floor(Math.random()*TIPS.length)];
   const topics=Object.entries(TOPICS).map(([k,v])=>{const qs=Q.filter(x=>x.t===k),d=qs.filter(x=>mastered(x.id)).length;
-    return `<button class="topic" style="${topicVars(k)}" data-topic="${k}"><b><span class="dot"></span>${v.n}</b><span class="mut small">${d} de ${qs.length} dominadas</span><span class="mini"><i style="width:${Math.round(d/qs.length*100)}%"></i></span></button>`;}).join('');
+    return `<button class="topic" style="${topicVars(k)}" data-topic="${k}" aria-label="${v.n}: ${d} de ${qs.length} dominadas"><b>${icon(k)}${v.n}</b><span class="mut small">${d} de ${qs.length} dominadas</span><span class="mini"><i style="width:${Math.round(d/qs.length*100)}%"></i></span></button>`;}).join('');
   go(`
   <h1>Repasa las reglas de tránsito con explicaciones</h1>
   <p class="mut small" style="margin:0">Licencia A-I, Perú. ${total} preguntas sobre las trampas más frecuentes, con el porqué de cada respuesta. <b>No es el balotario oficial</b> (200 preguntas): termina con el simulacro del MTC en <a href="https://sierdgtt.mtc.gob.pe/" target="_blank" rel="noopener">sierdgtt.mtc.gob.pe</a> (Clase A · Categoría I).</p>
@@ -517,10 +574,10 @@ function show(){
   hdr.innerHTML=hdrPills();
   go(`
   <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${run.ids.length}" aria-valuenow="${run.i}"><i id="pbar" style="width:${run.i/run.ids.length*100}%"></i></div>
-  <div class="qhead"><span class="tag" style="${topicVars(x.t)}"><span class="dot"></span>${TOPICS[x.t].n}</span><span class="mut small">${run.title} · ${run.i+1} de ${run.ids.length}</span></div>
+  <div class="qhead"><span class="tag" style="${topicVars(x.t)}">${icon(x.t)}${TOPICS[x.t].n}</span><span class="mut small">${run.title} · ${run.i+1} de ${run.ids.length}</span></div>
   <section class="card" id="qcard">
     <div class="q">${x.q}</div>
-    ${x.img?`<div class="fig${x.img.includes('220 110')||x.img.includes('160 160')?' wide':''}">${x.img}</div>`:''}
+    ${x.img?`<div class="fig">${x.img}</div>`:''}
     <div class="opts">${order.map((k,j)=>`<button class="opt" data-k="${k}"><span class="k">${L[j]}</span><span>${x.o[k]}</span></button>`).join('')}</div>
     <div id="fb"></div>
   </section>`);
@@ -619,9 +676,9 @@ function confetti(){
 /* ---------- Chuleta ---------- */
 function cheat(){
   stopTimer();run=null;hdr.innerHTML='';
-  const sec=(t,body)=>`<section class="card cheat" style="${topicVars(t)}"><h2><span class="tag" style="${topicVars(t)}"><span class="dot"></span>${TOPICS[t].n}</span></h2>${body}</section>`;
+  const sec=(t,body)=>`<section class="card cheat" style="${topicVars(t)}"><h2><span class="tag" style="${topicVars(t)}">${icon(t)}${TOPICS[t].n}</span></h2>${body}</section>`;
   go(`<h1>Chuleta de repaso</h1><p class="mut small" style="margin:0">Lo esencial de cada tema, con su base legal. Léela antes de dormir y otra vez antes de entrar.</p>
-  ${sec('vel',`<table>
+  ${sec('vel',`<div class="fig">${SVG.urb('')}</div><div class="fig">${SVG.veh('')}</div><table>
     <tr><td>30 km/h</td><td>Calles y jirones · zona escolar y de hospital</td></tr>
     <tr><td>50 km/h</td><td>Avenidas</td></tr>
     <tr><td>80 km/h</td><td>Vías expresas urbanas · carga en carretera</td></tr>
@@ -633,18 +690,18 @@ function cheat(){
     <tr><td>20 km/h</td><td>Precautoria: cruce ferroviario sin barrera ni semáforo; cerca de un colegio mientras entran o salen alumnos</td></tr>
     <tr><td>÷ 2</td><td>Con neblina, lluvia intensa o humo: la mitad del máximo de la vía</td></tr>
   </table><div class="memo"><b>Truco:</b> calle 30 → avenida 50 → expresa 80 → carretera 100.</div><p class="note" style="margin-top:8px">Arts. 162 a 167 RNT (DS 025-2021-MTC). Ojo: antes de 2021 eran calles 40 y avenidas 60; si el simulacro oficial usa otra cifra, manda el balotario.</p>`)}
-  ${sec('est',`<table>
+  ${sec('est',`<div class="fig">${SVG.park(0)}</div><table>
     <tr><td>3 m</td><td>Puertas de colegios, teatros, iglesias y hoteles</td></tr>
     <tr><td>5 m</td><td>Bocacalle, hidrantes, bomberos, entradas de hospitales</td></tr>
     <tr><td>10 m</td><td>Paso peatonal o intersección · paradero de buses (antes y después)</td></tr>
     <tr><td>20 m</td><td>Cruce ferroviario a nivel</td></tr>
-  </table><ul><li>Siempre prohibido: vereda, rampas, doble fila, dentro de una intersección, curvas, puentes, túneles, frente a garajes, ciclovía.</li></ul><div class="memo"><b>Truco:</b> 3-5-10-20: puerta, emergencia, peatón, tren.</div><p class="note" style="margin-top:8px">Art. 215 RNT.</p>`)}
+  </table><ul><li>Siempre prohibido: vereda, rampas, doble fila, dentro de una intersección, curvas, puentes, túneles, pasos a nivel, frente a garajes, ciclovía.</li></ul><div class="memo"><b>Truco:</b> 3-5-10-20: puerta, emergencia, peatón, tren.</div><p class="note" style="margin-top:8px">Art. 215 RNT.</p>`)}
   ${sec('sen',`<div class="signs"><div>${SVG.rombo}<br>Preventiva<br><span class="mut">avisa</span></div><div>${SVG.r6}<br>Reglamentaria<br><span class="mut">manda</span></div><div>${SVG.info.replace('viewBox','style="height:52px" viewBox')}<br>Informativa<br><span class="mut">orienta</span></div><div>${SVG.pare}<br>PARE<br><span class="mut">parada total</span></div><div>${SVG.ceda}<br>CEDA EL PASO<br><span class="mut">reduce y cede</span></div><div>${SVG.road(false).replace('viewBox','style="height:52px" viewBox')}<br>Línea a trazos<br><span class="mut">puedes adelantar</span></div></div>
   <ul><li>R-6 «Prohibido voltear a la izquierda» también prohíbe el giro en U.</li><li>Línea continua: no se cruza.</li></ul>`)}
-  ${sec('sem',`<ul><li><b>Orden:</b> policía &gt; semáforo &gt; señales &gt; marcas en el piso (art. 57).</li><li><b>Ámbar fijo:</b> detente antes si puedes hacerlo con seguridad.</li><li><b>Rojo intermitente:</b> como un PARE.</li><li><b>Ámbar intermitente:</b> precaución, sin obligación de parar.</li><li><b>Flecha verde:</b> solo esa dirección y desde su carril.</li></ul>`)}
+  ${sec('sem',`<div class="fig">${SVG.jer}</div><ul><li><b>Orden:</b> policía &gt; semáforo &gt; señales &gt; marcas en el piso (art. 57).</li><li><b>Ámbar fijo:</b> detente antes si puedes hacerlo con seguridad.</li><li><b>Rojo intermitente:</b> como un PARE.</li><li><b>Ámbar intermitente:</b> precaución, sin obligación de parar.</li><li><b>Flecha verde:</b> solo esa dirección y desde su carril.</li></ul>`)}
   ${sec('pre',`<ul><li><b>Óvalo:</b> manda el que ya circula dentro (art. 181).</li><li><b>Llegan a la vez</b> sin señales: pasa el de la derecha (art. 178).</li><li><b>Alguien ya cruza:</b> se le cede el paso (arts. 176 y 179).</li><li><b>Vía principal</b> sobre secundaria (art. 177).</li><li><b>Emergencias:</b> con señales audibles y visibles (art. 129).</li><li><b>Peatón</b> que ya inició el cruce (art. 186) · <b>tren</b> siempre.</li></ul>`)}
-  ${sec('alc',`<ul><li><b>0.50 g/L:</b> máximo para conductor particular.</li><li><b>0.25 g/L:</b> transporte público de pasajeros o carga.</li><li><b>Negarte al dosaje</b> se sanciona igual que conducir ebrio.</li><li><b>100 puntos firmes:</b> suspensión de la licencia.</li></ul><p class="note" style="margin-top:8px">Art. 274 del Código Penal; cuadro de infracciones del RNT; reglamento de licencias por puntos.</p>`)}
-  ${sec('man',`<ul><li><b>Direccional:</b> 20 m antes en la ciudad, 30 m en carretera, 3 s antes de cambiar de carril (art. 154).</li><li><b>Adelantar:</b> por la izquierda; nunca en curvas, puentes, túneles, cimas ni cruces (arts. 169 y 171).</li><li><b>Luz alta:</b> solo en carretera; baja al cruzarte o al seguir a otro (art. 153).</li><li><b>Hazard:</b> detenido en zona peligrosa o maniobra riesgosa; no da permiso para estacionar.</li><li><b>Celular:</b> manos en el volante; solo estacionado (art. 86).</li><li><b>Cinturón:</b> conductor y asientos delanteros como mínimo (art. 85).</li></ul>`)}
+  ${sec('alc',`<div class="fig">${SVG.alc(0)}</div><ul><li><b>0.50 g/L:</b> máximo para conductor particular.</li><li><b>0.25 g/L:</b> transporte público de pasajeros o carga.</li><li><b>Negarte al dosaje</b> se sanciona igual que conducir ebrio.</li><li><b>100 puntos firmes:</b> suspensión de la licencia.</li></ul><p class="note" style="margin-top:8px">Art. 274 del Código Penal; cuadro de infracciones del RNT; reglamento de licencias por puntos.</p>`)}
+  ${sec('man',`<div class="fig">${SVG.dir('')}</div><ul><li><b>Direccional:</b> 20 m antes en la ciudad, 30 m en carretera, 3 s antes de cambiar de carril (art. 154).</li><li><b>Adelantar:</b> por la izquierda; nunca en curvas, puentes, túneles, cimas, cruces a nivel ni pasos peatonales (arts. 169 y 171).</li><li><b>Luz alta:</b> solo en carreteras y caminos; baja al cruzarte o al seguir a otro (art. 153).</li><li><b>Hazard:</b> detenido en zona peligrosa o maniobra riesgosa; no da permiso para estacionar.</li><li><b>Celular:</b> manos en el volante; solo estacionado (art. 86).</li><li><b>Cinturón:</b> conductor y asientos delanteros como mínimo (art. 85).</li></ul>`)}
   ${sec('doc',`<ul><li><b>SOAT:</b> cubre lesiones o muerte de ocupantes y terceros no ocupantes; no cubre daños materiales (Ley 27181, art. 30).</li></ul>`)}
   <p class="note">Resumen de estudio, no texto oficial. Fuentes: Reglamento Nacional de Tránsito (TUO, DS 016-2009-MTC, con sus modificaciones), Código Penal, Ley 27181 y balotario del MTC.</p>`);
   setDock(`<button class="btn" id="bQ">Practicar</button><button class="btn sec" id="bH">Inicio</button>`);
