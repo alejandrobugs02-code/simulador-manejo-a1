@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador A-I · repaso con explicaciones</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --txt:#e2e8f0; --mut:#94a3b8; --ok:#16a34a; --bad:#dc2626; --acc:#3b82f6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.25rem; margin:8px 0 4px; }
+  .mut { color:var(--mut); font-size:.9rem; }
+  .card { background:var(--card); border-radius:14px; padding:18px; margin-top:14px; }
+  .q { font-size:1.08rem; font-weight:600; line-height:1.4; }
+  button { font:inherit; }
+  .opt { display:block; width:100%; text-align:left; margin-top:10px; padding:14px; border-radius:10px; border:1px solid #334155; background:#0b1220; color:var(--txt); cursor:pointer; }
+  .opt.ok { background:var(--ok); border-color:var(--ok); }
+  .opt.bad { background:var(--bad); border-color:var(--bad); }
+  .exp { margin-top:14px; padding:12px; border-left:4px solid var(--acc); background:#0b1220; border-radius:6px; line-height:1.45; }
+  .row { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .btn { padding:12px 16px; border-radius:10px; border:0; background:var(--acc); color:#fff; cursor:pointer; }
+  .btn.sec { background:#334155; }
+  .bar { height:6px; background:#334155; border-radius:4px; margin-top:10px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--acc); width:0; }
+  a { color:#93c5fd; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Simulador A-I · repaso con explicaciones</h1>
+  <div class="mut">Repaso de las trampas más frecuentes del examen de reglas (Perú). Te dice el porqué de cada respuesta. Después haz el simulacro oficial en
+    <a href="https://sierdgtt.mtc.gob.pe/" target="_blank" rel="noopener">sierdgtt.mtc.gob.pe</a> (Clase A · Categoría I), que usa el balotario real.</div>
+  <div class="bar"><div id="bar"></div></div>
+  <div id="app"></div>
+</main>
+<script>
+const Q = [
+ ["En zona urbana, la velocidad máxima en calles y jirones es:", ["30 km/h","40 km/h","50 km/h","60 km/h"], 0, "30 km/h desde el DS 025-2021-MTC (antes 40). Si ves 40 o 60 en una pregunta vieja, es el valor anterior."],
+ ["En zona urbana, la velocidad máxima en avenidas es:", ["40 km/h","50 km/h","60 km/h","80 km/h"], 1, "50 km/h en avenidas (antes 60). Truco: calles 30, avenidas 50, expresas 80."],
+ ["En vías expresas urbanas, la velocidad máxima es:", ["60 km/h","70 km/h","80 km/h","100 km/h"], 2, "80 km/h en vías expresas."],
+ ["Frente a un colegio u hospital, la velocidad máxima es:", ["20 km/h","30 km/h","40 km/h","50 km/h"], 1, "Zonas escolares y hospitalarias: 30 km/h."],
+ ["En carretera, un automóvil no debe superar:", ["80 km/h","90 km/h","100 km/h","120 km/h"], 2, "100 km/h para autos y camionetas en carretera, salvo señal que indique otro valor."],
+ ["Para un conductor particular, el límite de alcohol en sangre es:", ["0.0 g/L","0.25 g/L","0.50 g/L","0.80 g/L"], 2, "0.50 g/L para conductores particulares. 0.25 g/L es para conductores de transporte público o de carga."],
+ ["Si la policía te pide someterte al dosaje etílico y te niegas:", ["Solo te ponen una multa leve","Es igual de grave que conducir ebrio","No pasa nada si no hubo accidente","Te dan una advertencia"], 1, "Negarse al dosaje se sanciona como falta muy grave, igual que manejar en estado de ebriedad."],
+ ["En un óvalo (rotonda), tiene preferencia:", ["El que entra al óvalo","El que ya circula dentro del óvalo","El vehículo más grande","El que toca claxon primero"], 1, "Manda quien ya está dentro del óvalo. El que entra cede el paso."],
+ ["En una intersección sin semáforo ni señales, tiene preferencia el vehículo que:", ["Viene por la izquierda","Viene por la derecha","Va más rápido","Llega por la vía más ancha siempre"], 1, "Sin señalización, cede el paso al que viene por tu derecha."],
+ ["Una ambulancia tiene preferencia de paso cuando:", ["Siempre, aunque esté apagada","Solo lleva luces","Lleva sirena y luces encendidas","Solo lleva sirena"], 2, "Preferencia solo con señales audibles y visibles a la vez. Facilita su paso orillándote a la derecha."],
+ ["Ante la señal PARE (octágono rojo) debes:", ["Reducir la velocidad y pasar si no viene nadie","Detenerte por completo y pasar cuando sea seguro","Tocar claxon y pasar","Detenerte solo si hay peatones"], 1, "PARE = detención total (0 km/h) antes de la línea, mirar y recién avanzar. Pasar rodando es falta."],
+ ["La señal CEDA EL PASO tiene forma de:", ["Octágono","Triángulo con un vértice hacia abajo","Rombo","Círculo"], 1, "Triángulo invertido: reduces y cedes; te detienes si es necesario."],
+ ["Las señales preventivas (advierten un peligro) son:", ["Círculos con borde rojo","Rombos amarillos con símbolo negro","Rectángulos azules","Octágonos rojos"], 1, "Preventivas = rombo amarillo. Reduce y ponte alerta."],
+ ["Las señales reglamentarias (obligan o prohíben) son, en general:", ["Círculo blanco con borde rojo","Rombo amarillo","Rectángulo verde","Triángulo amarillo"], 0, "Reglamentarias = círculo con borde rojo. Excepciones de forma: PARE (octágono) y CEDA EL PASO (triángulo invertido)."],
+ ["Las señales informativas (destinos, servicios) son:", ["Rombos amarillos","Rectángulos azules o verdes","Círculos rojos","Octágonos"], 1, "Informativas = rectángulos, normalmente verdes (rutas) o azules (servicios)."],
+ ["La señal 'Prohibido voltear a la izquierda' también prohíbe:", ["Girar a la derecha","Girar en U","Estacionar","Adelantar"], 1, "Si no puedes voltear a la izquierda, tampoco puedes dar la vuelta en U."],
+ ["Si un policía de tránsito dirige el tránsito en una esquina con semáforo:", ["Manda el semáforo","Manda el policía","Manda la señal vertical","Decide el conductor"], 1, "Orden de prioridad: policía > semáforo > señales verticales > marcas en el pavimento."],
+ ["La luz amarilla fija del semáforo indica:", ["Acelerar para pasar","Que va a cambiar a rojo: detente antes de la línea si puedes hacerlo con seguridad","Que puedes girar libremente","Que el semáforo está malogrado"], 1, "Amarilla = prepárate para detenerte. Solo sigues si ya estás tan cerca que frenar sería peligroso."],
+ ["La luz roja intermitente significa:", ["Lo mismo que amarilla","Detenerte y luego avanzar con precaución, como en un PARE","Pasar sin detenerte","Semáforo apagado, ignorarlo"], 1, "Roja intermitente = trátala como PARE."],
+ ["La luz amarilla intermitente significa:", ["Detenerte siempre","Avanzar con precaución","Prohibido pasar","Solo para peatones"], 1, "Amarilla intermitente = precaución, no obliga a detenerse."],
+ ["Una doble línea amarilla continua en el centro de la pista indica:", ["Puedes adelantar con cuidado","Prohibido cruzarla para adelantar","Zona de estacionamiento","Carril exclusivo de buses"], 1, "Línea continua = no se cruza. Discontinua = puedes cruzarla para adelantar si es seguro."],
+ ["El adelantamiento se hace, como regla general:", ["Por la derecha","Por la izquierda","Por la berma","Por cualquier lado"], 1, "Se adelanta por la izquierda, con direccional y sin exceder la velocidad máxima."],
+ ["En un crucero peatonal sin semáforo, tiene preferencia:", ["El vehículo","El peatón","El que llegue primero","El transporte público"], 1, "El peatón en el crucero siempre tiene preferencia. No cederle es falta grave en el examen práctico."],
+ ["Usar el celular mientras conduces está:", ["Permitido si vas lento","Prohibido, salvo con manos libres","Permitido en semáforo en rojo","Permitido para mensajes cortos"], 1, "Prohibido manipularlo al conducir; solo sistema de manos libres."],
+ ["El cinturón de seguridad es obligatorio para:", ["Solo el conductor","Conductor y copiloto","Conductor y todos los ocupantes en asientos que lo tengan","Solo en carretera"], 2, "Obligatorio para todos los ocupantes en asientos que cuentan con cinturón, en ciudad y en carretera."],
+ ["El SOAT cubre:", ["Solo daños al auto","A ocupantes y terceros no ocupantes, sin importar quién tuvo la culpa","Solo al conductor","Solo si el conductor no tuvo la culpa"], 1, "SOAT = lesiones o muerte de ocupantes y peatones, sin investigar culpa. Ningún seguro privado lo reemplaza."],
+ ["Las luces altas deben cambiarse a bajas cuando:", ["Entras a un túnel solamente","Te cruzas con otro vehículo o vas detrás de uno","Llueve","Nunca en carretera"], 1, "Las altas encandilan: cámbialas a bajas al cruzarte con alguien o al seguir a otro vehículo."],
+ ["Las luces intermitentes de emergencia (hazard) se usan:", ["Para estacionar un ratito en zona prohibida","Cuando el vehículo está detenido por avería o emergencia","Para circular con lluvia","Para agradecer"], 1, "Hazard = detenido por emergencia o avería. No te autoriza a estacionar donde está prohibido."],
+ ["Al acumular 100 puntos firmes en el sistema de puntos:", ["Te mandan una carta","Te suspenden la licencia","Te dan puntos de regalo","No pasa nada"], 1, "100 puntos acumulados = suspensión de la licencia (y cursos para recuperarla)."],
+ ["Al llegar a un cruce ferroviario a nivel:", ["El vehículo tiene preferencia","El tren siempre tiene preferencia; detente, mira y escucha","Acelera para cruzar rápido","Toca claxon y pasa"], 1, "El tren siempre tiene preferencia: no puede frenar como un auto."],
+ ["Para girar a la derecha en una intersección debes:", ["Ubicarte en el carril izquierdo","Ubicarte con anticipación en el carril derecho y poner direccional","Girar desde cualquier carril","Tocar claxon"], 1, "Te colocas antes en el carril del lado al que vas a girar y señalizas con anticipación."],
+ ["Una flecha verde en el semáforo indica:", ["Que todos pueden pasar","Que puedes avanzar solo en la dirección de la flecha","Que el giro está prohibido","Que debes detenerte"], 1, "Flecha verde = movimiento permitido solo hacia donde apunta."]
+];
+let order=[], i=0, score=0, wrong=[], round=1;
+const app=document.getElementById('app'), bar=document.getElementById('bar');
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+function start(ids){order=shuffle(ids.slice()); i=0; score=0; wrong=[]; show();}
+function show(){
+  bar.style.width=(i/order.length*100)+'%';
+  if(i>=order.length) return end();
+  const [q,opts,ans,exp]=Q[order[i]];
+  const idx=shuffle(opts.map((_,k)=>k));
+  app.innerHTML=`<div class="card"><div class="mut">Ronda ${round} · pregunta ${i+1} de ${order.length} · aciertos ${score}</div>
+  <div class="q" style="margin-top:8px">${q}</div>
+  ${idx.map(k=>`<button class="opt" data-k="${k}">${opts[k]}</button>`).join('')}
+  <div id="fb"></div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k;
+    app.querySelectorAll('.opt').forEach(x=>{x.disabled=true; if(+x.dataset.k===ans) x.classList.add('ok');});
+    if(k===ans) score++; else { b.classList.add('bad'); wrong.push(order[i]); }
+    document.getElementById('fb').innerHTML=`<div class="exp"><b>${k===ans?'Correcto.':'Incorrecto.'}</b> ${exp}</div>
+    <div class="row"><button class="btn" id="nx">Siguiente</button></div>`;
+    document.getElementById('nx').onclick=()=>{i++; show();};
+  });
+}
+function end(){
+  const pct=Math.round(score/order.length*100);
+  app.innerHTML=`<div class="card"><div class="q">Resultado: ${score} / ${order.length} (${pct} %)</div>
+  <div class="mut" style="margin-top:6px">En el examen real necesitas 35 de 40 (87.5 %).</div>
+  <div class="row">
+   ${wrong.length?`<button class="btn" id="rw">Repetir solo mis ${wrong.length} errores</button>`:''}
+   <button class="btn sec" id="all">Empezar de nuevo</button>
+  </div></div>`;
+  if(wrong.length) document.getElementById('rw').onclick=()=>{round++; start(wrong);};
+  document.getElementById('all').onclick=()=>{round=1; start(Q.map((_,k)=>k));};
+}
+start(Q.map((_,k)=>k));
+</script>
+</body>
+</html>
