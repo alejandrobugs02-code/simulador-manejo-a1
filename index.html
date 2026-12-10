@@ -211,9 +211,9 @@ const EST=[
   por:"El evaluador primero dice tu auto (número o color de tu auto o de tu lona) y luego el cajón. Si confundes los números, te vas a otro cajón.",
   tip:"Repite la orden en voz baja: «paralelo nueve». No hay límite de tiempo: en la maniobra ve lo más lento que puedas."},
  {n:"Salir del paralelo",ico:"↖️",v:["ruta",169],dirs:[["izq","salir del cajón"],["der","volver al carril derecho"]],vel:"lento",man:"parout",
-  pasos:["Orden: «Paralelo 9, retírese»","Retroceso corto con timón a la derecha (sin intermitentes)","Timón todo a la izquierda, D, direccional IZQUIERDA","CABEZA afuera 5 segundos como mínimo, haya o no autos","Sal sin tocar el banderín ni pisar la línea central","Quédate en el carril DERECHO para entrar al óvalo"],
+  pasos:["Orden: «Paralelo 9, retírese»","Retroceso corto con timón a la derecha (sin intermitentes)","Timón todo a la izquierda, D, direccional IZQUIERDA","CABEZA afuera 8 segundos, haya o no autos","Sal sin tocar el banderín ni pisar la línea central","Quédate en el carril DERECHO para entrar al óvalo"],
   por:"Está prohibido entrar al óvalo por el carril izquierdo. Si un auto se está estacionando delante y te tapa, pasa a la izquierda con direccional y vuelve a la derecha con direccional, cada vez mirando con la cabeza.",
-  tip:"La cabeza es lo que más puntos quita: sin ella, falta muy grave (−10 de 20). Cuenta lento «mil uno… mil cinco» con la cabeza fuera.",ojo:"No sacar la cabeza = falta muy grave: te quedas en 10 y se aprueba con 14."},
+  tip:"La cabeza es lo que más puntos quita: sin ella, falta muy grave (−10 de 20). Cuenta lento «mil uno… mil ocho» con la cabeza fuera: 8 s te dejan margen sobre los 5 que pide un video y cerca de los 10 del otro.",ojo:"No sacar la cabeza = falta muy grave: te quedas en 10 y se aprueba con 14."},
  {n:"Óvalo · 1.ª vuelta",ico:"⭕",v:["ruta",251],dirs:[["der","salir por la curva 4"]],vel:"moderado",
   pasos:["Letrero azul: «Primera vuelta: use carril derecho»","Da la vuelta completa: NO tomes la primera salida (esa es de la ruta A)","Direccional DERECHA y sales por la curva 4"],
   por:"La ruta B da dos vueltas al óvalo: la primera por el carril derecho, para salir a la «vuelta libre»; la segunda por el izquierdo, para ir a la diagonal.",
@@ -231,7 +231,7 @@ const EST=[
   por:"La diagonal se entra de frente y se sale en reversa: es al revés que el paralelo.",
   tip:"Los 3 puntos se hacen en movimiento, muy lento, sin detenerte."},
  {n:"Salir de la diagonal",ico:"↩️",v:["ruta",452],dirs:[["int","en reversa"],["der","al salir"]],vel:"lento",man:"diagout",
-  pasos:["Orden: «Diagonal 8, retírese»","Intermitentes y R; baja el freno de mano si lo subiste","Atrás recto hasta que el paquete amarillo pase la manija","Todo a la izquierda hasta ver el banderín en el inicio del espejo","Para, apaga intermitentes, todo a la derecha, D, direccional DERECHA y cabeza"],
+  pasos:["Orden: «Diagonal 8, retírese»","Intermitentes y R; baja el freno de mano si lo subiste","Atrás recto hasta que el paquete amarillo pase la manija","Todo a la izquierda hasta ver el banderín en el inicio del espejo","Para, apaga intermitentes, todo a la derecha, D, direccional DERECHA y cabeza 8 s"],
   por:"En reversa los autos que pasan por el carril tienen preferencia: por eso miras bien atrás antes de mover el auto.",
   tip:"Más lento de lo que crees: si vas rápido, el punto «se pasa»."},
  {n:"Dos cambios a la derecha",ico:"➡️",v:["ruta",504],dirs:[["der","al central"],["der","al extremo derecho"]],vel:"fluido",
@@ -383,17 +383,17 @@ const MAN={
   ]},
  parout:{n:"Paralelo · salir",corto:"Paralelo salir",v:"par",tipo:"par",ini:null,cajon:7,
   inicio:["Orden: «Ya puede salir»"],
-  mnemo:"ATRÁS A LA MANIJA · CABEZA 5 · IZQUIERDA",
+  mnemo:"ATRÁS A LA MANIJA · CABEZA 8 · IZQUIERDA",
   tr:[
    {pre:["Timón TODO a la derecha","R — sin intermitentes: es un retroceso cortito"],mov:{dir:-1,vol:1,d:.8},marcha:"R",vol:1,luz:"no",mira:-140,miraT:"Ventana trasera izquierda",
     ref:"El banderín de la esquina de ATRÁS llega al INICIO de la manija",vista:{marco:"izq",obj:"banderin",pt:()=>PAR.esqAtras,marca:"INICIO DE LA MANIJA",mx:208},
-    haz:["PARA por completo","Timón TODO a la izquierda","D","Direccional IZQUIERDA","CABEZA por la ventana 5 segundos (haya o no autos)"],
+    haz:["PARA por completo","Timón TODO a la izquierda","D","Direccional IZQUIERDA","CABEZA por la ventana 8 segundos (haya o no autos)"],
     por:"El retroceso corto te da espacio: en el dibujo, sin él pasas a 44 cm del banderín de adelante; con él, a 78 cm. Es tu seguro para no tumbarlo.",
-    tip:"Cuenta los 5 segundos con la cabeza fuera y que se note: el evaluador tiene que VER que miras.",v:191},
+    tip:"Cuenta los 8 segundos con la cabeza fuera y que se note: el evaluador tiene que VER que miras.",v:191},
    {mov:{dir:1,vol:-1,ang:40},marcha:"D",vol:-1,luz:"izq",mira:-10,miraT:"Adelante y espejo izquierdo",ref:"Sales sin tocar el banderín de adelante",vista:{marco:"cabeza"},
     haz:["Sigue lento con todo a la izquierda","Cuida no pisar la línea central"],
     por:"Los autos que vienen por el carril tienen preferencia: por eso la cabeza va ANTES de mover el auto.",
-    tip:"La cabeza 5 s es el punto que más pesa: sin ella, −10 de 20.",ojo:"Sin cabeza: falta muy grave (−10 de 20).",v:199},
+    tip:"La cabeza 8 s es el punto que más pesa: sin ella, −10 de 20.",ojo:"Sin cabeza: falta muy grave (−10 de 20).",v:199},
    {mov:{dir:1,vol:1,ang:52.4},marcha:"D",vol:1,luz:"no",mira:0,miraT:"Al frente",ref:"Recto en el carril derecho",vista:{marco:"cabeza"},
     haz:["Endereza y apaga la direccional","Sigue por el carril DERECHO hacia el óvalo"],
     por:"No se entra al óvalo por el carril izquierdo.",tip:"Si un auto te tapa, rebásalo con direccional izquierda y vuelve con derecha.",v:210,fuente:"ruta"}
@@ -434,7 +434,7 @@ const MAN={
     tip:"Retrocede recto y lento: el que avanza por el carril tiene preferencia.",v:120},
    {mov:{dir:-1,vol:-1,ang:45},marcha:"R",vol:-1,luz:"int",mira:-28,miraT:"Al frente-izquierda: tu espejo",
     ref:"El banderín con tu número llega al INICIO del espejo izquierdo",vista:{marco:"espejo",obj:"banderin",num:8,pt:()=>BAND8,marca:"INICIO DEL ESPEJO"},
-    haz:["PARA por completo","Apaga las intermitentes","Timón TODO a la derecha","D","Direccional DERECHA","Voltea la cabeza: nadie en el carril central"],
+    haz:["PARA por completo","Apaga las intermitentes","Timón TODO a la derecha","D","Direccional DERECHA","Voltea la cabeza 8 s: nadie en el carril central"],
     por:"Ahí el auto ya quedó en el sentido de la pista: listo para salir hacia la derecha.",
     tip:"Para justo: si te pasas, quedas cruzado en el carril.",v:140},
    {mov:{lat:[3.5,8]},marcha:"D",vol:1,luz:"der",mira:120,miraT:"Cabeza: atrás a la derecha",ref:"Estás en el carril central",vista:{marco:"cabeza"},
@@ -667,7 +667,7 @@ const SIT=[
  {t:"Primera curva a la izquierda, después del semáforo",ok:"no",por:"Es una curva: la pista solo va hacia ahí."},
  {t:"Retrocedes para estacionar en paralelo",ok:"int",por:"En reversa para estacionar: intermitentes."},
  {t:"Retroceso cortito para salir del paralelo (timón a la derecha)",ok:"no",por:"El video lo dice claro: para ese pequeño retroceso no hay luz de emergencia."},
- {t:"Sales del cajón del paralelo",ok:"izq",por:"Vas a meterte al carril por la izquierda: direccional izquierda + cabeza 5 s."},
+ {t:"Sales del cajón del paralelo",ok:"izq",por:"Vas a meterte al carril por la izquierda: direccional izquierda + cabeza 8 s."},
  {t:"Óvalo, primera vuelta: sales por la curva 4",ok:"der",por:"Sales del óvalo hacia la derecha."},
  {t:"Vuelta en U a la derecha en la vuelta libre",ok:"no",por:"La pista te encauza: no hay elección."},
  {t:"Te alineas para el ceda el paso del óvalo (2.ª vez)",ok:"der",por:"Lo indica el video: derecha puesta al entrar."},
@@ -701,7 +701,7 @@ function vistaPracticar(a,b){
    <button data-p="orden"><b>🔢 Ordena la maniobra</b><span>Pon los puntos de cada maniobra en orden.</span></button>
    <button data-p="direc"><b>💡 ¿Direccional o no?</b><span>${SIT.length} situaciones de la ruta: sin, izquierda, derecha o intermitentes.</span></button>
    <button data-p="ensayo"><b>🪑 Ensayo en la silla (voz)</b><span>Cierra los ojos, manos en un volante imaginario: la voz te dicta la ruta y tú haces los movimientos.</span></button>
-   <button data-p="simulacro"><b>🎯 Simulacro de ruta B</b><span>Toda la ruta en orden, con la cabeza 5 s y los PARE contados.</span></button>
+   <button data-p="simulacro"><b>🎯 Simulacro de ruta B</b><span>Toda la ruta en orden, con la cabeza 8 s y los PARE contados.</span></button>
   </div>
   <div class="card"><h2>Cómo estudiar para que se quede</h2>
    <ol class="small">
@@ -851,7 +851,7 @@ function bancoSimulacro(){
   q.push({st:2,tipo:"orden",t:"Escucha la orden del evaluador",por:"El último número es el cajón. El primero (y el color) es tu auto."});
   ["parin"].forEach(k=>MAN[k].tr.forEach((t,j)=>una(2,`Paralelo · ${t.ref}`,t.haz.join(" · "),mezcla(TRAMOS.filter(x=>x.k!==k||x.i!==j)).slice(0,2).map(x=>x.t.haz.join(" · ")),t.por)));
   una(3,"Orden: «Ya puede salir». Lo primero:","Timón todo a la derecha y R sin intermitentes, hasta el banderín de atrás en el inicio de la manija",["Direccional izquierda y salir de frente","Intermitentes, R y timón a la izquierda"],"El retroceso corto te da espacio para no tumbar el banderín.");
-  hold(3,"Cabeza afuera antes de salir del paralelo. Mantén apretado el tiempo que la tienes fuera.",5,"5 segundos como mínimo, haya o no autos.",true);
+  hold(3,"Cabeza afuera antes de salir del paralelo. Mantén apretado el tiempo que la tienes fuera.",8,"8 segundos, haya o no autos.",true);
   dirq(3,"Sales del cajón del paralelo","izq","Izquierda + cabeza.");
   dirq(4,"Primera vuelta al óvalo: sales por la curva 4","der","1.ª vuelta = derecha.");
   una(5,"Recta de la vuelta libre: ¿velocidad?","20 a 30 km/h",["10 a 15 km/h","35 a 40 km/h"],"Ir muy lento descuenta; más de 30, también.");
@@ -869,7 +869,7 @@ function bancoSimulacro(){
 function pSimulacro(){
   const cola=bancoSimulacro();let i=0,bien=0,grave=false;
   const fin=()=>{const pct=Math.round(bien/cola.length*100);const b=store.get("rb3.mejor",null);if(!grave&&(b===null||pct>b))store.set("rb3.mejor",pct);
-    app.innerHTML=`<h1>Resultado</h1><div class="card"><p class="big">${bien}/${cola.length} · ${pct}%</p>${grave?`<div class="ojo"><b>Falta muy grave</b>No sostuviste la cabeza 5 segundos: en el examen eso resta 10 de 20.</div>`:""}<p class="small mut">No es la nota del examen: el evaluador usa su propia hoja. Sirve para ver qué repasar.</p><button class="btn" id="otra">Otro simulacro</button>${volverP()}</div>`;$("#otra").onclick=pSimulacro;enlazarVolver()};
+    app.innerHTML=`<h1>Resultado</h1><div class="card"><p class="big">${bien}/${cola.length} · ${pct}%</p>${grave?`<div class="ojo"><b>Falta muy grave</b>No sostuviste la cabeza 8 segundos: en el examen eso resta 10 de 20.</div>`:""}<p class="small mut">No es la nota del examen: el evaluador usa su propia hoja. Sirve para ver qué repasar.</p><button class="btn" id="otra">Otro simulacro</button>${volverP()}</div>`;$("#otra").onclick=pSimulacro;enlazarVolver()};
   const cerrar=(ok,txt,por,esGrave)=>{if(ok)bien++;if(esGrave)grave=true;$("#z").insertAdjacentHTML("beforeend",`<div class="res ${ok?"":"no"}"><b>${ok?"✓":"✗"} ${esc(txt)}</b>${por?`<p>${esc(por)}</p>`:""}${esGrave?`<p><b>Falta muy grave: −10.</b></p>`:""}</div><button class="btn" id="sig">Siguiente</button>`);$("#sig").onclick=()=>{i++;una()};$("#sig").scrollIntoView({block:"nearest"})};
   const una=()=>{
     limpiar();if(i>=cola.length)return fin();
@@ -913,12 +913,12 @@ function vistaChuleta(){
   <div class="card"><h2>⚠️ Lo que más resta</h2><div>Sin CABEZA al salir: <b>−10 de 20</b> (se aprueba con 14). · Ir muy lento: en recta <b>20–30 km/h</b>. · Tocar banderines o pisar líneas. · Paradas innecesarias.</div></div>
   <div class="card"><h2>🗺 Orden</h2><div>Partida → semáforo → <b>PARALELO</b> → óvalo 1.ª (carril der.) → vuelta libre → óvalo 2.ª (carril izq.) → <b>DIAGONAL</b> → der., der. → salida → ciclovía 5 s → PARE 5 s.</div></div>
   <div class="card"><h2>🅿️ Paralelo · <span class="mnemo">${MAN.parin.mnemo}</span></h2><table class="tabla"><tr><th>#</th><th>Veo</th><th>Hago</th></tr>${fila("parin")}</table>
-   <p><b>Salir:</b> todo der. + R (sin intermitentes) hasta banderín de atrás en el inicio de la manija → todo izq., D, direccional IZQ., <b>CABEZA 5 s</b>.</p></div>
+   <p><b>Salir:</b> todo der. + R (sin intermitentes) hasta banderín de atrás en el inicio de la manija → todo izq., D, direccional IZQ., <b>CABEZA 8 s</b>.</p></div>
   <div class="card"><h2>↙️ Diagonal · <span class="mnemo">${MAN.diagin.mnemo}</span></h2><table class="tabla"><tr><th>#</th><th>Veo</th><th>Hago</th></tr>${fila("diagin")}</table>
-   <p><b>Salir:</b> intermitentes + R recto → paquete amarillo pasa la manija: todo izq. → banderín al inicio del espejo: PARA, apaga, todo der., D, direccional DER., cabeza.</p></div>
+   <p><b>Salir:</b> intermitentes + R recto → paquete amarillo pasa la manija: todo izq. → banderín al inicio del espejo: PARA, apaga, todo der., D, direccional DER., <b>cabeza 8 s</b>. Luego der. al central y der. al extremo derecho.</p></div>
   <div class="card"><h2>💡 Direccionales</h2><div><b>SIN:</b> partida, curvas, U con triángulos amarillos. <b>SÍ:</b> salir de un cajón, cambio de carril, salir del óvalo, hacia la diagonal, giro tras la ciclovía. <b>Intermitentes:</b> solo al retroceder para estacionar o salir de la diagonal.</div>
    <div class="cancion" style="margin-top:5px">${CANCION.map(c=>`<span class="c ${DIR[c.d][1]}">${{no:"sin",izq:"◀ izq",der:"der ▶",int:"◀▶"}[c.d]}</span>`).join("")}</div></div>
-  <div class="card"><h2>🧠 Frases para recordar</h2><div>«Pestaña y ceja»: alinea antes de buscar el punto. · «1.ª vuelta derecha, 2.ª izquierda». · «Triángulos amarillos = sin direccional». · «Mil uno… mil cinco» en ciclovía, PARE y cabeza. · Timón a tope ↔ centro = <b>1½ vuelta</b>.</div></div>
+  <div class="card"><h2>🧠 Frases para recordar</h2><div>«Pestaña y ceja»: alinea antes de buscar el punto. · «1.ª vuelta derecha, 2.ª izquierda». · «Triángulos amarillos = sin direccional». · «Mil uno… mil cinco» en ciclovía y PARE; «… mil ocho» con la cabeza. · Timón a tope ↔ centro = <b>1½ vuelta</b>.</div></div>
   <button class="btn sec noprint" id="imp">Imprimir o guardar en PDF</button></div>`;
   $("#imp").onclick=()=>print();
 }
@@ -936,13 +936,15 @@ const CAMBIOS=[
  ["Velocidad","En rectas 20–30 km/h, como pide el video (antes: «unos 20, nunca menos de 15»)."],
  ["Ciclovía y PARE","Ciclovía: 1,5 m antes y 5 s (antes 3 s). PARE final: puedes pisar las letras, 5 s, avanzas un poco y entregas."],
  ["Curvas e islas","Las curvas y las vueltas en U con triángulos amarillos van SIN direccional. El giro después de la ciclovía, CON direccional."],
- ["Número y color","Resuelto: el primero es tu auto («nueve rojo» o «auto negro»); el último número es tu cajón."]
+ ["Número y color","Resuelto: el primero es tu auto («nueve rojo» o «auto negro»); el último número es tu cajón."],
+ ["Dos cambios a la derecha","Van al salir de la DIAGONAL (confirmado por ti el 10-dic), no al salir del paralelo."],
+ ["Cabeza","8 segundos al salir de cada estacionamiento (tu decisión: un video pide 5 y otro 10)."]
 ];
 function vistaInicio(){
   app.innerHTML=`<h1>Tu examen práctico, paso a paso</h1>
   <p class="mut">Ruta B del circuito de Comas, armada con los 3 videos que elegiste (revisados cuadro por cuadro) y con lo que viviste en tu primer intento.</p>
   <div class="card"><h2>Las 5 reglas de oro</h2><ol class="pasos">
-   <li><b>Cabeza afuera 5 segundos</b> al salir de cada estacionamiento. Sin ella: −10 de 20.</li>
+   <li><b>Cabeza afuera 8 segundos</b> al salir de cada estacionamiento. Sin ella: −10 de 20.</li>
    <li><b>Direccional solo cuando eliges:</b> cambio de carril, salir de un cajón, salir del óvalo. Curvas y triángulos amarillos: sin.</li>
    <li><b>Rápido donde se puede, lento donde se debe:</b> rectas 20–30 km/h; maniobras lo más lento posible (no hay límite de tiempo).</li>
    <li><b>Intermitentes solo en reversa para estacionar</b> y para salir de la diagonal.</li>
@@ -957,8 +959,7 @@ function vistaInicio(){
   <details class="card"><summary>Qué corregí respecto a la versión anterior (${CAMBIOS.length})</summary>${CAMBIOS.map(([t,x])=>`<p><b>${esc(t)}.</b> ${esc(x)}</p>`).join("")}</details>
   <details class="card"><summary>Lo que aún debes confirmar en tu práctica</summary><ul class="small">
    <li>Cada punto se ajusta a tu talla: anótalo en «Mi ajuste» dentro de cada paso.</li>
-   <li>Cabeza: el video del paralelo dice 5 s y el de la ruta dice 10. Cuenta lento al menos 5.</li>
-   <li>Tú recordabas los dos cambios a la derecha al salir del paralelo; en el video aparecen al salir de la diagonal. Lo seguro: antes del óvalo, estar en el carril derecho, cambiando de uno en uno con direccional y cabeza.</li>
+
    <li>El auto del video es automático (D, R, P), como el tuyo.</li></ul></details>
   <p class="tiny mut">Simulador de estudio, no oficial. La nota la pone el evaluador del MTC.</p>`;
   $$("[data-go]").forEach(b=>b.onclick=()=>ruteo(b.dataset.go));
