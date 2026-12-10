@@ -3,161 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Simulador didáctico del examen práctico de manejo A-I, circuito de Comas, ruta B. No es oficial.">
+<meta name="description" content="Simulador didáctico del examen práctico de manejo A-I, circuito de Comas, ruta B, con los puntos de referencia paso a paso. No es oficial.">
 <title>Ruta B Comas · práctico A-I</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30' fill='%23c8102e'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#eef1f8;--card:#fff;--ink:#101830;--mut:#52607c;--line:#d5dbe9;--soft:#f3f5fb;--pri:#3730a3;--pri-ink:#fff;
-  --ok:#126c34;--ok-s:#dbf3e3;--bad:#b01c1c;--bad-s:#fde4e4;--warn:#8a4b06;--warn-s:#fdf0d3;--gen:#6b21a8;--gen-s:#f1e6fc;--ref:#075985;--ref-s:#dcf0fd;
-  --grass:#b9dc8a;--road:#5a5d63;--paint:#fff;--car:#4f46e5;
+  --bg:#eef1f7;--card:#fff;--ink:#111a2e;--mut:#56627c;--line:#d6dbe8;--soft:#f4f6fb;--pri:#3b2fd6;--pri-ink:#fff;
+  --ok:#11703a;--ok-s:#dcf4e5;--bad:#b4161b;--bad-s:#fde3e3;--amb:#9a5800;--amb-s:#fff1d6;--ref:#0b6aa2;--ref-s:#ddf1fd;--vio:#6b21a8;--vio-s:#f1e6fc;
+  --asf:#5b5f66;--asf2:#6b6f77;--arena:#e2d3b3;--pint:#fff;
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --bg:#0b1020;--card:#141c32;--ink:#e8ecf6;--mut:#9fabc6;--line:#2a3552;--soft:#1a2340;--pri:#9b96ff;--pri-ink:#0b1020;
-  --ok:#5ee08e;--ok-s:#10301f;--bad:#ff8585;--bad-s:#3b1719;--warn:#fbc34a;--warn-s:#382908;--gen:#d3a6ff;--gen-s:#2c1a42;--ref:#7fd0ff;--ref-s:#0c2c42;
-  --grass:#31502a;--road:#3b3f47;--paint:#d9dce3;--car:#8b85ff;
+  --bg:#0b1020;--card:#151d33;--ink:#e9edf7;--mut:#a1adc8;--line:#2b3655;--soft:#1b2442;--pri:#9d97ff;--pri-ink:#0b1020;
+  --ok:#5fe090;--ok-s:#10301f;--bad:#ff8a8a;--bad-s:#3c1719;--amb:#fbc34a;--amb-s:#382908;--ref:#7fd0ff;--ref-s:#0c2c42;--vio:#d3a6ff;--vio-s:#2c1a42;
+  --asf:#3c4048;--asf2:#474b54;--arena:#5d5440;--pint:#dde0e7;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4;font-size:16px;overflow-wrap:break-word}
-button,textarea,input{font:inherit;color:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.42;font-size:16px;overflow-wrap:break-word}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 a{color:var(--pri)}
-header{display:flex;align-items:center;gap:8px;max-width:600px;margin:0 auto;padding:6px 12px 0}
-header b{font-size:1rem;flex:1}
-header button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:.8rem;min-height:40px}
-main{max-width:600px;margin:0 auto;padding:2px 12px calc(86px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:8px;max-width:980px;margin:0 auto;padding:8px 14px 0}
+header b{flex:1;font-size:1rem}
+header button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:.8rem;min-height:38px}
+main{max-width:980px;margin:0 auto;padding:4px 14px calc(90px + env(safe-area-inset-bottom))}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;max-width:100px;min-width:0;min-height:52px;border:0;background:none;padding:6px 0 8px;font-size:.72rem;font-weight:600;color:var(--mut)}
-nav button i{display:block;font-style:normal;font-size:1.15rem;line-height:1.2}
+nav button{flex:1;max-width:120px;min-height:56px;border:0;background:none;padding:6px 0 8px;font-size:.74rem;font-weight:700;color:var(--mut)}
+nav button i{display:block;font-style:normal;font-size:1.2rem;line-height:1.25}
 nav button[aria-current=page]{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
-h1{font-size:1.2rem;margin:6px 0 4px;line-height:1.2}
-h2{font-size:1.02rem;margin:0 0 8px}
+h1{font-size:1.3rem;margin:8px 0 4px;line-height:1.2}
+h2{font-size:1.05rem;margin:0 0 6px}
+h3{font-size:.95rem;margin:10px 0 4px}
 p{margin:6px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
-.mut{color:var(--mut)}.small{font-size:.84rem}
-.chip{display:inline-block;font-size:.66rem;font-weight:800;padding:0 7px;border-radius:99px;vertical-align:middle;white-space:nowrap;border:1.5px solid transparent;line-height:1.55}
-.chip.tu{background:var(--ok-s);color:var(--ok);border-color:var(--ok)}
-.chip.ref{background:var(--ref-s);color:var(--ref);border-color:var(--ref)}
-.chip.guia{background:var(--warn-s);color:var(--warn);border:1.5px dashed var(--warn)}
-.chip.gente{background:var(--gen-s);color:var(--gen);border:1.5px dotted var(--gen)}
-.chip.ej{background:var(--soft);color:var(--mut);border:1.5px dashed var(--mut)}
-.chip.ojo{background:var(--bad);color:var(--card)}
-.btn{display:block;width:100%;min-height:48px;margin-top:9px;border-radius:12px;border:0;background:var(--pri);color:var(--pri-ink);font-weight:700;padding:10px}
+ul,ol{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:10px}
+.mut{color:var(--mut)}.small{font-size:.85rem}.tiny{font-size:.74rem}
+.btn{display:block;width:100%;min-height:48px;margin-top:9px;border-radius:12px;border:0;background:var(--pri);color:var(--pri-ink);font-weight:800;padding:10px}
 .btn.sec{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .btn[disabled]{opacity:.4;cursor:default}
 .row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
-.seg{display:flex;gap:6px;margin-top:6px}
-.seg button{flex:1;min-width:0;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:.76rem;font-weight:700;padding:3px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{flex:1 1 auto;min-height:42px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:.8rem;font-weight:800;padding:4px 8px}
 .seg button.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
-ol.acc{list-style:none;margin:4px 0 0;padding:0;counter-reset:a}
-ol.acc li{counter-increment:a;position:relative;padding:8px 6px 8px 38px;border-top:1px solid var(--line)}
-ol.acc li::before{content:counter(a);position:absolute;left:4px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--pri);color:var(--pri-ink);font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center}
-ol.acc li.f{background:var(--bad-s);border-radius:8px}
-ol.acc li.f::before{background:var(--bad);color:var(--card)}
-.truco{background:var(--ref-s);border-radius:10px;padding:9px 11px;margin-top:10px;font-weight:600}
-.nota{border-radius:10px;padding:8px 11px;margin-top:8px;font-size:.86rem;background:var(--soft);border:1px solid var(--line)}
-.nota.ojo{background:var(--bad-s);border:1.5px solid var(--bad);font-weight:600}
-.nota.gente{background:var(--gen-s);border:1.5px dotted var(--gen)}
-details{margin-top:8px;font-size:.88rem}
-summary{min-height:40px;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--pri);cursor:pointer}
-summary::before{content:"▸"}details[open]>summary::before{content:"▾"}
-svg{display:block;width:100%;height:auto}
-.map{background:var(--grass);border-radius:14px;margin-top:6px;overflow:hidden}
-.map svg{height:220px}
-.maplbl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.74rem;color:var(--mut)}
-.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:4px}
-.dots button{min-height:40px;min-width:0;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:.85rem;font-weight:800;padding:0}
-.dots button.f{border:2px solid var(--bad);color:var(--bad)}
-.dots button.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
-.opt{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;text-align:left;margin-top:7px;padding:10px;border-radius:11px;border:2px solid var(--line);background:var(--soft)}
-.opt b{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--mut);display:flex;align-items:center;justify-content:center;font-size:.8rem}
-.opt.on{border-color:var(--pri)}.opt.on b{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
-.opt.v,.grid button.v{border-color:var(--ok);background:var(--ok-s)}
-.opt.m,.grid button.m{border-color:var(--bad);background:var(--bad-s)}
-.opt em{display:block;font-style:normal;font-size:.76rem;font-weight:800}
-.opt.v em{color:var(--ok)}.opt.m em{color:var(--bad)}
-.res{border-radius:11px;padding:10px 11px;margin-top:10px;background:var(--ok-s);border:1px solid var(--ok)}
-.res.no{background:var(--bad-s);border-color:var(--bad)}
-.res ol,.res ul{margin:6px 0 0;padding-left:20px}
-.hold{width:150px;height:150px;border-radius:50%;margin:12px auto 4px;display:block;border:6px solid var(--pri);background:var(--soft);font-weight:800;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
-.hold.on{background:var(--pri);color:var(--pri-ink)}
-.bar{height:7px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--pri)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
-.grid button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--soft);font-weight:700}
-.grid button.on{border-color:var(--pri);background:var(--pri);color:var(--pri-ink)}
-.grid button.v,.grid button.m{color:var(--ink)}
-.regla{border:2px solid var(--ref);background:var(--ref-s);border-radius:12px;padding:6px 10px;margin-top:6px}
-.regla .l{display:grid;grid-template-columns:52px 1fr;gap:6px;font-weight:700;line-height:1.25;margin:2px 0;white-space:pre-wrap}
-.regla .l i{font-style:normal;font-size:.72rem;font-weight:900;color:var(--ref);padding-top:2px}
-.regla small{display:block;color:var(--mut);font-weight:600}
-.scene{background:var(--road);border-radius:14px;margin-top:6px;overflow:hidden}
-.scene svg{height:clamp(230px,38vh,420px)}
-.dash{display:grid;grid-template-columns:128px 1fr;gap:6px;margin-top:8px}
-.wheel,.tiles>div{background:var(--card);border:1px solid var(--line);border-radius:10px}
-.wheel{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.82rem;font-weight:900;text-align:center;padding:6px 2px;line-height:1.15}
-.wheel svg{width:96px;height:96px;margin-bottom:4px;transition:transform .35s}
-.tiles{display:grid;gap:6px;min-width:0}
-.tiles>div{padding:4px 8px;font-size:.8rem;font-weight:700;min-width:0}
-.tiles small{display:block;font-size:.6rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.tiles>div.lit{background:var(--warn-s);border-color:var(--warn)}
-.pt{border-left:5px solid var(--ref)}
-textarea{width:100%;min-height:64px;border-radius:9px;border:1px solid var(--line);background:var(--soft);padding:7px;margin-top:2px;resize:vertical}
-label{display:block;font-size:.8rem;font-weight:800;color:var(--mut);margin-top:7px}
-label.chk{display:flex;align-items:center;gap:8px;min-height:40px}
-label.chk input{width:22px;height:22px}
-.link{border:0;background:none;color:var(--pri);font-weight:700;min-height:40px;min-width:40px;padding:4px 0;margin-right:16px}
-input[type=range]{display:block;width:100%;height:40px;margin:0}
-.chu{font-size:.76rem;line-height:1.24;margin-top:4px;padding:4px 9px}
-.chu h2{font-size:.78rem;margin:0}
-.chu div{white-space:pre-wrap}
-.chu .chip{font-size:.56rem}
-.chu .f{color:var(--bad);font-weight:800}
-.gcard p{margin:8px 0}
-.src{font-size:.74rem;color:var(--mut)}
-.pre{white-space:pre-wrap}
-.barra{display:flex;align-items:center;gap:10px;margin-top:6px}
-.barra label.chk{margin:0;white-space:nowrap;gap:5px}
-.mirada{font-size:.84rem;margin-top:5px;padding:5px 10px;border-radius:10px;background:var(--warn-s);line-height:1.25}
-.scene.asiento svg{height:auto;max-height:min(420px,62vh)}
-.grid.dos{grid-template-columns:1fr 1fr}
-.grave{font-weight:900;color:var(--bad);margin:6px 0 0}
-.seq{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
-.seq b{font-size:.8rem;padding:4px 9px;border-radius:9px;border:2px solid var(--line);background:var(--card);line-height:1.3}
-.seq b.luz{background:var(--warn-s);border-color:var(--warn)}
-.seq b.int{background:var(--warn);border-color:var(--warn);color:var(--card)}
-.seq b.stop{background:var(--bad-s);border-color:var(--bad)}
-.seq b.m{background:var(--ref-s);border-color:var(--ref)}
-.seq b.vel{background:var(--ok-s);border-color:var(--ok)}
-.seq i{font-style:normal;color:var(--mut)}
-.niv{display:inline-block;font-size:.66rem;font-weight:800;line-height:1.55;padding:0 7px;border-radius:99px;border:1.5px solid var(--mut);color:var(--ink);vertical-align:middle}
-.niv.tuya{background:var(--ref-s);border-color:var(--ref)}
-.niv.dos{background:var(--ok-s);border-color:var(--ok)}
-.niv.una{background:var(--warn-s);border-color:var(--warn)}
-.niv.esq{background:var(--soft);border-style:dashed}
-.cmp h2{margin:0}
-@keyframes bl{50%{opacity:.12}}
+.why{background:var(--ref-s);border-left:5px solid var(--ref);border-radius:10px;padding:8px 11px;margin-top:9px}
+.tip{background:var(--amb-s);border-left:5px solid var(--amb);border-radius:10px;padding:8px 11px;margin-top:9px}
+.ojo{background:var(--bad-s);border-left:5px solid var(--bad);border-radius:10px;padding:8px 11px;margin-top:9px;font-weight:600}
+.why b:first-child,.tip b:first-child,.ojo b:first-child{display:block;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.why b:first-child{color:var(--ref)}.tip b:first-child{color:var(--amb)}.ojo b:first-child{color:var(--bad)}
+.vid{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:800;text-decoration:none;border:1.5px solid #d0021b;color:#d0021b;border-radius:99px;padding:3px 10px;margin-top:8px;background:var(--card)}
+:root[data-theme=dark] .vid{border-color:#ff6b6b;color:#ff6b6b}
+.vid::before{content:"▶";font-size:.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.c{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;font-weight:800;padding:3px 9px;border-radius:9px;border:2px solid var(--line);background:var(--card);line-height:1.25}
+.c.izq,.c.der{background:var(--amb-s);border-color:var(--amb)}
+.c.int{background:var(--amb);border-color:var(--amb);color:var(--card)}
+.c.no{background:var(--soft);border-style:dashed;color:var(--mut)}
+.c.stop{background:var(--bad-s);border-color:var(--bad)}
+.c.vel{background:var(--ok-s);border-color:var(--ok)}
+.c.mar{background:var(--ref-s);border-color:var(--ref)}
+.c.vol{background:var(--vio-s);border-color:var(--vio)}
+.arr{color:var(--mut);font-weight:900}
 .blink{animation:bl .8s steps(1) infinite}
+@keyframes bl{50%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.blink{animation:none}}
-@media (orientation:landscape) and (max-height:520px){
-  html{scroll-padding-bottom:64px}
-  header{display:none}
-  main{max-width:820px;padding-bottom:64px}
-  nav button{min-height:44px;padding:4px 0}nav button i{display:none}
-  .man{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"esc regla" "esc resto";gap:0 10px;align-items:start}
-  .m-regla{grid-area:regla}.m-esc{grid-area:esc}.m-resto{grid-area:resto}
-  .scene svg{height:calc(100vh - 252px);min-height:120px}
-  label.chk{margin-top:0}
-  .map svg{height:55vh}
-  .dots{grid-template-columns:repeat(12,1fr)}
-  .as{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"juego info" "juego post";gap:0 10px;align-items:start}
-  .as-info{grid-area:info}.as-juego{grid-area:juego}.as-post{grid-area:post}
-  .scene.asiento svg{height:auto;max-height:max(130px,calc(100vh - 218px))}
-  .as-juego .btn{margin-top:6px}
-}
+svg{display:block;width:100%;height:auto}
+/* ruta */
+.mapa{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:8px;padding:4px}
+.mapa svg{max-height:420px}
+.mapa .st{cursor:pointer}
+.lay{display:grid;gap:12px}
+@media(min-width:860px){.lay{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.lay>.sticky{position:sticky;top:6px}}
+ol.pasos{list-style:none;padding:0;counter-reset:p;margin:6px 0 0}
+ol.pasos li{counter-increment:p;position:relative;padding:7px 6px 7px 38px;border-top:1px solid var(--line);margin:0}
+ol.pasos li::before{content:counter(p);position:absolute;left:4px;top:7px;width:25px;height:25px;border-radius:50%;background:var(--pri);color:var(--pri-ink);font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.cancion{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.cancion .c{font-size:.72rem;padding:2px 7px;cursor:pointer}
+.cancion .c.on{outline:3px solid var(--pri);outline-offset:1px}
+/* maniobras */
+.esc{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--asf)}
+.esc.top svg{max-height:330px}
+.esc.seat{background:#9cc8ef}
+.esc.seat svg{max-height:300px}
+.etq{font-size:.72rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:8px 0 3px}
+.hasta{border:2.5px solid var(--ref);background:var(--ref-s);border-radius:12px;padding:8px 11px;font-weight:800;font-size:1.02rem}
+.hasta small{display:block;font-weight:700;color:var(--mut);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+.haz{border:2.5px solid var(--ok);background:var(--ok-s);border-radius:12px;padding:6px 11px}
+.haz ol{margin:2px 0;padding-left:20px}.haz li{font-weight:700}
+.haz small{display:block;font-weight:700;color:var(--mut);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0 2px}
+.dots button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:900;font-size:.85rem;padding:0}
+.dots button.on{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.dots button.hecho{border-color:var(--ok)}
+input[type=range]{display:block;width:100%;height:36px;margin:2px 0}
+textarea{width:100%;min-height:54px;border-radius:9px;border:1px solid var(--line);background:var(--soft);padding:7px;resize:vertical}
+details{margin-top:8px}
+summary{min-height:38px;display:flex;align-items:center;gap:6px;font-weight:800;color:var(--pri);cursor:pointer}
+summary::before{content:"▸"}details[open]>summary::before{content:"▾"}
+.ocu{border:2.5px dashed var(--pri);border-radius:12px;padding:12px;text-align:center;font-weight:800;margin-top:8px}
+label.chk{display:flex;align-items:center;gap:8px;min-height:40px;font-weight:700;font-size:.88rem}
+label.chk input{width:22px;height:22px}
+/* practicar */
+.menu{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:620px){.menu{grid-template-columns:1fr 1fr}}
+.menu button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;min-height:84px}
+.menu button b{display:block;font-size:1rem}
+.menu button span{display:block;font-size:.84rem;color:var(--mut);margin-top:3px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;min-height:48px;text-align:left;margin-top:7px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--soft);font-weight:650}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--mut);display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.opt.on{border-color:var(--pri)}.opt.on b{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.opt.v{border-color:var(--ok);background:var(--ok-s)}.opt.m{border-color:var(--bad);background:var(--bad-s)}
+.opt em{display:block;font-style:normal;font-size:.76rem;font-weight:900}
+.opt.v em{color:var(--ok)}.opt.m em{color:var(--bad)}
+.res{border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--ok-s);border:1.5px solid var(--ok)}
+.res.no{background:var(--bad-s);border-color:var(--bad)}
+.bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--pri)}
+.hold{width:160px;height:160px;border-radius:50%;margin:12px auto 4px;display:block;border:7px solid var(--pri);background:var(--soft);font-weight:900;font-size:1rem;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.hold.on{background:var(--pri);color:var(--pri-ink)}
+.big{font-size:1.6rem;font-weight:900;text-align:center;margin:6px 0}
+.grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:8px}
+.grid3 button{min-height:54px;border-radius:12px;border:2px solid var(--line);background:var(--soft);font-weight:900}
+.grid3 button.v{border-color:var(--ok);background:var(--ok-s)}.grid3 button.m{border-color:var(--bad);background:var(--bad-s)}
+/* chuleta */
+.chu{font-size:.86rem;line-height:1.3}
+.chu .card{padding:9px 11px;margin-top:7px}
+.chu h2{font-size:.9rem;margin:0 0 3px}
+.mnemo{font-weight:900;color:var(--vio);font-size:.95rem}
+.tabla{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:6px}
+.tabla td,.tabla th{border-top:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}
+.tabla th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.kpi div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.kpi b{display:block;font-size:1.35rem}
+.kpi span{font-size:.72rem;color:var(--mut);font-weight:700}
+@media print{nav,header,.noprint{display:none!important}main{padding:0}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -167,945 +149,836 @@ input[type=range]{display:block;width:100%;height:40px;margin:0}
 <noscript>Este simulador necesita JavaScript.</noscript>
 <script>
 "use strict";
-/* ---------- utilidades ---------- */
+/* =========================================================
+   Simulador didáctico de la ruta B (Comas), examen práctico A-I.
+   Fuente principal: 3 videos de Brevetes SOTO Perú (2026), revisados
+   fotograma a fotograma: ruta B, paralelo y diagonal. Más lo que vivió
+   Alejandro en su examen del 2026-12-07. No es oficial.
+   ========================================================= */
 const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mezcla=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
-const azar=a=>a[Math.floor(Math.random()*a.length)];
-const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
-const esObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
-const tiene=(o,k)=>typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);
-const txt=v=>typeof v==="string"?v.slice(0,300):"";
-const CHIP={tu:"✓ confirmado",ref:"★ tuyo",guia:"? guía",gente:"gente",ej:"ejemplo"};
-const chip=t=>`<span class="chip ${t}">${CHIP[t]}</span>`;
-const OJO='<span class="chip ojo">OJO</span>';
-let timers=[],raf=0,soltarHold=null;
-const limpiar=()=>{timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);soltarHold&&soltarHold();try{speechSynthesis.cancel()}catch{}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const RAD=Math.PI/180;
+let raf=0,timers=[];
+const limpiar=()=>{cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch{}};
 const quieto=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-function animar(ms,fn){
+function animar(ms,fn,fin){
   cancelAnimationFrame(raf);
-  if(quieto()||document.hidden){fn(1);return}
+  if(quieto()){fn(1);fin&&fin();return}
   let t0=null;
-  const paso=t=>{if(t0===null)t0=t;const k=Math.max(0,Math.min(1,(t-t0)/ms));fn(k);if(k<1)raf=requestAnimationFrame(paso)};
+  const paso=t=>{if(t0===null)t0=t;const k=Math.min(1,(t-t0)/ms);fn(k);if(k<1)raf=requestAnimationFrame(paso);else fin&&fin()};
   raf=requestAnimationFrame(paso);
 }
-/* contra el doble toque: tras pintar, se ignoran toques ~350 ms */
-let libre=0;
-const bloquear=()=>{libre=performance.now()+350};
-app.addEventListener("click",e=>{if(e.isTrusted&&performance.now()<libre){e.preventDefault();e.stopPropagation()}},true);
+const hayVoz=()=>"speechSynthesis"in window&&"SpeechSynthesisUtterance"in window;
+function hablar(t,alTerminar){
+  if(!hayVoz()){alTerminar&&alTerminar();return}
+  try{const u=new SpeechSynthesisUtterance(t);u.lang="es-PE";u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("es"));if(v)u.voice=v;if(alTerminar)u.onend=alTerminar;speechSynthesis.speak(u)}catch{alTerminar&&alTerminar()}
+}
 
 /* ---------- tema ---------- */
-const sistemaOscuro=matchMedia("(prefers-color-scheme: dark)");
-function ponerTema(){const t=store.get("rb.tema",null);document.documentElement.dataset.theme=t==="dark"||t==="light"?t:sistemaOscuro.matches?"dark":"light"}
-$("#tema").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";store.set("rb.tema",t);document.documentElement.dataset.theme=t};
-sistemaOscuro.addEventListener("change",ponerTema);ponerTema();
+const oscuroSis=matchMedia("(prefers-color-scheme: dark)");
+function ponerTema(){const t=store.get("rb3.tema",null);document.documentElement.dataset.theme=t==="dark"||t==="light"?t:oscuroSis.matches?"dark":"light"}
+$("#tema").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";store.set("rb3.tema",t);document.documentElement.dataset.theme=t};
+oscuroSis.addEventListener("change",ponerTema);ponerTema();
 
-/* ---------- puntos de referencia: una sola regla corta (veo / hago) en todas las pestañas ---------- */
-const PUNTOS=[
- {id:"p1",m:"par",st:3,n:"Ref 1",src:"ref",veo:"Miro a la derecha: palito en la manija trasera del copiloto",hago:"Paro. Intermitentes, R, TODO DERECHA",
-  mas:"Pegado lo más a la derecha posible, avanzo hasta ahí."},
- {id:"p2",m:"par",st:3,n:"Ref 2",src:"ref",veo:"Miro a la izquierda: palito al medio de la manija detrás de mí",hago:"TODO IZQUIERDA y sigo en R",
-  mas:"Como se dictó: «girando para la izquierda, en la manija del asiento detrás mío, aproximadamente al medio, el siguiente palito»."},
- {id:"p3",m:"par",st:3,n:"Ref 3",src:"ref",veo:"Palo delantero izquierdo al centro del timón",hago:"D, avanzo y ENDEREZO",
-  mas:"Para verlo das un vistazo al frente estando en R: por confirmar con el instructor."},
- {id:"p4",m:"par",st:3,n:"Al terminar",src:"ref",veo:"Auto recto en el cajón",hago:"Espero al instructor",mas:""},
- {id:"p5",m:"par",st:4,n:"Salida",src:"ej",veo:"",hago:"",
-  mas:"Dos fuentes: R un poco con el timón a la derecha, luego todo a la izquierda, cabeza y salir. Varía según auto y estatura."},
- {id:"d1",m:"diag",st:8,n:"Ref 1",src:"ref",veo:"Palito al medio de mi manija",hago:"TODO IZQUIERDA",
-  mas:"Entrada de frente. Por confirmar: qué manija y qué palito."},
- {id:"d2",m:"diag",st:8,n:"Enderezar",src:"ej",veo:"",hago:"",mas:"Ejemplo: devolver el volante cuando el banderín de tu cajón queda delante. Varía según auto y estatura."},
- {id:"d3",m:"diag",st:8,n:"Ref 2",src:"ref",veo:"El banderín de mi número a mi hombro derecho",hago:"De frente hasta que las llantas delanteras TOCAN EL TOPE",
-  mas:"Con el banderín ahí quedas centrado. Consejo (no dicho por quien rindió): toca el tope suave, sin montarlo."},
- {id:"d4",m:"diag",st:9,n:"Salida: cuándo girar",src:"ej",veo:"",hago:"",mas:"Ejemplo de un blog: girar cuando la línea llega a la ventanita trasera (sus cajones estaban al otro lado)."},
- {id:"d5",m:"diag",st:9,n:"Ref 3",src:"ref",veo:"El banderín de mi número en el espejo IZQUIERDO",hago:"Dejo de retroceder",
-  mas:"Para verlo miras hacia adelante-izquierda estando en R: por confirmar que se permite el vistazo."}
-];
-const PKEY="rb.puntos.v2",BKEY="rb.borrador.v2";
-const NOMBRE={par:"Paralelo",diag:"Diagonal"};
-function guardados(){
-  const v=store.get(PKEY,{}),r={};
-  if(!esObj(v))return r;
-  for(const[id,e]of Object.entries(v)){
-    if(!esObj(e))continue;
-    if(PUNTOS.some(p=>p.id===id))r[id]={veo:txt(e.veo),hago:txt(e.hago)};
-    else if(/^x\d{1,16}$/.test(id)&&(e.m==="par"||e.m==="diag"))r[id]={m:e.m,n:txt(e.n).slice(0,80)||"Otro",veo:txt(e.veo),hago:txt(e.hago)};
-  }
-  return r;
-}
-function puntos(){
-  const g=guardados();
-  const lista=PUNTOS.map(p=>{const e=g[p.id];return e?{...p,veo:e.veo,hago:e.hago,src:e.veo||e.hago?"ref":"ej",editado:true}:{...p}});
-  for(const[id,e]of Object.entries(g))if(id[0]==="x")lista.push({id,m:e.m,n:e.n,st:e.m==="par"?3:8,veo:e.veo,hago:e.hago,src:"ref",extra:true,mas:""});
-  return lista;
-}
-const punto=id=>puntos().find(p=>p.id===id);
-const lleno=p=>!!(p&&(p.veo||p.hago));
-const nombre=p=>`${NOMBRE[p.m]} · ${p.n}`;
-const regla=p=>lleno(p)
-  ?`<div class="l"><i>VEO</i><span>${esc(p.veo)||"—"}</span></div><div class="l"><i>HAGO</i><span>${esc(p.hago)||"—"}</span></div>`
-  :`<div class="l"><i>VEO</i><span class="mut">sin anotar (ponlo en Puntos)</span></div>`;
-const corta=p=>lleno(p)?`${esc(p.veo)} → <b>${esc(p.hago)}</b>`:"sin anotar";
-const mas=p=>p.mas?`<details><summary>Más sobre este punto</summary><p class="pre">${esc(p.mas)}</p></details>`:"";
+/* ---------- videos ---------- */
+const VID={ruta:["GsZ3sZ2qfXM","Ruta B completa"],par:["-VO3Tnyg-P8","Paralelo"],dia:["-eHdHywAqUE","Diagonal"]};
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const yt=(v,s)=>`https://www.youtube.com/watch?v=${VID[v][0]}&t=${s}s`;
+const verVid=(v,s,txt)=>`<a class="vid" href="${yt(v,s)}" target="_blank" rel="noopener noreferrer">${txt||"Míralo en el video"} · ${VID[v][1]} ${mmss(s)}</a>`;
 
-/* ---------- fallos guardados: salen tras 2 aciertos seguidos ---------- */
-const FKEY="rb.fallos.v1";
-function fallos(){
-  const v=store.get(FKEY,{}),r={};
-  if(esObj(v))for(const[k,n]of Object.entries(v))if(/^[a-z0-9]{1,20}$/.test(k)&&(n===0||n===1))r[k]=n;
-  return r;
-}
-function anotar(id,bien){
-  const f=fallos();
-  if(!bien)f[id]=0;else if(tiene(f,id)){if(f[id]>=1)delete f[id];else f[id]=1}
-  store.set(FKEY,f);
-}
+/* ---------- direccionales ---------- */
+const DIR={no:["SIN direccional","no"],izq:["◀ IZQUIERDA","izq"],der:["DERECHA ▶","der"],int:["◀▶ INTERMITENTES","int"]};
+const cdir=(d,extra)=>`<span class="c ${DIR[d][1]}">${DIR[d][0]}${extra?` <span class="tiny">${extra}</span>`:""}</span>`;
 
-/* ---------- ruta ---------- */
-const PALITOS=["ojo","Guías privadas: tocar palitos, vallas o piezas es ELIMINATORIO."];
-const R_=id=>()=>{const p=punto(id);return `${p.n}: ${corta(p)}`};
-const ART="https://jurispol.pe/tuo-retran-actualizado-texto-unico-ordenado-del-reglamento-nacional-de-transito-ds-016-2009-mtc/";
-const COPIA=`<a href="${ART}" target="_blank" rel="noopener noreferrer">copia no oficial</a>`;
-const VALIDADO="Revisado por quien rindió: está bien.";
-/* velocidad y puntaje: datos de la persona usuaria; no se encontró fuente oficial del circuito */
-const META="~20 km/h, nunca menos de 15";
-const GRAVE="No sacar la cabeza es falta MUY GRAVE: −10 de 20. Quedas en 10 y se aprueba con 14: jalado.";
-const FUENTE_PTS="Puntaje: dato de quien rindió; no se encontró fuente oficial.";
-/* a: [acción, etiqueta, clave de OJO] */
+/* =========================================================
+   1. LA RUTA: 13 estaciones (palacio de la memoria)
+   ========================================================= */
 const EST=[
- {n:"Cabina",pos:[1040,805],d:"M1040 806L1040 805",
-  a:[["Cerrar la puerta","guia"],["Ajustar asiento y 3 espejos","guia"],["Ponerte el cinturón","guia"],["Freno pisado, palanca en P y encender","guia"],["Luces bajas","guia"]],
-  truco:"Puerta, asiento, espejos, cinturón, llave.",notas:[],
-  mas:["Auto automático (usa P, D y R). El orden fino es una sugerencia."]},
- {n:"Partida",pos:[1040,745],d:"M1040 805L1040 745",
-  a:[["SIN direccional (ni izquierda ni derecha)","tu"],["Mirar el espejo y la cabeza","guia"],["Meter D y soltar el freno de mano","guia"],["Acelerar y tomar ritmo","tu","lento"]],
-  truco:"Partida: sin direccional.",notas:[],
-  mas:["Si se parte desde un PARE: por confirmar.","Por confirmar si aquí exigen sacar la cabeza. Donde la exigen, no sacarla resta 10.","Las guías piden direccional izquierda aquí; manda lo vivido en el examen."]},
- {n:"Recta y semáforo",pos:[1040,565],d:"M1040 745L1040 565",
-  a:[["Respetar el semáforo","guia"],["ACELERAR: ir lento descuenta","tu","lento"],["Meta "+META,"gente"]],
-  truco:"Recta = ~20, nunca menos de 15. Despacio solo en curvas, reductor, estacionar y paradas.",notas:[],
-  mas:["Auto automático: en la recta hay que pisar el acelerador.","Video (según tú): 15-20 km/h.","Guía privada: 25-30 km/h.",`Mínima legal (art. 165): la mitad de la máxima de la vía; 15 si es 30. ${COPIA}.`,"Máximo: 30. No hay cifra oficial del circuito.","Semáforo: "+VALIDADO.toLowerCase()]},
- {n:"Paralelo: entrar",pos:[625,362],paraEn:"M1040 565V450C1040 410 1005 390 960 390H838",ida:"M1040 565V450C1040 410 1005 390 960 390H570",d:"M1040 565V450C1040 410 1005 390 960 390H570C595 390 600 362 625 362",man:"parin",
-  a:[["PARE antes del paralelo: parar y esperar","tu"],["Escuchar número y color; recién ir a donde indiquen","tu"],[R_("p1"),"ref"],[R_("p2"),"ref"],[R_("p3"),"ref"],["Al avanzar, apagar intermitentes (deducido)","ej"],["Esperar al instructor","ref"]],
-  truco:"PARE, número y color. Luego: R derecha, R izquierda, D enderezo.",notas:[PALITOS],
-  mas:["En R: intermitentes. Miras atrás/izquierda hasta la Ref 2; para la Ref 3, vistazo al frente (timón): por confirmar con el instructor.","Número y color: por confirmar a qué se refieren.","Guías: máximo 3 minutos. Distancia al cajón: se contradicen (20-30 cm o 40-50 cm); lo dictado es «pegado lo más a la derecha»."]},
- {n:"Paralelo: salir",pos:[500,390],d:"M625 362C605 362 590 390 560 390H500",man:"parout",
-  a:[["Sacar la cabeza unos 5 s","tu","cab"],["Direccional IZQUIERDA","tu","dir"],["Salir del cajón sin tocar los palitos","guia"],["Ya fuera: direccional DERECHA → carril del centro","tu"],["OTRA VEZ direccional DERECHA → carril derecho","tu"],["De ahí, hacia la salida","tu"]],
-  truco:"Cabeza 5 s + izquierda. Fuera: derecha… y otra vez derecha.",notas:[["ojo",GRAVE],PALITOS],
-  mas:[FUENTE_PTS,"Dónde caen en la pista los dos cambios de carril: por confirmar.",'<a href="https://www.brevete.net.pe/circuitos/circuito-vial-lima-norte-comas" target="_blank" rel="noopener noreferrer">brevete.net.pe</a>: salir sin girar la cabeza es falta muy grave.',"Si retrocedes para salir: intermitentes solo mientras vas en R."]},
- {n:"Óvalo: 1.ª pasada",pos:[45,486],d:"M500 390H280C220 390 170 414 115 414C70 414 45 446 45 486",
-  a:[["Reducir y mirar","guia"],["Ceder el paso a quien ya está dentro","guia"],["Entrar con direccional DERECHA","tu"]],
-  truco:"Primera pasada: entro con DERECHA.",notas:[],
-  mas:["Direccional al salir en esta pasada: por confirmar.","Las guías dicen izquierda al entrar y derecha al salir; manda lo vivido en el examen.","Una guía: 10 km/h en curvas."]},
- {n:"Vuelta y semáforos",pos:[560,710],d:"M45 486C45 525 75 558 115 558C160 558 180 520 190 480C200 445 215 437 240 437C300 437 300 470 330 520C360 580 375 598 420 598H930C975 598 1000 620 1000 655C1000 690 975 710 930 710H560",
-  a:[["Direccional al rebasar o cambiar de carril","tu"],["Semáforos sin pisar la línea","guia"],["Reductor despacio; curvas a 10 km/h","guia"],["En la recta, ACELERAR: "+META,"gente","lento"]],
-  truco:"Cambio de carril = direccional. Recta = ~20, nunca menos de 15.",notas:[],
-  mas:[`El reglamento (art. 153) también pide direccional al girar en intersecciones. ${COPIA}.`,"Semáforo: "+VALIDADO.toLowerCase(),"Este tramo largo solo aparece en el esquema de un sitio privado: confírmalo."]},
- {n:"Óvalo: 2.ª pasada",pos:[240,437],d:"M560 710H290C240 710 220 680 190 600C182 580 172 560 168 538C180 522 187 505 187 486C187 446 155 414 115 414C75 414 43 446 43 486C43 526 75 558 115 558C155 558 187 526 187 486C190 455 205 438 240 437",
-  a:[["Otra vuelta al óvalo, cediendo el paso","guia"],["Casi completado el giro: direccional DERECHA","tu"],["Hacia el lado izquierdo, a la diagonal: direccional IZQUIERDA","tu"],["Mantenerla todo el rato; revisa que no se apague al enderezar","tu"]],
-  truco:"Casi termino: DERECHA. Voy a la diagonal: IZQUIERDA y no la suelto.",notas:[],
-  mas:["Direccional al entrar en esta segunda vuelta: por confirmar.","El dibujo del segundo giro es un esquema: confírmalo."]},
- {n:"Diagonal: entrar",pos:[592,505],paraEn:"M240 437C260 437 285 440 300 442C345 445 340 540 405 540",d:"M240 437C260 437 285 440 300 442C345 445 340 540 405 540H550C575 540 580 525 592 505",man:"diagin",
-  a:[["PARE: parar y esperar instrucciones","tu"],["Estacionar donde indiquen (número y color)","tu"],["Mantener la direccional IZQUIERDA","tu"],["Bajar a menos de 10 km/h","guia"],[R_("d1"),"ref"],[R_("d3"),"ref"],["Sin tocar palitos ni banderines","guia","pieza"]],
-  truco:"Palito en la manija: todo izquierda. Banderín al hombro derecho, hasta tocar el tope.",notas:[PALITOS],
-  mas:["De frente; solo retrocedes al salir.","Consejo (no dicho por quien rindió): toca el tope suave, sin montarlo."]},
- {n:"Diagonal: salir",pos:[545,540],d:"M592 505C580 525 575 540 545 540",rev:true,man:"diagout",
-  a:[["Encender intermitentes y meter R","tu"],["Mirar atrás (guías: cabeza y torso)","guia","cab"],["Retroceder despacio","guia","pieza"],[R_("d5"),"ref"],["APAGAR intermitentes","tu"],["Direccional DERECHA","tu","dir"],["Meter D y avanzar","tu"]],
-  truco:"Banderín en el espejo izquierdo: paro. Apago y direccional derecha.",notas:[PALITOS],
-  mas:[VALIDADO,"Para ver el banderín en el espejo miras hacia adelante estando en R: por confirmar que se permite.","Varias fuentes piden no salir mirando solo espejos: además, gira la cabeza.","Por confirmar si aquí también exigen sacar la cabeza. Donde la exigen, no sacarla resta 10."]},
- {n:"Ciclovía roja",pos:[546,757],d:"M545 540H900C970 545 1000 590 1000 650C1000 710 940 736 880 736H600C565 736 546 742 546 757",
-  a:[["Frenar antes de la franja roja","guia"],["Quedar en 0 km/h 3 segundos","guia"],["Mirar y avanzar","guia"]],
-  truco:"Roja = 3.",notas:[],mas:[VALIDADO,"Guías privadas: saltarse esta parada desaprueba."]},
- {n:"PARE final",pos:[546,806],d:"M546 757V806",
-  a:[["Frenar antes de la línea, sin pisarla","guia"],["Contar 5 segundos","guia"],["Esperar la indicación","guia"]],
-  truco:"Roja 3, PARE 5.",notas:[],mas:["Los 5 s salen de una sola fuente privada."]}
+ {n:"Subir y partir",ico:"📷",v:["ruta",4],dirs:[["no","partida"]],vel:"—",
+  pasos:["Mira la cámara 3 segundos antes de subir","Acomoda el asiento a TU medida (la que te dieron en la práctica)","Cinturón","D y baja el freno de mano","Parte SIN direccional"],
+  por:"Las referencias (manija, timón, espejo) dependen de dónde están tus ojos. Si el asiento cambia, todos los puntos «se mueven». Por eso el asiento va primero, siempre igual.",
+  tip:"Haz siempre el mismo ritual en el mismo orden: asiento → espejos → cinturón → D → freno de mano. El ritual calma los nervios."},
+ {n:"Semáforo y 1.ª curva",ico:"🚦",v:["ruta",29],dirs:[["no","curva izq."]],vel:"fluido",
+  pasos:["Semáforo en verde: pasa, no te detengas sin motivo","Primera curva a la izquierda: SIN direccional","Al terminar la curva ya ves el letrero «Espere indicaciones»"],
+  por:"La direccional avisa que vas a ELEGIR un camino. En una curva la pista solo va hacia un lado: no hay nada que elegir, por eso no se pone.",
+  tip:"Paradas innecesarias también restan: si el semáforo está en verde, sigue."},
+ {n:"Paralelo",ico:"🅿️",v:["ruta",40],dirs:[["int","solo al retroceder"]],vel:"lento",man:"parin",
+  pasos:["Para en el letrero «Espere indicaciones»","Escucha la orden: «Auto negro, ingrese al paralelo número 9»","El número que importa es el del CAJÓN (el último que dicen)","Desde ahí ya no hay otra orden: haz la maniobra de 5 puntos"],
+  por:"El evaluador primero dice tu auto (número o color de tu auto o de tu lona) y luego el cajón. Si confundes los números, te vas a otro cajón.",
+  tip:"Repite la orden en voz baja: «paralelo nueve». No hay límite de tiempo: en la maniobra ve lo más lento que puedas."},
+ {n:"Salir del paralelo",ico:"↖️",v:["ruta",169],dirs:[["izq","salir del cajón"],["der","volver al carril derecho"]],vel:"lento",man:"parout",
+  pasos:["Orden: «Paralelo 9, retírese»","Retroceso corto con timón a la derecha (sin intermitentes)","Timón todo a la izquierda, D, direccional IZQUIERDA","CABEZA afuera 5 segundos como mínimo, haya o no autos","Sal sin tocar el banderín ni pisar la línea central","Quédate en el carril DERECHO para entrar al óvalo"],
+  por:"Está prohibido entrar al óvalo por el carril izquierdo. Si un auto se está estacionando delante y te tapa, pasa a la izquierda con direccional y vuelve a la derecha con direccional, cada vez mirando con la cabeza.",
+  tip:"La cabeza es lo que más puntos quita: sin ella, falta muy grave (−10 de 20). Cuenta lento «mil uno… mil cinco» con la cabeza fuera.",ojo:"No sacar la cabeza = falta muy grave: te quedas en 10 y se aprueba con 14."},
+ {n:"Óvalo · 1.ª vuelta",ico:"⭕",v:["ruta",251],dirs:[["der","salir por la curva 4"]],vel:"moderado",
+  pasos:["Letrero azul: «Primera vuelta: use carril derecho»","Da la vuelta completa: NO tomes la primera salida (esa es de la ruta A)","Direccional DERECHA y sales por la curva 4"],
+  por:"La ruta B da dos vueltas al óvalo: la primera por el carril derecho, para salir a la «vuelta libre»; la segunda por el izquierdo, para ir a la diagonal.",
+  tip:"Truco: «1.ª vuelta = DERECHA (carril y salida)»."},
+ {n:"Vuelta libre",ico:"🔁",v:["ruta",268],dirs:[["no","curva izq."],["no","U der."]],vel:"20–30 km/h",
+  pasos:["Curva a la izquierda: SIN direccional","Recta: acelera, demuestra que manejas (20–30 km/h, nunca más de 30)","Semáforo: baja un poco la velocidad","Vuelta en U a la derecha: SIN direccional, al centro del carril, sin pisar líneas","Acelera un poco; en el reductor frena y pasa «como tortuguita», sin rebotar","Otro semáforo; luego 20–30 km/h","Curva leve a la derecha: baja la velocidad"],
+  por:"Aquí el evaluador mira tu «habilidad conductiva»: ir muy lento también descuenta (te pasó en el primer intento). Lento solo en curvas, reductor, semáforos y maniobras.",
+  tip:"Mira el velocímetro una vez en cada recta: 20 o un poco más.",ojo:"Ir muy lento descuenta: en recta, 20–30 km/h."},
+ {n:"Óvalo · 2.ª vuelta",ico:"⭕",v:["ruta",333],dirs:[["der","ceda el paso"],["izq","curva 4 → carril izq."],["no","curva izq."]],vel:"moderado",
+  pasos:["Al alinearte: direccional DERECHA","Ceda el paso: reduce y mira el óvalo; si está libre, NO pares","Vuelta en U a la derecha con la derecha puesta","En la curva 4: direccional IZQUIERDA (2.ª vuelta = carril izquierdo)","Ese carril te lleva a la diagonal; la curva a la izquierda va SIN direccional"],
+  por:"Ceda el paso no es PARE: si no viene nadie, frenar del todo es una «parada innecesaria».",
+  tip:"Truco: «2.ª vuelta = IZQUIERDA (carril y hacia la diagonal)»."},
+ {n:"Diagonal",ico:"↙️",v:["ruta",374],dirs:[["izq","desde la orden"]],vel:"lento",man:"diagin",
+  pasos:["Para en «Espere indicación»","Orden: «Ingrese al diagonal número 8, avance»","Direccional IZQUIERDA desde la orden y todo el rato","Entra de frente con 3 puntos y llega al tope suave"],
+  por:"La diagonal se entra de frente y se sale en reversa: es al revés que el paralelo.",
+  tip:"Los 3 puntos se hacen en movimiento, muy lento, sin detenerte."},
+ {n:"Salir de la diagonal",ico:"↩️",v:["ruta",452],dirs:[["int","en reversa"],["der","al salir"]],vel:"lento",man:"diagout",
+  pasos:["Orden: «Diagonal 8, retírese»","Intermitentes y R; baja el freno de mano si lo subiste","Atrás recto hasta que el paquete amarillo pase la manija","Todo a la izquierda hasta ver el banderín en el inicio del espejo","Para, apaga intermitentes, todo a la derecha, D, direccional DERECHA y cabeza"],
+  por:"En reversa los autos que pasan por el carril tienen preferencia: por eso miras bien atrás antes de mover el auto.",
+  tip:"Más lento de lo que crees: si vas rápido, el punto «se pasa»."},
+ {n:"Dos cambios a la derecha",ico:"➡️",v:["ruta",504],dirs:[["der","al central"],["der","al extremo derecho"]],vel:"fluido",
+  pasos:["Direccional DERECHA + voltea la cabeza: pasa al carril central","Perfílate otra vez: direccional DERECHA + cabeza: pasa al extremo derecho","Por ahí está la salida de la ruta B"],
+  por:"Cada cambio de carril invade un carril donde alguien puede venir: un cambio = una direccional + una mirada con la cabeza.",
+  tip:"Uno por uno, nunca dos carriles de golpe."},
+ {n:"Hacia la salida",ico:"🏁",v:["ruta",515],dirs:[["no","U con triángulos"],["izq","cambio de carril"],["no","curva con triángulos"]],vel:"20–30 km/h",
+  pasos:["Hay espacio: acelera un poco (no vayas soltando solo el freno)","Semáforo en verde: pasa con calma","Vuelta en U a la derecha: SIN direccional (isla de triángulos amarillos)","Acelera; direccional IZQUIERDA y mira: que no venga nadie de la ruta A; cambia de carril","Curva a la izquierda: SIN direccional (otra vez triángulos amarillos)"],
+  por:"Donde ves triángulos amarillos pintados (una isla), el carril ya te encauza: no hay elección, no hay direccional.",
+  tip:"Regla corta: «triángulos amarillos = sin direccional»."},
+ {n:"Ciclovía",ico:"🚲",v:["ruta",566],dirs:[["izq","giro después"]],vel:"0 · 5 s",
+  pasos:["Para por completo al menos 1,5 m antes de la ciclovía","Cuenta 5 segundos lento","Cruza y gira a la izquierda con direccional"],
+  por:"Contar en voz baja «mil uno, mil dos…» hace que la parada sea visible y completa. Un conteo rápido parece que no paraste.",
+  tip:"Para con margen: es mejor quedar lejos que pisar la franja."},
+ {n:"PARE final",ico:"🛑",v:["ruta",580],dirs:[],vel:"0 · 5 s",
+  pasos:["Para por completo (puedes pisar las letras «PARE»)","Cuenta 5 segundos: 1, 2, 3, 4, 5","Avanza un poquito y entrega el auto"],
+  por:"Hasta el final te evalúan: un PARE mal hecho al final también resta.",
+  tip:"Respira: ya casi. Haz el último PARE igual de completo que el primero."}
 ];
-const CLAVES={lento:"En la recta, acelera: "+META,cab:"Sacar la cabeza: sin ella, −10 de 20",dir:"Direccional al salir del estacionamiento",pieza:"No tocar piezas blancas"};
-const EST_OJO={2:["lento"],4:["cab","dir"],6:["lento"],8:["pieza"],9:["pieza"]};
+/* la «canción» de direccionales: todas en orden */
+const CANCION=EST.flatMap((e,i)=>e.dirs.map(([d,t])=>({d,t,i})));
 
-const senalPare=(x,y,lx,y1,y2)=>{const R=19,a=8;return`<path d="M${lx} ${y1}V${y2}" stroke="var(--paint)" stroke-width="5"/><polygon points="${[[-a,-R],[a,-R],[R,-a],[R,a],[a,R],[-a,R],[-R,a],[-R,-a]].map(([p,q])=>(x+p)+","+(y+q)).join(" ")}" fill="#c8102e" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4}" font-size="11.5" font-weight="900" text-anchor="middle" fill="#fff">PARE</text>`};
-/* de un vistazo: luces, marcha y paradas de cada estación */
-const SEQ=[
- [["P","m"],["Luces bajas",""]],
- [["SIN direccional",""],["D","m"],["~20","vel"]],
- [["~20, nunca <15","vel"]],
- [["PARE","stop"],["◂▸ + R","int"],["todo der.","m"],["todo izq.","m"],["D","m"]],
- [["CABEZA 5 s","stop"],["◂ IZQ","luz"],["DER ▸","luz"],["DER ▸","luz"]],
- [["DER ▸ al entrar","luz"]],
- [["cambio de carril ◂ ▸","luz"],["~20","vel"]],
- [["casi al final DER ▸","luz"],["◂ IZQ","luz"]],
- [["PARE","stop"],["◂ IZQ","luz"],["banderín: hombro der.","m"],["TOPE","stop"]],
- [["◂▸ + R","int"],["espejo izq.: paro","stop"],["DER ▸","luz"],["D","m"]],
- [["0 km/h · 3 s","stop"]],
- [["PARE · 5 s","stop"]]
-];
+/* mapa tipo metro (no a escala) */
+const MAPA_ETQ=["Partir","Semáforo","Paralelo","Salir par.","Óvalo 1.ª","Vuelta libre","Óvalo 2.ª","Diagonal","Salir diag.","Der. y der.","A la salida","Ciclovía","PARE final"];
+const MP={w:360,h:400};
+const PUNTOS_MAPA=[[40,52],[130,52],[220,52],[310,52],[310,152],[220,152],[130,152],[40,152],[40,252],[130,252],[220,252],[310,252],[310,346]];
+const VERT=[[20,52],...PUNTOS_MAPA.slice(0,4),[340,52],[340,152],...PUNTOS_MAPA.slice(4,8),[16,152],[16,252],...PUNTOS_MAPA.slice(8,12),[340,252],[340,346],PUNTOS_MAPA[12]];
+/* índice del vértice de cada estación en VERT */
+const VIDX=PUNTOS_MAPA.map(p=>VERT.findIndex(q=>q[0]===p[0]&&q[1]===p[1]));
+function enLinea(a,b,k){ /* punto a lo largo de la polilínea entre los vértices a y b */
+  const seg=[];let tot=0;
+  for(let i=a;i<b;i++){const L=Math.hypot(VERT[i+1][0]-VERT[i][0],VERT[i+1][1]-VERT[i][1]);seg.push([i,L]);tot+=L}
+  let d=k*tot;
+  for(const[i,L]of seg){if(d<=L||i===b-1){const q=L?Math.min(1,d/L):0;const p=VERT[i],r=VERT[i+1];return[p[0]+(r[0]-p[0])*q,p[1]+(r[1]-p[1])*q,Math.atan2(r[1]-p[1],r[0]-p[0])]}d-=L}
+  return[...VERT[b],0];
+}
 function mapaSVG(act){
-  const bayP=Array.from({length:9},(_,i)=>`<path d="M${344+i*51} 347V374"/><circle cx="${369+i*51}" cy="360" r="4"/>`).join("");
-  const bayD=Array.from({length:9},(_,i)=>`<path d="M${458+i*32} 527L${502+i*32} 480"/>`).join("");
-  const t=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`;
-  return `<svg id="mapa" viewBox="0 325 1100 515" role="img" aria-label="Esquema de la ruta B, no a escala">
-  <path fill="var(--road)" d="M115 374H344V345H802V374H960C1018 374 1063 418 1063 477V820H977V790C977 768 958 750 936 750H610L575 783V820H518V778C518 760 508 750 490 750H287C244 750 215 731 197 699L151 624L78 588C39 570 14 531 14 487C14 425 59 374 115 374Z"/>
-  <g fill="var(--grass)"><circle cx="115" cy="486" r="40"/>
-  <path d="M215 465Q240 445 290 468L368 614H455V664H300C255 664 235 640 190 560C185 545 205 490 215 465Z"/>
-  <path d="M365 410H930C975 410 990 450 990 480C990 520 975 520 930 520H760L795 478H500L458 520H390L347 435C343 420 350 410 365 410Z"/>
-  <path d="M773 614H955Q978 616 978 638V650Q975 686 935 688H320L370 664H773Z"/></g>
-  <g stroke="var(--paint)" stroke-width="2" fill="none">${bayP}${bayD}</g>
-  <rect x="518" y="765" width="57" height="12" fill="#d92d20"/>
-  <path d="M518 808H575M518 815H575" stroke="var(--paint)" stroke-width="3"/>
-  <g fill="#111">${[[1078,575],[416,682],[416,771]].map(([x,y])=>`<rect x="${x-7}" y="${y-19}" width="14" height="38" rx="3"/><circle cx="${x}" cy="${y-11}" r="4" fill="#ef4444"/><circle cx="${x}" cy="${y}" r="4" fill="#f59e0b"/><circle cx="${x}" cy="${y+11}" r="4" fill="#22c55e"/>`).join("")}</g>
-  ${senalPare(838,360,838,376,404)}${senalPare(405,574,412,526,556)}
-  <g fill="var(--ink)" font-size="19" font-weight="800" text-anchor="middle">${t(480,339,"PARALELO")}${t(660,458,"DIAGONAL")}${t(115,492,"ÓVALO")}${t(655,788,"CICLOVÍA")}${t(455,815,"PARE")}${t(920,800,"INICIO")}</g>
-  ${EST.map((e,i)=>`<path id="seg${i}" d="${e.d}" fill="none" stroke="#ffb020" stroke-width="${i===act?9:3}" stroke-dasharray="${i===act?"":"9 9"}" opacity="${i===act?1:.4}"/>`).join("")}
-  <path id="ida" d="${EST[act].ida||"M0 0"}" fill="none" stroke="none"/><path id="para" d="${EST[act].paraEn||"M0 0"}" fill="none" stroke="none"/>
-  ${EST.map((e,i)=>`<g data-est="${i}" style="cursor:pointer"><circle cx="${e.pos[0]}" cy="${e.pos[1]}" r="${i===act?17:14}" fill="${i===act?"#ffb020":EST_OJO[i]?"#dc2626":"#1f2937"}" stroke="#fff" stroke-width="2"/><text x="${e.pos[0]}" y="${e.pos[1]+6}" text-anchor="middle" font-size="17" font-weight="800" fill="${i===act?"#111":"#fff"}">${i}</text></g>`).join("")}
-  <g id="auto" pointer-events="none"><rect x="-24" y="-13" width="48" height="26" rx="8" fill="var(--car)" stroke="#fff" stroke-width="3"/><rect x="5" y="-9" width="9" height="18" rx="2" fill="#cfe8ff"/></g></svg>`;
+  const poly=VERT.map(p=>p.join(",")).join(" ");
+  const hecho=VERT.slice(0,VIDX[act]+1).map(p=>p.join(",")).join(" ");
+  const tipo=e=>e.man?"#3b2fd6":/PARE|Ciclovía/.test(e.n)?"#c8102e":"#1f2937";
+  return`<svg viewBox="0 0 ${MP.w} ${MP.h}" role="img" aria-label="Esquema de la ruta B como línea de metro, no a escala">
+  <polyline points="${poly}" fill="none" stroke="var(--line)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="${hecho}" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="6" y="20" font-size="10" font-weight="800" fill="var(--mut)">INICIO</text>
+  ${EST.map((e,i)=>{const[x,y]=PUNTOS_MAPA[i],on=i===act;return`<g class="st" data-est="${i}" tabindex="0" role="button" aria-label="${i}. ${esc(e.n)}">
+   <circle cx="${x}" cy="${y}" r="${on?19:15}" fill="${on?"#f59e0b":tipo(e)}" stroke="#fff" stroke-width="3"/>
+   <text x="${x}" y="${y+5}" text-anchor="middle" font-size="${on?15:13}" font-weight="900" fill="${on?"#111":"#fff"}">${i}</text>
+   <text x="${x}" y="${y-24}" text-anchor="middle" font-size="16">${e.ico}</text>
+   <text x="${x}" y="${y+34}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">${esc(MAPA_ETQ[i])}</text></g>`}).join("")}
+  <g id="autoMapa" pointer-events="none"><rect x="-11" y="-7" width="22" height="14" rx="4" fill="#f97316" stroke="#111" stroke-width="1.5"/><rect x="3" y="-5" width="5" height="10" rx="1.5" fill="#cfe8ff"/></g>
+  <text x="350" y="392" text-anchor="end" font-size="9.5" fill="var(--mut)">Esquema de memoria, no es el plano real</text></svg>`;
 }
-let verTodo=false,estAct=0;
-function moverAuto(i){
-  const svg=$("#mapa"),path=$("#seg"+i),auto=$("#auto"),e=EST[i];
-  const L=path.getTotalLength(),ida=e.ida?$("#ida").getTotalLength():null;
-  const lp=e.paraEn?$("#para").getTotalLength():null,vel=Math.min(2.2,2800/L);
-  /* si hay PARE en el tramo, el auto se detiene ahí un momento */
-  const T1=lp===null?Math.max(500,L*vel):lp*vel,TP=lp===null?0:1100,T2=lp===null?0:(L-lp)*vel,T=T1+TP+T2;
-  const poner=k=>{
-    const t=k*T;
-    const s=lp===null?L*k:t<T1?lp*t/T1:t<T1+TP?lp:lp+(L-lp)*Math.min(1,(t-T1-TP)/T2);
-    const rev=e.rev||(ida!==null&&s>ida);
-    const lim=ida===null?[0,L]:s>ida?[ida,L]:[0,ida];
-    const p=path.getPointAtLength(s),a=path.getPointAtLength(Math.max(lim[0],s-6)),b=path.getPointAtLength(Math.min(lim[1],s+6));
-    let ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
-    if(rev)ang+=180;if(i===0)ang=-90;
-    auto.setAttribute("transform",`translate(${p.x} ${p.y}) rotate(${ang})`);
-    auto.dataset.rev=rev?"1":"0";
-    auto.dataset.pare=lp!==null&&s===lp?"1":"0";
-    if(verTodo)svg.setAttribute("viewBox","0 320 1100 515");
-    else{const w=480,h=320;const x=Math.max(0,Math.min(1100-w,p.x-w/2)),y=Math.max(320,Math.min(835-h,p.y-h/2));svg.setAttribute("viewBox",`${x} ${y} ${w} ${h}`)}
-  };
-  poner(0);animar(T,poner);
-}
+let estAct=0,estPrev=0;
 function vistaRuta(arg){
-  const na=Number(arg);
-  if(arg!==undefined&&arg!==""&&Number.isInteger(na)&&na>=0&&na<EST.length)estAct=na;
-  const i=estAct,e=EST[i],os=EST_OJO[i]||[],marcadas=new Set();
-  app.innerHTML=`<h1>${i}. ${e.n}</h1>
-  <div class="map">${mapaSVG(i)}</div>
-  <div class="maplbl"><span>Esquema, NO a escala (redibujado de un mapa privado)</span><button class="link" id="zoom" style="margin:0">${verTodo?"Seguir auto":"Ver todo"}</button></div>
-  <div class="dots">${EST.map((x,k)=>`<button data-est="${k}" class="${k===i?"on":EST_OJO[k]?"f":""}" aria-label="${k}. ${x.n}">${k}</button>`).join("")}</div>
-  ${os.length?`<div class="nota ojo">${OJO} ${os.map(f=>CLAVES[f]).join(" · ")}</div>`:""}
-  <div class="seq" aria-label="Secuencia de la estación">${SEQ[i].map(([t,c])=>`<b class="${c}">${t}</b>`).join("<i>›</i>")}</div>
-  <div class="card"><ol class="acc">${e.a.map(([t,tag,f])=>{
-    const marca=f&&os.includes(f)&&!marcadas.has(f);if(marca)marcadas.add(f);
-    return `<li class="${marca?"f":""}">${typeof t==="function"?t():t} ${tag==="tu"?"":chip(tag)} ${marca?OJO:""}</li>`}).join("")}</ol>
-  <p class="small mut">Sin etiqueta = ${chip("tu")}</p>
-  ${e.notas.map(([t,x])=>`<div class="nota ${t}">${x}</div>`).join("")}
-  <div class="truco">${e.truco}</div>
-  ${e.mas.length?`<details><summary>Detalles</summary>${e.mas.map(x=>`<p>${x}</p>`).join("")}</details>`:""}
-  ${e.man?`<button class="btn sec" id="verman">Ver la maniobra animada</button>`:""}</div>
-  <div class="row"><button class="btn sec" id="ant" ${i?"":"disabled"}>Anterior</button><button class="btn" id="sig">${i<EST.length-1?"Siguiente":"Ir al examen"}</button></div>
-  <details class="card"><summary>Cómo leer las etiquetas</summary><p>${chip("tu")} vivido en el examen.<br>${chip("ref")} punto dictado.<br>${chip("guia")} sitio privado, no oficial.<br>${chip("gente")} foros, blogs y videos.<br>${chip("ej")} no confirmado; varía.<br>${OJO} punto a cuidar.</p><p class="mut">Simulador no oficial.</p></details>`;
-  moverAuto(i);
-  const ir=k=>{estAct=k;ruteo("ruta/"+k)};
-  app.querySelectorAll("[data-est]").forEach(b=>b.onclick=()=>ir(+b.dataset.est));
-  $("#zoom").onclick=()=>{verTodo=!verTodo;limpiar();vistaRuta()};
+  const n=Number(arg);if(arg!==undefined&&Number.isInteger(n)&&n>=0&&n<EST.length)estAct=n;
+  const i=estAct,e=EST[i];
+  app.innerHTML=`<h1>La ruta B como un recorrido de metro</h1>
+  <p class="small mut">Cada estación es un «lugar» de tu memoria. Toca una estación o usa Siguiente; el auto viaja hasta ahí.</p>
+  <div class="lay"><div class="sticky"><div class="mapa">${mapaSVG(i)}</div>
+   <div class="card"><h2>🎵 La canción de las direccionales</h2><p class="small mut">Todas las decisiones de luces de la ruta, en orden. Apréndela como una canción: «sin, sin, intermitentes, izquierda, derecha…».</p>
+   <div class="cancion">${CANCION.map(c=>`<span class="c ${DIR[c.d][1]} ${c.i===i?"on":""}" data-est="${c.i}" title="${esc(EST[c.i].n)}: ${esc(c.t)}">${{no:"sin",izq:"◀ izq",der:"der ▶",int:"◀▶"}[c.d]}</span>`).join("")}</div></div></div>
+  <div><div class="card"><div class="small mut">Estación ${i} de ${EST.length-1}</div><h2 style="font-size:1.25rem">${e.ico} ${esc(e.n)}</h2>
+   <div class="chips">${e.dirs.length?e.dirs.map(([d,t])=>cdir(d,t)).join(""):`<span class="c no">sin luces que decidir</span>`}<span class="c vel">⏱ ${esc(e.vel)}</span></div>
+   <ol class="pasos">${e.pasos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>
+   ${e.ojo?`<div class="ojo"><b>Ojo</b>${esc(e.ojo)}</div>`:""}
+   <div class="why"><b>¿Por qué?</b>${esc(e.por)}</div>
+   <div class="tip"><b>Consejito</b>${esc(e.tip)}</div>
+   ${verVid(...e.v)}
+   ${e.man?`<button class="btn" id="verman">Ver la maniobra paso a paso</button>`:""}
+  </div>
+  <div class="row"><button class="btn sec" id="ant" ${i?"":"disabled"}>◀ Anterior</button><button class="btn" id="sig">${i<EST.length-1?"Siguiente ▶":"Practicar la ruta"}</button></div></div></div>`;
+  const ir=k=>{estPrev=estAct;estAct=k;ruteo("ruta/"+k)};
+  $$("[data-est]").forEach(b=>{b.onclick=()=>ir(+b.dataset.est);b.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();ir(+b.dataset.est)}}});
   $("#ant").onclick=()=>ir(i-1);
-  $("#sig").onclick=()=>i<EST.length-1?ir(i+1):ruteo("examen");
+  $("#sig").onclick=()=>i<EST.length-1?ir(i+1):ruteo("practicar");
   if(e.man)$("#verman").onclick=()=>ruteo("maniobras/"+e.man+"/0");
+  /* el auto viaja desde la estación anterior */
+  const a=Math.min(estPrev,i),b=Math.max(estPrev,i),car=$("#autoMapa");
+  const pon=k=>{const kk=estPrev<=i?k:1-k;const[x,y,ang]=a===b?[...PUNTOS_MAPA[i],0]:enLinea(VIDX[a],VIDX[b],kk);car.setAttribute("transform",`translate(${x} ${y}) rotate(${(ang/RAD)+(estPrev>i?180:0)})`)};
+  pon(0);if(a!==b)animar(Math.min(2200,500+260*(b-a)),pon);
+  estPrev=i;
 }
 
-/* ---------- maniobras (vista desde arriba) ----------
-   Mundo en metros: r = derecha, u = adelante. Ángulo t en radianes, horario.
-   Origen del auto = eje trasero. dir: 1 = D, -1 = R, 0 = quieto. vol: 1 derecha, -1 izquierda. */
-const RAD=Math.PI/180,R=4.5,OJO_Y=1.55,DIAG_L=6.6,DIAG_W=4.2;
-/* banderín frente a tu número: en el eje del cajón, más allá del tope */
-const BAND=[-Math.SQRT1_2*7.2,DIAG_W/2+Math.SQRT1_2*7.2],TOPE_K=4.92;
+/* =========================================================
+   2. MANIOBRAS: cinemática real de un auto pequeño
+   Mundo en metros: x = derecha de la pista, y = adelante.
+   Pose [x, y, t]: punto medio del eje trasero; t = rumbo en radianes,
+   0 = hacia +y, positivo = girado a la derecha.
+   Auto tipo Hyundai i10: largo 3,67 m, ancho 1,66 m, batalla 2,43 m.
+   R = radio de giro del eje trasero con el timón a tope (≈ 3,7 m).
+   ========================================================= */
+const K={R:3.7,WB:2.43,FO:3.09,RO:.58,W:1.66,OJO:[1.5,-.37]};
+function mover(p,m,k){
+  const[x,y,t]=p;
+  if(m.lat){const[dx,dy]=m.lat,e=k*k*(3-2*k);return[x+dx*e,y+dy*k,Math.atan2(dx*6*k*(1-k),dy)]}
+  const d=m.ang?K.R*m.ang*RAD:m.d,s=(m.dir??1)*d*k;
+  if(!m.vol)return[x+s*Math.sin(t),y+s*Math.cos(t),t];
+  const t2=t+s*m.vol/K.R,c=K.R*m.vol;
+  return[x+c*(Math.cos(t)-Math.cos(t2)),y+c*(Math.sin(t2)-Math.sin(t)),t2];
+}
+/* punto del auto (adelante a, derecha b) en el mundo */
+const delAuto=([x,y,t],[a,b])=>[x+a*Math.sin(t)+b*Math.cos(t),y+a*Math.cos(t)-b*Math.sin(t)];
+/* rumbo (grados, + = a la derecha) con que el ojo ve un punto */
+function rumbo(pose,obj){
+  const[ex,ey]=delAuto(pose,K.OJO);
+  let a=(Math.atan2(obj[0]-ex,obj[1]-ey)-pose[2])/RAD;
+  while(a>180)a-=360;while(a<=-180)a+=360;return a;
+}
+/* --- geometría de la diagonal (45°, cajón de 3 m) --- */
+const DG={ang:45,yb:10,ancho:3,prof:5,tope:4.6};
+DG.s=Math.sin(DG.ang*RAD);DG.c=Math.cos(DG.ang*RAD);
+DG.eje=k=>[-DG.s*k,DG.yb+DG.c*k]; /* punto del eje del cajón a k metros de la entrada */
+DG.lin=(lado,k)=>{const off=lado*DG.ancho/2/DG.s;return[-DG.s*k,DG.yb+off+DG.c*k]}; /* lado -1 = línea de atrás (1.ª), +1 = de adelante */
+const XABRE=2.0,SH=-(XABRE-K.R*(1-DG.c))/DG.s,Y0D=DG.yb+SH*DG.c-K.R*DG.s;
+const BAND8=DG.eje(5.45);
+/* --- paralelo: cajones de 6 x 2,5 m a la derecha; el tuyo es el 7 (y de 0 a 6) --- */
+const PAR={band7:[2.5,6],esq:[0,6],esqAtras:[0,0]};
+
 const MAN={
- parin:{c:"Paralelo entrar",ini:[-1.3,4.24,0],view:[-4.6,-.8,3.4,11.6],
-  nota:"El dibujo es un ejemplo para memorizar la secuencia, no distancias.",
-  fases:[
-   {dir:1,vol:0,d:2.5,t:"D: avanza pegado a la derecha",antes:"PARE, número y color",mira:"A la derecha",g:120,luz:"no",esp:["der"],ref:"p1",obj:[0,7],manija:[.9,.7],lp:[1.35,.75],lm:[1.4,-.6],lg:[-1.7,.2]},
-   {dir:-1,vol:1,d:R*46.4*RAD,t:"R, volante TODO a la derecha",mira:"Atrás, hacia la izquierda",g:-135,luz:"ambas",esp:["izq"],ref:"p2",obj:[0,0],manija:[-.9,.7],lp:[1.45,.1],lm:[-1.35,.1],lg:[1.8,-.7]},
-   {dir:-1,vol:-1,d:R*34.4*RAD,t:"R, volante TODO a la izquierda",mira:"Atrás; al final, vistazo al timón",g:180,gf:-4,luz:"ambas",esp:["izq","der"],ref:"p3",obj:[0,7],lp:[1.4,.1],lg:[-1.8,-.4],nota:"El vistazo al frente para la Ref 3: por confirmar con el instructor."},
-   {dir:1,vol:1,vt:"ENDEREZA",d:R*12*RAD,t:"D: avanza y endereza",mira:"Adelante",g:0,luz:"no",esp:["der"],ref:"p4",nota:"Apagar intermitentes al avanzar: deducido de la regla de la diagonal. Direccional aquí: por confirmar."}]},
- parout:{c:"Paralelo salir",ini:[1.3,2.1,0],view:[-4.6,-.8,3.4,12.8],
-  nota:"El recorrido dibujado es un ejemplo. Confirmado: cabeza ~5 s y direccional izquierda al salir; ya fuera, derecha al centro y otra vez derecha al carril derecho.",
-  fases:[
-   {dir:-1,vol:1,d:.8,t:"Si falta espacio: R un poco",hago:"Intermitentes y R un poco",mira:"Atrás",g:180,luz:"ambas",esp:["der"],ref:"p5"},
-   {dir:0,vol:-1,d:0,t:"Alto antes de salir",hago:"CABEZA 5 s y direccional IZQUIERDA",mira:"Cabeza afuera, atrás izquierda",g:-140,luz:"izq",esp:["izq"],fuera:true,ojo:"Sin sacar la cabeza: falta MUY GRAVE, −10 de 20 (jalado)."},
-   {dir:1,vol:-1,d:3.375,t:"D: salir",hago:"D y salgo del cajón, sin tocar palitos",mira:"Adelante y espejo izquierdo",g:-35,luz:"izq",esp:["izq"]},
-   {dir:1,vol:1,vt:"ENDEREZA",d:4.18,t:"Enderezar",hago:"Enderezo en el carril",mira:"Adelante",g:0,luz:"no",esp:[]},
-   {dir:1,vol:1,vt:"DERECHA, suave",d:4,t:"Al carril del centro",hago:"Direccional DERECHA y paso al carril del centro",mira:"Derecha (sugerido)",g:60,luz:"der",esp:["der"],escena:"carriles",desde:[-3,.9,0],cambio:[3,7],view:[-5,-1,5,13],nota:"Esquema de carriles: por confirmar dónde ocurre en la pista."},
-   {dir:1,vol:1,vt:"DERECHA, suave",d:4,t:"Al carril derecho",hago:"OTRA VEZ direccional DERECHA, al carril derecho, y hacia la salida",mira:"Derecha (sugerido)",g:60,luz:"der",esp:["der"],escena:"carriles",desde:[0,.9,0],cambio:[3,7],view:[-5,-1,5,13],nota:"Esquema de carriles: por confirmar dónde ocurre en la pista."}]},
- diagin:{c:"Diagonal entrar",ini:[2.6,-4.86,0],view:[-6.4,-6.4,4.4,9.6],
-  nota:"Confirmado: de frente, direccional izquierda y hasta tocar el tope con las llantas delanteras. Distancias y lado de los cajones: ejemplo.",
-  fases:[
-   {dir:1,vol:0,d:2.5,t:"D: despacio",antes:"PARE, izquierda puesta",mira:"A la izquierda",g:-80,luz:"izq",esp:["izq"],ref:"d1",obj:[0,0],manija:[-.9,1.7],lp:[-1.2,-.7],lm:[-.7,1.15],lg:[1.8,0]},
-   {dir:1,vol:-1,d:R*45*RAD,t:"Girando a la izquierda",mira:"Adelante y a las piezas",g:-25,luz:"izq",esp:["izq","der"],ref:"d2",hago:"Sigo girando a la izquierda"},
-   {dir:1,vol:0,vt:"ENDEREZA",d:3.7,t:"De frente hasta el tope",etq:"Mientras entras",mira:"Adelante, al banderín",g:0,luz:"izq",esp:["izq","der"],ref:"d3",obj:BAND,origen:[-.1,1.45],manija:[-.1,1.45],lo:"",lmn:"HOMBRO DER.",lp:[0,0],lm:[2.1,-.3],lg:[.2,1.9],ojo:"Llantas al tope. Palitos y banderín no se tocan.",pal:true}]},
- diagout:{c:"Diagonal salir",ini:[-1.335,3.439,-45*RAD],view:[-6.4,-6.4,4.4,9.6],
-  nota:"El recorrido es un ejemplo. Confirmado: solo retrocedes al salir; paras con el banderín en el espejo izquierdo; antes de avanzar apagas y direccional derecha.",
-  fases:[
-   {dir:-1,vol:0,d:3.7,t:"R recto",hago:"Intermitentes y R, mirando atrás",mira:"Atrás",g:180,luz:"ambas",esp:["izq","der"],ref:"d4",ojo:"Despacio: no toques las piezas blancas.",pal:true},
-   {dir:-1,vol:-1,d:R*45*RAD,t:"R girando",antes:"R girando a la izquierda",mira:"Atrás; al final, el espejo izquierdo",g:160,gf:-42,luz:"ambas",esp:["izq"],ref:"d5",obj:BAND,manija:[-1.06,2.35],lo:"",lmn:"ESPEJO IZQ.",lp:[0,0],lm:[-1.6,.7],lg:[2,.3],nota:"El vistazo al espejo estando en R: por confirmar con el instructor."},
-   {dir:0,vol:0,d:0,t:"Alto",hago:"APAGO intermitentes y direccional DERECHA",mira:"Adelante y espejos",g:0,luz:"der",esp:["der"]},
-   {dir:1,vol:1,vt:"DERECHA",d:1.4,t:"D: avanzar",hago:"D y avanzo a la derecha",mira:"Adelante",g:20,luz:"der",esp:["der"]}]}
+ parin:{n:"Paralelo · entrar",corto:"Paralelo entrar",v:"par",tipo:"par",ini:[-2.2,-3.4,0],cajon:7,
+  inicio:["Para en «Espere indicaciones»","Escucha: «Nueve rojo, ingrese al paralelo número siete» → tu cajón es el 7","Sin otra orden: empieza"],
+  mnemo:"LÍNEA · NÚMERO · LÍNEA · ESQUINA · ESQUINA",
+  tr:[
+   {mov:{lat:[.85,5.4]},marcha:"D",vol:0,luz:"no",mira:0,miraT:"Al frente",
+    ref:"La línea continua de la derecha queda al CENTRO del parabrisas",vista:{marco:"frente",obj:"linea",pt:p=>[0,delAuto(p,K.OJO)[1]+7],marca:"CENTRO DEL PARABRISAS"},
+    haz:["Mantén la línea ahí: quedas pegado a la derecha","Sigue avanzando lento, sin tumbar banderines"],
+    por:"Con la línea al centro del parabrisas quedas a la distancia justa de los cajones (unos 50 cm). Más lejos: no entras en una sola maniobra. Más cerca: tumbas banderines.",
+    tip:"«Pestaña y ceja»: ordena bien el carrito ANTES de buscar el punto 2. Si llegas torcido, todo lo demás sale torcido.",v:28},
+   {mov:{d:4.65},marcha:"D",vol:0,luz:"no",mira:118,miraT:"A la derecha, ventana trasera",
+    ref:"El banderín con TU NÚMERO llega al FINAL de la manija de la puerta trasera DERECHA",vista:{marco:"der",obj:"banderin",num:7,pt:()=>PAR.band7,marca:"FINAL DE LA MANIJA"},
+    haz:["PARA por completo","Intermitentes","R (retroceso)","Timón TODO a la derecha (≈ 1½ vuelta)","Mira atrás: si está libre, retrocede (ya no hay otra orden)"],
+    por:"Ese banderín marca el inicio de tu cajón. Cuando llega a tu puerta trasera, tus ruedas de atrás acaban de pasarlo: es el sitio exacto desde donde el giro a la derecha mete la cola en el cajón.",
+    tip:"Prepara todo PARADO (intermitentes, R, timón) y recién suelta el freno. Nadie te apura: no hay límite de tiempo.",v:60},
+   {mov:{dir:-1,vol:1,ang:50},marcha:"R",vol:1,luz:"int",mira:-140,miraT:"Atrás, ventana trasera izquierda",
+    ref:"La línea blanca de los banderines llega a la manija trasera IZQUIERDA",vista:{marco:"izq",obj:"linea",pt:p=>[0,delAuto(p,K.OJO)[1]-9],marca:"LA MANIJA",mx:180},
+    haz:["Timón TODO a la izquierda (sin detenerte)","Sigue en R, lo más lento que puedas"],
+    por:"En ese momento el auto está a unos 45° dentro del cajón. Si sigues a la derecha, la llanta trasera pisa la línea del fondo; girar a la izquierda ahora mete la trompa sin que la cola se salga.",
+    tip:"Según tu talla, la línea puede caer al inicio, al medio o pasando la manija: ajústalo en tu práctica y anótalo abajo en «Mi ajuste».",v:92},
+   {mov:{dir:-1,vol:-1,ang:44},marcha:"R",vol:-1,luz:"int",mira:0,miraT:"Al frente, al timón",
+    ref:"El banderín de la ESQUINA (el que NO tiene número) queda al CENTRO del timón",vista:{marco:"timon",obj:"banderin",pt:()=>PAR.esq,marca:"CENTRO DEL TIMÓN"},
+    haz:["PARA por completo","Timón TODO a la derecha","Apaga las intermitentes","D"],
+    por:"El auto ya está casi paralelo y la cola cerca de la línea de atrás. Si sigues retrocediendo, tocas el fondo; ahora toca enderezar avanzando.",
+    tip:"Lo más lento posible: este punto se pasa rapidísimo. Mira al frente, no atrás.",v:120},
+   {mov:{dir:1,vol:1,ang:6},marcha:"D",vol:1,luz:"no",mira:-20,miraT:"Al frente, esquina izquierda del parabrisas",
+    ref:"Ese mismo banderín llega a la ESQUINA del parabrisas, casi perdiéndose",vista:{marco:"esquina",obj:"banderin",pt:()=>PAR.esq,marca:"ESQUINA DEL PARABRISAS"},
+    haz:["PARA por completo","Endereza las llantas: 1½ vuelta a la izquierda","P (parking)","Saca el pie del freno (que no se vea la luz de freno)","Dos manos en el volante y espera"],
+    por:"Avanzar con todo a la derecha endereza el auto y lo centra. 1½ vuelta es lo que hay de tope a centro: así las llantas quedan rectas, listas para la salida.",
+    tip:"«Esquina al timón, esquina al parabrisas»: el mismo banderín te da los dos últimos puntos.",v:133}
+  ]},
+ parout:{n:"Paralelo · salir",corto:"Paralelo salir",v:"par",tipo:"par",ini:null,cajon:7,
+  inicio:["Orden: «Ya puede salir»"],
+  mnemo:"ATRÁS A LA MANIJA · CABEZA 5 · IZQUIERDA",
+  tr:[
+   {pre:["Timón TODO a la derecha","R — sin intermitentes: es un retroceso cortito"],mov:{dir:-1,vol:1,d:.8},marcha:"R",vol:1,luz:"no",mira:-140,miraT:"Ventana trasera izquierda",
+    ref:"El banderín de la esquina de ATRÁS llega al INICIO de la manija",vista:{marco:"izq",obj:"banderin",pt:()=>PAR.esqAtras,marca:"INICIO DE LA MANIJA",mx:208},
+    haz:["PARA por completo","Timón TODO a la izquierda","D","Direccional IZQUIERDA","CABEZA por la ventana 5 segundos (haya o no autos)"],
+    por:"El retroceso corto te da espacio: en el dibujo, sin él pasas a 44 cm del banderín de adelante; con él, a 78 cm. Es tu seguro para no tumbarlo.",
+    tip:"Cuenta los 5 segundos con la cabeza fuera y que se note: el evaluador tiene que VER que miras.",v:191},
+   {mov:{dir:1,vol:-1,ang:40},marcha:"D",vol:-1,luz:"izq",mira:-10,miraT:"Adelante y espejo izquierdo",ref:"Sales sin tocar el banderín de adelante",vista:{marco:"cabeza"},
+    haz:["Sigue lento con todo a la izquierda","Cuida no pisar la línea central"],
+    por:"Los autos que vienen por el carril tienen preferencia: por eso la cabeza va ANTES de mover el auto.",
+    tip:"La cabeza 5 s es el punto que más pesa: sin ella, −10 de 20.",ojo:"Sin cabeza: falta muy grave (−10 de 20).",v:199},
+   {mov:{dir:1,vol:1,ang:52.4},marcha:"D",vol:1,luz:"no",mira:0,miraT:"Al frente",ref:"Recto en el carril derecho",vista:{marco:"cabeza"},
+    haz:["Endereza y apaga la direccional","Sigue por el carril DERECHO hacia el óvalo"],
+    por:"No se entra al óvalo por el carril izquierdo.",tip:"Si un auto te tapa, rebásalo con direccional izquierda y vuelve con derecha.",v:210,fuente:"ruta"}
+  ]},
+ diagin:{n:"Diagonal · entrar",corto:"Diagonal entrar",v:"dia",tipo:"dia",ini:[1.4,1.2,0],cajon:8,
+  inicio:["Para en «Espere indicación»","Orden: «Ingrese al diagonal número 8, avance»","Direccional IZQUIERDA desde la orden"],
+  mnemo:"ME ABRO · PUERTA EN LA LÍNEA · BANDERÍN AL TIMÓN",
+  tr:[
+   {mov:{lat:[XABRE-1.4,2.8]},marcha:"D",vol:0,luz:"izq",mira:0,miraT:"Al frente",
+    ref:"La línea discontinua de la derecha queda al CENTRO del parabrisas",vista:{marco:"frente",obj:"linea",pt:p=>[3.5,delAuto(p,K.OJO)[1]+7],marca:"CENTRO DEL PARABRISAS"},
+    haz:["Te abriste a la derecha: sigue muy lento"],
+    por:"Al abrirte ganas espacio para el giro. Las ruedas de atrás van por DENTRO de las de adelante: si giras pegado a la izquierda, la de atrás pisa la primera línea.",
+    tip:"Lento desde aquí: los tres puntos se hacen en movimiento.",v:27},
+   {mov:{d:Y0D-4},marcha:"D",vol:0,luz:"izq",mira:-90,miraT:"A tu izquierda, por tu ventana",
+    ref:"La 1.ª línea blanca de tu diagonal llega al CENTRO de tu puerta",vista:{marco:"puerta",obj:"linea",pt:()=>DG.lin(-1,0),marca:"CENTRO DE TU PUERTA"},
+    haz:["Timón TODO a la izquierda, sin detener el auto"],
+    por:"Tu puerta está más o menos encima de las ruedas de atrás. Cuando la primera línea llega ahí, girar a tope lleva el auto justo al centro del cajón.",
+    tip:"Si giras antes, la cola pisa la línea; si giras tarde, terminas en la línea del otro lado.",v:37},
+   {mov:{dir:1,vol:-1,ang:45},marcha:"D",vol:-1,luz:"izq",mira:0,miraT:"Al frente",
+    ref:"El banderín con TU NÚMERO queda al CENTRO del timón",vista:{marco:"timon",obj:"banderin",num:8,pt:()=>BAND8,marca:"CENTRO DEL TIMÓN"},
+    haz:["Endereza: 1½ vuelta a la derecha (en movimiento)"],
+    por:"Banderín al centro = vas en el eje del cajón. Devolver 1½ vuelta deja las llantas rectas para llegar derecho al tope.",
+    tip:"Solo 1½ vuelta: ni más ni menos.",v:69},
+   {mov:{d:DG.tope-K.FO-SH},marcha:"D",vol:0,luz:"izq",mira:12,miraT:"Al frente: banderín hacia tu hombro derecho",
+    ref:"Las llantas delanteras tocan el tope, suave",vista:{marco:"tope"},
+    haz:["PARA","P","Espera la orden"],
+    por:"El banderín termina en dirección a tu hombro derecho: así quedas centrado y las dos ruedas llegan rectas al tope.",
+    tip:"Llega lento: si llegas fuerte, puedes saltar el tope.",v:84}
+  ]},
+ diagout:{n:"Diagonal · salir",corto:"Diagonal salir",v:"dia",tipo:"dia",ini:null,cajon:8,
+  inicio:["Orden: «Salga y continúe su ruta»"],
+  mnemo:"PAQUETE PASA · BANDERÍN AL ESPEJO · DERECHA",
+  tr:[
+   {pre:["Intermitentes","R","Baja el freno de mano si lo subiste","Mira atrás: nadie avanzando por el carril"],mov:{dir:-1,vol:0,d:2.4},marcha:"R",vol:0,luz:"int",mira:-140,miraT:"Ventana trasera izquierda",
+    ref:"El paquete amarillo pasa la manija",vista:{marco:"izq",obj:"paquete",pt:()=>{const p=DG.lin(-1,0);return[p[0]+.15,p[1]-.25]},marca:"PASÓ LA MANIJA",mx:220},
+    haz:["Timón TODO a la izquierda, con el auto en movimiento, muy lento"],
+    por:"Hasta ese momento la trompa sigue dentro del cajón. Si giras antes, la esquina delantera barre la línea de al lado.",
+    tip:"Retrocede recto y lento: el que avanza por el carril tiene preferencia.",v:120},
+   {mov:{dir:-1,vol:-1,ang:45},marcha:"R",vol:-1,luz:"int",mira:-28,miraT:"Al frente-izquierda: tu espejo",
+    ref:"El banderín con tu número llega al INICIO del espejo izquierdo",vista:{marco:"espejo",obj:"banderin",num:8,pt:()=>BAND8,marca:"INICIO DEL ESPEJO"},
+    haz:["PARA por completo","Apaga las intermitentes","Timón TODO a la derecha","D","Direccional DERECHA","Voltea la cabeza: nadie en el carril central"],
+    por:"Ahí el auto ya quedó en el sentido de la pista: listo para salir hacia la derecha.",
+    tip:"Para justo: si te pasas, quedas cruzado en el carril.",v:140},
+   {mov:{lat:[3.5,8]},marcha:"D",vol:1,luz:"der",mira:120,miraT:"Cabeza: atrás a la derecha",ref:"Estás en el carril central",vista:{marco:"cabeza"},
+    haz:["Perfílate y otra vez direccional DERECHA + cabeza"],
+    por:"Un cambio de carril = una direccional + una mirada con la cabeza.",tip:"Uno por uno.",v:504,fuente:"ruta"},
+   {mov:{lat:[3.5,8]},marcha:"D",vol:1,luz:"der",mira:120,miraT:"Cabeza: atrás a la derecha",ref:"Estás en el carril extremo derecho",vista:{marco:"cabeza"},
+    haz:["Apaga la direccional y sigue hacia la salida"],
+    por:"Por el extremo derecho está la salida de la ruta B.",tip:"Acelera un poco: hay espacio.",v:512,fuente:"ruta"}
+  ]}
 };
-function avanzar([r,u,t],f,k){
-  if(f.cambio){const[dr,du]=f.cambio;return[r+dr*k*k*(3-2*k),u+du*k,Math.atan2(dr*6*k*(1-k),du)]}
-  const s=f.dir*f.d*k;
-  if(!f.vol||!f.d)return[r+s*Math.sin(t),u+s*Math.cos(t),t];
-  const t2=t+s*f.vol/R,c=R*f.vol;
-  return[r+c*(Math.cos(t)-Math.cos(t2)),u+c*(Math.sin(t2)-Math.sin(t)),t2];
-}
-/* posición inicial de cada fase (una fase puede empezar en otra escena) */
-const poses=m=>{const a=[];let p=m.ini;m.fases.forEach(f=>{if(f.desde)p=f.desde;a.push(p);p=avanzar(p,f,1)});a.push(p);return a};
-const mundo=([r,u,t],[b,a])=>[r+Math.sin(t)*a+Math.cos(t)*b,u+Math.cos(t)*a-Math.sin(t)*b];
-const palito=([r,u])=>`<circle cx="${r}" cy="${-u}" r=".22" fill="#fff" stroke="#111" stroke-width=".07"/>`;
-const rotulo=(x,y,s,color)=>`<text x="${x}" y="${y}" font-size=".52" font-weight="900" text-anchor="middle" fill="${color}" stroke="#111" stroke-width=".13" paint-order="stroke">${s}</text>`;
-const pkDiag=(u0,k)=>[-Math.SQRT1_2*k,u0+Math.SQRT1_2*k];
-function fondo(key,f){
-  const pt='stroke="var(--paint)" stroke-width=".09" fill="none"';
-  if(f&&f.escena==="carriles")return`<path d="M-4.5 2V-14M4.5 2V-14" ${pt}/><path d="M-1.5 2V-14M1.5 2V-14" ${pt} stroke-dasharray=".8 .6"/>${rotulo(-3,-12,"IZQ.","#fff")}${rotulo(0,-12,"CENTRO","#fff")}${rotulo(3,-12,"DER.","#fff")}`;
-  if(key.startsWith("par"))return`<rect x="2.6" y="-14" width="6" height="18" fill="var(--grass)"/>
-    <path d="M0 0H2.6M0 -7H2.6M2.6 2V-13" ${pt}/><path d="M0 0V-7" ${pt} stroke-dasharray=".5 .3"/>
-    ${[[0,0],[2.6,0],[0,7],[2.6,7]].map(palito).join("")}`;
-  let s="";
-  [-DIAG_W,0,DIAG_W].forEach(u0=>{const e=pkDiag(u0,DIAG_L);s+=`<path d="M0 ${-u0}L${e[0]} ${-e[1]}" ${pt}/>`});
-  const a=pkDiag(-DIAG_W,DIAG_L),b=pkDiag(DIAG_W,DIAG_L);s+=`<path d="M${a[0]} ${-a[1]}L${b[0]} ${-b[1]}" ${pt}/>`;
-  [0,DIAG_W].forEach(u0=>[0,DIAG_L/2,DIAG_L].forEach(k=>s+=palito(pkDiag(u0,k))));
-  const bandera=([r,u],c)=>`<path d="M${r} ${-u}l.85 -.3l-.85 -.3Z" fill="${c}"/><circle cx="${r}" cy="${-u}" r=".24" fill="${c}" stroke="#fff" stroke-width=".08"/>`;
-  s+=bandera(pkDiag(-DIAG_W/2,7.2),"#9ca3af")+bandera(BAND,"#ef4444")+rotulo(BAND[0]+.5,-BAND[1]-.9,"TU BANDERÍN","#fff");
-  return s;
-}
-function encima(key,pose,f,fin){
-  if(!key.startsWith("diag"))return"";
-  const tc=pkDiag(DIAG_W/2,TOPE_K),q=Math.SQRT1_2*1.15;
-  let s=`<path d="M${tc[0]-q} ${-(tc[1]-q)}L${tc[0]+q} ${-(tc[1]+q)}" stroke="#facc15" stroke-width=".24" stroke-linecap="round"/>${rotulo(tc[0]-2,-tc[1]+1,"TOPE","#facc15")}`;
-  if(f.ref==="d3"&&fin){const[r,u,t]=pose;s+=`<g transform="translate(${r} ${-u}) rotate(${t/RAD})">${[-.86,.86].map(x=>`<rect x="${x-.14}" y="-2.92" width=".28" height=".64" rx=".07" fill="#111" stroke="#facc15" stroke-width=".09"/>`).join("")}</g>`}
-  return s;
-}
-function autoSVG(pose,f,fin){
-  const[r,u,t]=pose;
-  const g=fin&&f.gf!==undefined?f.gf:f.g,gr=g*RAD,hx=f.fuera?-1.2:-.35;
-  const rueda=(x,a,ang)=>`<rect x="${x-.12}" y="${-a-.32}" width=".24" height=".64" rx=".07" fill="#111" transform="rotate(${ang} ${x} ${-a})"/>`;
-  const luz=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="${on?.22:.1}" fill="${on?"#ffa400":"#c9b48a"}" class="${on?"blink":""}"/>`;
-  const izq=f.luz==="izq"||f.luz==="ambas",der=f.luz==="der"||f.luz==="ambas";
-  const esp=(x,on)=>`<rect x="${x-.18}" y="-2.45" width=".36" height=".2" rx=".05" fill="${on?"#22d3ee":"#222"}" stroke="${on?"#fff":"none"}" stroke-width=".05"/>`;
-  const manija=a=>[-.9,.9].map(x=>`<rect x="${x-.07}" y="${-a-.18}" width=".14" height=".36" fill="#fff"/>`).join("");
-  /* rótulo MIRO: junto al cono; si hay objetivo rotulado, se aparta para no taparlo (desplazamiento en pantalla) */
-  const apartar=fin&&f.lg,hw=mundo(pose,[hx,OJO_Y]);
-  const mp=apartar?[hw[0]+f.lg[0],-hw[1]+f.lg[1]]:[mundo(pose,[hx+Math.sin(gr)*2.2,OJO_Y+Math.cos(gr)*2.2])[0],-mundo(pose,[hx+Math.sin(gr)*2.2,OJO_Y+Math.cos(gr)*2.2])[1]];
-  return`<g transform="translate(${r} ${-u}) rotate(${t/RAD})">
-   ${rueda(-.86,0,0)}${rueda(.86,0,0)}${rueda(-.86,2.6,f.vol*32)}${rueda(.86,2.6,f.vol*32)}
-   <rect x="-.9" y="-3.5" width="1.8" height="4.4" rx=".42" fill="var(--car)" fill-opacity=".88" stroke="#fff" stroke-width=".07"/>
-   <path d="M-.72 -2.65Q0 -2.95 .72 -2.65L.66 -2.35H-.66Z" fill="#cfe8ff"/><rect x="-.65" y="-.3" width="1.3" height=".42" rx=".1" fill="#cfe8ff"/>
-   ${esp(-1.06,f.esp.includes("izq"))}${esp(1.06,f.esp.includes("der"))}${manija(1.7)}${manija(.7)}
-   <circle id="timon" cx="-.35" cy="-2.1" r=".27" fill="none" stroke="#111" stroke-width=".1"/>
-   <g transform="translate(${hx} ${-OJO_Y}) rotate(${g})"><path d="M0 0L-.85 -1.8Q0 -2.15 .85 -1.8Z" fill="#ffe14d" opacity=".4"/><circle id="cabeza" r=".28" fill="#ffd1a6" stroke="#111" stroke-width=".05"/><circle cy="-.24" r=".08" fill="#111"/></g>
-   ${luz(-.72,-3.38,izq)}${luz(-.72,.78,izq)}${luz(.72,-3.38,der)}${luz(.72,.78,der)}
-   ${f.dir<0?'<rect x="-.35" y=".82" width=".7" height=".13" fill="#fff"/>':""}
-  </g>${rotulo(mp[0],mp[1]+.15,"MIRO","#ffe14d")}`;
-}
-function visual(pose,f){
-  if(!f.obj)return"";
-  const eye=mundo(pose,f.origen||[-.35,OJO_Y]),o=f.obj;
-  let s=`<path d="M${eye[0]} ${-eye[1]}L${o[0]} ${-o[1]}" stroke="#ffe14d" stroke-width=".09" stroke-dasharray=".25 .15"/><circle cx="${o[0]}" cy="${-o[1]}" r=".55" fill="none" stroke="#ffe14d" stroke-width=".16"/>`;
-  s+=rotulo(o[0]+f.lp[0],-o[1]+f.lp[1],f.lo??"PALITO","#ffe14d");
-  if(f.manija){const m=mundo(pose,f.manija);s+=`<circle cx="${m[0]}" cy="${-m[1]}" r=".36" fill="none" stroke="#22d3ee" stroke-width=".15"/>`+rotulo(m[0]+f.lm[0],-m[1]+f.lm[1],f.lmn||"MANIJA","#22d3ee")}
-  return s;
-}
-const volante=`<svg viewBox="-30 -30 60 60" id="vol" aria-hidden="true"><circle r="25" fill="none" stroke="currentColor" stroke-width="6"/><circle r="6" fill="currentColor"/><path d="M-25 0H25M0 0V25" stroke="currentColor" stroke-width="5"/><circle cy="-25" r="5" fill="#ffa400"/></svg>`;
-let manAct="parin",faseAct=0,adivina=store.get("rb.adivina",false)===true,revelado=false;
-function vistaArriba(arg,arg2){
-  if(tiene(MAN,arg)&&arg!==manAct){manAct=arg;faseAct=0;revelado=false}
-  const n2=Number(arg2);
-  if(arg2!==undefined&&Number.isInteger(n2)){const v=Math.max(0,Math.min(MAN[manAct].fases.length-1,n2));if(v!==faseAct)revelado=false;faseAct=v}
-  const m=MAN[manAct],P=poses(m),f=m.fases[faseAct],[x0,u0,x1,u1]=f.view||m.view,ult=m.fases.length-1;
-  const p=f.ref?punto(f.ref):null,oculto=adivina&&!revelado;
-  const volTxt=f.vt||(f.vol>0?"TODO DERECHA →":f.vol<0?"← TODO IZQUIERDA":"RECTO");
-  let reg;
-  if(oculto)reg=`<div class="regla"><b>Paso ${faseAct+1}: ¿qué VES y qué HACES?</b> <span class="small">Dilo en voz alta.</span><button class="btn" id="rev">Ver respuesta</button></div>`;
-  else{
-    const hago=f.hago?`<div class="l"><i>HAGO</i><span>${f.hago}</span></div>`:"";
-    const hasta=p&&lleno(p)?`<small>${f.antes?f.antes+" → hasta ver":f.etq?f.etq+" ·":f.d?"Hasta ver ·":"Aquí ·"} ${esc(p.n)}</small>${regla(p)}`:f.antes?`<small>${f.antes}</small>`:"";
-    reg=`<div class="regla">${hago}${hasta||(f.hago?"":`<small>${f.t}</small>${p?regla(p):""}`)}</div>`;
+/* poses de inicio de cada tramo */
+MAN.parin.poses=(()=>{let p=MAN.parin.ini;const a=[p];MAN.parin.tr.forEach(t=>{p=mover(p,t.mov,1);a.push(p)});return a})();
+MAN.parout.ini=MAN.parin.poses.at(-1).map((v,i)=>i===2?0:v);
+MAN.diagin.poses=(()=>{let p=MAN.diagin.ini;const a=[p];MAN.diagin.tr.forEach(t=>{p=mover(p,t.mov,1);a.push(p)});return a})();
+MAN.diagout.ini=MAN.diagin.poses.at(-1);
+for(const k of["parout","diagout"]){const m=MAN[k];let p=m.ini;m.poses=[p];m.tr.forEach(t=>{p=mover(p,t.mov,1);m.poses.push(p)})}
+const TRAMOS=Object.entries(MAN).flatMap(([k,m])=>m.tr.map((t,i)=>({k,i,m,t})));
+
+/* ---------- dibujo desde arriba ----------
+   Pantalla: X = y del mundo (la pista va de izquierda a derecha), Y = x del mundo
+   (la derecha del auto queda abajo). */
+const S=([x,y])=>[y,x];
+const banderinTop=(p,num,col)=>{const[X,Y]=S(p);return`<g><circle cx="${X}" cy="${Y}" r=".2" fill="#111"/><path d="M${X} ${Y}L${X+.75} ${Y-.32}L${X} ${Y-.64}Z" fill="${col||"#f97316"}" stroke="#111" stroke-width=".05"/>${num?`<text x="${X+.35}" y="${Y+.75}" font-size=".55" font-weight="900" text-anchor="middle" fill="#fff" stroke="#111" stroke-width=".12" paint-order="stroke">${num}</text>`:""}</g>`};
+function mundo(tipo,cajon){
+  const pt='stroke="var(--pint)" stroke-width=".12" fill="none"';
+  if(tipo==="par"){
+    let s=`<rect x="-20" y="-12" width="50" height="30" fill="var(--arena)"/><rect x="-20" y="-7.2" width="50" height="7.2" fill="var(--asf)"/><rect x="-20" y="0" width="50" height="2.5" fill="var(--asf2)"/>
+    <path d="M-20 -3.5H30" ${pt} stroke-dasharray="1.2 1"/><path d="M-20 0H30M-20 2.5H30" ${pt}/>`;
+    for(const y of[-12,-6,0,6,12,18]){s+=`<path d="M${y} 0V2.5" ${pt}/>`}
+    for(let b=9,y=-12;y<18;y+=6,b--){
+      const yo=y+3;
+      s+=`<circle cx="${yo}" cy="1.25" r=".72" fill="none" stroke="var(--pint)" stroke-width=".09"/><text x="${yo}" y="1.5" font-size=".75" font-weight="900" text-anchor="middle" fill="var(--pint)">${b}</text>`;
+      if(b===cajon)s+=`<rect x="${y}" y="0" width="6" height="2.5" fill="#22d3ee" opacity=".16"/>`;
+      s+=banderinTop([2.5,y+6],b)+banderinTop([0,y+6]);
+    }
+    for(const X of[-14,-4,6,16])s+=`<text x="${X}" y="-3.75" font-size=".55" font-weight="800" fill="var(--pint)" opacity=".75">línea central</text>`;
+    return s;
   }
-  app.innerHTML=`${barraVista()}
-  <div class="seg">${Object.entries(MAN).map(([k,v])=>`<button data-m="${k}" class="${k===manAct?"on":""}">${v.c}</button>`).join("")}</div>
-  <div class="man">
-  <div class="m-regla">${oculto?"":`<h1>${faseAct+1}/${m.fases.length} · ${f.t}</h1>`}${reg}</div>
-  <div class="m-esc"><div class="scene"><svg viewBox="${x0} ${-u1} ${x1-x0} ${u1-u0}" role="img" aria-label="${m.c}, vista desde arriba">${fondo(manAct,f)}<g id="rastro"></g><g id="coche"></g><g id="encima"></g><g id="vis"></g></svg></div>
-   <input type="range" id="slide" min="0" max="100" value="0" aria-label="Avance del movimiento">
-   <div class="row"><button class="btn sec" id="fa" style="margin-top:0">Atrás</button><button class="btn" id="play" style="margin-top:0">▶ Mover</button><button class="btn sec" id="fs" style="margin-top:0">Siguiente</button></div></div>
-  <div class="m-resto">${oculto?"":`<div class="dash"><div class="wheel">${volante}<span>${volTxt}</span></div><div class="tiles">
-   <div><small>Marcha</small>${f.dir>0?"D (adelante)":f.dir<0?"R (reversa)":"Detenido"}</div>
-   <div class="${f.luz==="no"?"":"lit"}"><small>Luces</small>${{no:"Apagadas",izq:"Direccional izq.",der:"Direccional der.",ambas:"Intermitentes"}[f.luz]}</div>
-   <div><small>Miro</small>${f.mira}</div></div></div>
-  ${f.ojo?`<div class="nota ojo">${OJO} ${f.ojo}${f.pal?" Tocarlas es eliminatorio según guías.":""}</div>`:""}
-  <details><summary>Detalles</summary>
-   <p>Espejos (sugerido): ${f.esp.length?f.esp.map(e=>e==="izq"?"izquierdo":"derecho").join(" y "):"—"}.</p>
-   ${f.nota?`<p>${f.nota}</p>`:""}${p&&p.mas?`<p class="pre">${esc(p.mas)}</p>`:""}<p class="mut">${m.nota}</p>
-   <p class="mut">Cono amarillo: hacia dónde miras. Celeste: espejo, manija u hombro objetivo. Círculos blancos: palitos o piezas. Rojo: banderín. Raya amarilla: tope. Sin escala; dónde cae la referencia en el dibujo es una interpretación.</p>
-   ${p?`<button class="link" id="edit">Editar este punto</button>`:""}</details>`}</div>
-  </div>`;
-  enlazaVista();
-  const pintar=k=>{
-    const pose=avanzar(P[faseAct],f,k),fin=k>=1||!f.d;
-    $("#coche").innerHTML=autoSVG(pose,f,fin);
-    $("#encima").innerHTML=encima(manAct,pose,f,fin);
-    $("#vis").innerHTML=fin&&!oculto?visual(pose,f):"";
-    $("#slide").value=Math.round(k*100);
-  };
-  let tr="";for(let j=0;j<=24;j++){const q=avanzar(P[faseAct],f,j/24),c=mundo(q,[0,1.3]);tr+=(j?"L":"M")+c[0].toFixed(2)+" "+(-c[1]).toFixed(2)}
-  $("#rastro").innerHTML=f.d&&!oculto?`<path d="${tr}" fill="none" stroke="#fff" stroke-width=".08" stroke-dasharray=".15 .2" opacity=".7"/>`:"";
-  const fin=!oculto&&location.hash.endsWith("/fin");
-  pintar(oculto?0:f.d?(fin?1:0):1);
-  if(oculto){
-    $("#coche").innerHTML=autoSVG(P[faseAct],{...f,g:0,gf:undefined,vol:0,luz:"no",esp:[],fuera:false,dir:0},false);
-    $("#rev").onclick=()=>{revelado=true;limpiar();vistaManiobras()};
-  }else{
-    $("#vol").style.transform=`rotate(${f.vol*(f.vt==="DERECHA, suave"?45:140)}deg)`;
-    if(p)$("#edit").onclick=()=>ruteo("puntos/"+p.m);
+  /* diagonal */
+  let s=`<rect x="-20" y="-12" width="60" height="30" fill="var(--arena)"/><rect x="-20" y="0" width="60" height="10.5" fill="var(--asf)"/>
+   <path d="M-20 0H40M-20 10.5H40" ${pt}/><path d="M-20 3.5H40M-20 7H40" ${pt} stroke-dasharray="1.2 1"/>`;
+  for(let j=-3;j<=3;j++){
+    const yb=DG.yb+j*DG.ancho/DG.s,num=8-j;
+    const L=k=>[-DG.s*k,yb-DG.ancho/2/DG.s+DG.c*k];
+    const a=S(L(0)),b=S(L(DG.prof));s+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" ${pt}/>`;
+    s+=`<rect x="${a[0]-.35}" y="${a[1]-.62}" width=".7" height=".42" rx=".08" fill="#facc15" stroke="#111" stroke-width=".04" transform="rotate(-45 ${a[0]} ${a[1]})"/>`;
+    const E=k=>[-DG.s*k,yb+DG.c*k],t1=S(E(DG.tope)),c0=S(E(2.6)),bd=E(5.45);
+    const per=[DG.s*1.05,DG.c*1.05];
+    s+=`<path d="M${t1[0]-per[0]} ${t1[1]-per[1]}L${t1[0]+per[0]} ${t1[1]+per[1]}" stroke="#facc15" stroke-width=".28" stroke-linecap="round"/>`;
+    s+=`<text x="${c0[0]}" y="${c0[1]+.3}" font-size=".8" font-weight="900" text-anchor="middle" fill="var(--pint)">${num}</text>`;
+    if(num===cajon){const p1=S(L(0)),p2=S(L(DG.prof)),q=S([L(DG.prof)[0],L(DG.prof)[1]+DG.ancho/DG.s]),q0=S([L(0)[0],L(0)[1]+DG.ancho/DG.s]);s+=`<polygon points="${[p1,p2,q,q0].map(v=>v.join(",")).join(" ")}" fill="#22d3ee" opacity=".16"/>`}
+    s+=banderinTop(bd,num);
   }
-  const parar=()=>{timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf)};
-  const mover=()=>{parar();animar(Math.max(900,f.d*650),pintar)};
-  $("#play").onclick=mover;
-  $("#play").disabled=$("#slide").disabled=!f.d||oculto;
-  $("#slide").onpointerdown=parar;
-  $("#slide").oninput=e=>{parar();pintar(e.target.value/100)};
-  $("#adiv").onchange=e=>{adivina=e.target.checked;revelado=false;store.set("rb.adivina",adivina);limpiar();vistaManiobras()};
-  $("#fa").disabled=!faseAct;
-  $("#fs").disabled=faseAct===ult;
-  const ir=d=>{faseAct+=d;revelado=false;limpiar();vistaManiobras()};
-  $("#fa").onclick=()=>ir(-1);
-  $("#fs").onclick=()=>ir(1);
-  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>ruteo("maniobras/"+b.dataset.m+"/0"));
-  if(f.d&&!fin&&!oculto)timers.push(setTimeout(mover,500));
+  return s;
+}
+function autoTop(pose,st){
+  const[X,Y]=S(pose),deg=pose[2]/RAD;
+  const rueda=(a,b,ang)=>`<rect x="${a-.32}" y="${b-.12}" width=".64" height=".24" rx=".07" fill="#111" transform="rotate(${ang} ${a} ${b})"/>`;
+  const izq=st.luz==="izq"||st.luz==="int",der=st.luz==="der"||st.luz==="int";
+  const luz=(a,b,on)=>`<circle cx="${a}" cy="${b}" r="${on?.2:.09}" fill="${on?"#ffa400":"#c9b48a"}" class="${on?"blink":""}"/>`;
+  const g=st.mira*RAD,[ox,oy]=K.OJO;
+  const cono=`<path d="M${ox} ${oy}L${ox+Math.cos(g-.38)*2.3} ${oy+Math.sin(g-.38)*2.3}A2.3 2.3 0 0 1 ${ox+Math.cos(g+.38)*2.3} ${oy+Math.sin(g+.38)*2.3}Z" fill="#ffe14d" opacity=".45"/>`;
+  return`<g transform="translate(${X} ${Y}) rotate(${deg})">
+   ${rueda(0,-.72,0)}${rueda(0,.72,0)}${rueda(K.WB,-.72,st.vol*30)}${rueda(K.WB,.72,st.vol*30)}
+   <rect x="${-K.RO}" y="${-K.W/2}" width="${K.FO+K.RO}" height="${K.W}" rx=".45" fill="#f97316" stroke="#111" stroke-width=".06"/>
+   <path d="M2.25 -.68Q2.55 0 2.25 .68L1.95 .6V-.6Z" fill="#cfe8ff"/><rect x="-.35" y="-.6" width=".35" height="1.2" rx=".1" fill="#cfe8ff"/>
+   <rect x="1.95" y="-.98" width=".22" height=".2" fill="#222"/><rect x="1.95" y=".78" width=".22" height=".2" fill="#222"/>
+   ${[[.45,-.86],[.45,.86],[1.35,-.86],[1.35,.86]].map(([a,b])=>`<rect x="${a-.18}" y="${b-.04}" width=".36" height=".08" fill="#fff"/>`).join("")}
+   ${luz(2.95,-.62,izq)}${luz(2.95,.62,der)}${luz(-.5,-.62,izq)}${luz(-.5,.62,der)}
+   ${st.marcha==="R"?`<rect x="-.62" y="-.3" width=".1" height=".6" fill="#fff"/>`:""}
+   ${cono}<circle cx="${ox}" cy="${oy}" r=".24" fill="#ffd1a6" stroke="#111" stroke-width=".05"/>
+  </g>`;
+}
+function vistaTop(m,i,k,fin){
+  const t=m.tr[i],p0=m.poses[i],pose=mover(p0,t.mov,k);
+  let tr="";for(let j=0;j<=24;j++){const q=mover(p0,t.mov,j/24),c=S(delAuto(q,[1.2,0]));tr+=(j?"L":"M")+c[0].toFixed(2)+" "+c[1].toFixed(2)}
+  let vis="";
+  if(fin&&t.vista&&t.vista.pt){const o=t.vista.pt(m.poses[i+1]),e=S(delAuto(pose,K.OJO)),O=S(o);vis=`<path d="M${e[0]} ${e[1]}L${O[0]} ${O[1]}" stroke="#ffe14d" stroke-width=".1" stroke-dasharray=".3 .18"/><circle cx="${O[0]}" cy="${O[1]}" r=".6" fill="none" stroke="#ffe14d" stroke-width=".16"/>`}
+  return{pose,svg:`<path d="${tr}" fill="none" stroke="#fff" stroke-width=".08" stroke-dasharray=".2 .2" opacity=".75"/>${autoTop(pose,t)}${vis}`};
+}
+function marcoTop(m,i){
+  /* encuadre: sigue al auto en este tramo */
+  const a=S(m.poses[i]),b=S(m.poses[i+1]);
+  const cx=(a[0]+b[0])/2+1.4,cy=(a[1]+b[1])/2;
+  const w=m.tipo==="par"?15:17,h=m.tipo==="par"?10.5:12.5;
+  let y0=cy-h/2;if(m.tipo==="par")y0=Math.max(-7.6,Math.min(3.4-h+.2,y0));else y0=Math.max(-5.6,Math.min(11-h,y0));
+  return[cx-w/2,y0,w,h];
 }
 
-/* ---------- desde mi asiento (primera persona) ----------
-   El palito o banderín se mueve según el ángulo con que lo vería el conductor en el mismo modelo de la vista de arriba.
-   Sentido y dibujo: interpretación, por confirmar. */
-const MANDOS=[
- ["vol","TIMÓN",{izq:"← TODO IZQ.",end:"ENDEREZAR",der:"TODO DER. →"}],
- ["luz","LUCES",{int:"Intermitentes",izq:"Direccional izq.",der:"Direccional der.",no:"Apagadas"}],
- ["gear","MARCHA",{D:"D (adelante)",R:"R (reversa)"}]
+/* ---------- vista desde el asiento ----------
+   Cada referencia se dibuja con el rumbo real calculado con la misma cinemática:
+   el objeto se desliza y queda justo en la marca al final del tramo. */
+function posObj(t,m,i,k){
+  const fin=m.poses[i+1],o=t.vista.pt(fin),b1=rumbo(fin,o);
+  const p=mover(m.poses[i],t.mov,k),o2=t.vista.pt(p),b=rumbo(p,t.vista.obj==="linea"?o2:o);
+  const b0=rumbo(m.poses[i],t.vista.obj==="linea"?t.vista.pt(m.poses[i]):o);
+  let d0=b0-b1;while(d0>180)d0-=360;while(d0<-180)d0+=360;
+  let d=b-b1;while(d>180)d-=360;while(d<-180)d+=360;
+  const sc=Math.max(1.4,Math.min(7,150/Math.max(1,Math.abs(d0))));
+  return MARCA[t.vista.marco](t)+d*sc;
+}
+const MARCA={frente:()=>180,timon:()=>180,esquina:()=>50,der:()=>214,izq:t=>t.vista.mx||180,puerta:()=>180,espejo:()=>142};
+const CIELO=`<rect width="360" height="96" fill="#a9d4f5"/><rect y="96" width="360" height="124" fill="#7b7f87"/>`;
+function objSVG(tipo,x,num,base){
+  base=base||120;
+  if(tipo==="linea")return`<polygon points="${x-30},220 ${x+30},220 ${x+3},96 ${x-3},96" fill="#fff" opacity=".93"/>`;
+  if(tipo==="paquete")return`<g><rect x="${x-15}" y="${base-8}" width="30" height="13" rx="2" fill="#facc15" stroke="#111" stroke-width="1.5"/><path d="M${x-7} ${base-8}l-5 13M${x+3} ${base-8}l-5 13M${x+13} ${base-8}l-5 13" stroke="#111" stroke-width="2"/></g>`;
+  return`<g><ellipse cx="${x}" cy="${base+4}" rx="11" ry="3" fill="#0005"/><rect x="${x-4}" y="${base-62}" width="8" height="66" rx="2" fill="#fff" stroke="#111" stroke-width="1.5"/>
+   <rect x="${x-4}" y="${base-44}" width="8" height="8" fill="#111"/><rect x="${x-4}" y="${base-22}" width="8" height="8" fill="#111"/>
+   <path d="M${x+4} ${base-62}L${x+30} ${base-54}L${x+4} ${base-46}Z" fill="#f97316" stroke="#111" stroke-width="1.5"/>
+   ${num?`<rect x="${x-13}" y="${base-88}" width="26" height="22" rx="4" fill="#fff" stroke="#111" stroke-width="1.5"/><text x="${x}" y="${base-71}" font-size="16" font-weight="900" text-anchor="middle" fill="#111">${num}</text>`:""}</g>`;
+}
+const marcaSVG=(x,y1,y2,txt,ty)=>`<path d="M${x} ${y1}V${y2}" stroke="#22d3ee" stroke-width="3.5" stroke-dasharray="7 5"/><text x="${Math.max(70,Math.min(290,x))}" y="${ty}" font-size="12.5" font-weight="900" text-anchor="middle" fill="#22d3ee" stroke="#111" stroke-width="3.5" paint-order="stroke">${txt}</text>`;
+function asientoSVG(t,m,i,k){
+  const v=t.vista,mc=v.marco,oscuro="#252a37";
+  if(mc==="cabeza")return cabezaSVG(t);
+  if(mc==="tope")return topeSVG(k);
+  const x=posObj(t,m,i,k),ob=objSVG(v.obj,x,v.num,v.obj==="paquete"?122:118);
+  const tablero=`<path d="M0 172Q180 150 360 172V220H0Z" fill="${oscuro}"/>`;
+  const parantes=`<path d="M0 0H30L62 172H0Z" fill="${oscuro}"/><path d="M360 0H330L298 172H360Z" fill="${oscuro}"/><rect width="360" height="12" fill="${oscuro}"/>`;
+  if(mc==="frente"||mc==="timon"||mc==="esquina"){
+    let s=CIELO+`<path d="M180 96L-200 220M180 96L560 220" stroke="#fff" stroke-width="2" opacity=".35"/>`+ob+parantes+tablero;
+    if(mc==="timon")s+=`<path d="M86 220A100 100 0 0 1 274 220" fill="none" stroke="#11141c" stroke-width="20"/>`+marcaSVG(180,100,150,"CENTRO DEL TIMÓN",146);
+    else if(mc==="esquina")s+=`<circle cx="52" cy="168" r="11" fill="none" stroke="#22d3ee" stroke-width="3.5"/><text x="120" y="150" font-size="12.5" font-weight="900" text-anchor="middle" fill="#22d3ee" stroke="#111" stroke-width="3.5" paint-order="stroke">ESQUINA DEL PARABRISAS</text>`;
+    else s+=`<path d="M172 152L180 164L188 152Z" fill="#22d3ee"/>`+marcaSVG(180,100,150,"CENTRO DEL PARABRISAS",90);
+    return s;
+  }
+  if(mc==="der"||mc==="izq"||mc==="puerta"){
+    const win=mc==="puerta"?"M24 22H336V132H24Z":mc==="der"?"M60 30H300L332 132H36Z":"M60 30H300L324 132H28Z";
+    let s=CIELO+ob+`<path d="M0 0H360V220H0Z${win}" fill="${oscuro}" fill-rule="evenodd"/><path d="${win}" fill="none" stroke="#11141c" stroke-width="6"/>`;
+    if(mc==="puerta")s+=`<rect x="120" y="160" width="46" height="14" rx="6" fill="#1a1d26" stroke="#8d96ab" stroke-width="2"/>`+marcaSVG(180,26,210,"CENTRO DE TU PUERTA",206);
+    else{const hx=mc==="der"?160:154;s+=`<rect x="${hx}" y="162" width="54" height="16" rx="7" fill="#1a1d26" stroke="#8d96ab" stroke-width="2"/><rect x="${hx+8}" y="166" width="38" height="7" rx="3" fill="#c7cdd9"/>`+marcaSVG(MARCA[mc](t),34,186,v.marca,204)}
+    return s;
+  }
+  if(mc==="espejo"){
+    return CIELO+ob+`<path d="M0 0H70L108 172H0Z" fill="${oscuro}"/>`+tablero+`<rect width="360" height="12" fill="${oscuro}"/>
+     <path d="M62 112H142Q150 112 150 122V150Q150 160 140 160H66Q56 160 56 150V120Q56 112 62 112Z" fill="#11141c"/><rect x="64" y="119" width="78" height="34" rx="6" fill="#7fa8c9"/>`+marcaSVG(142,60,168,"INICIO DEL ESPEJO",186);
+  }
+  return CIELO;
+}
+function topeSVG(k){
+  const x=110+k*96,tope=214,pasa=Math.max(0,x+22-tope);
+  return CIELO+`<path d="M180 96L-200 220M180 96L560 220" stroke="#fff" stroke-width="2" opacity=".35"/>
+   ${objSVG("banderin",250+k*70,8,118-k*6)}
+   <path d="M0 0H30L62 172H0Z" fill="#252a37"/><path d="M360 0H330L298 172H360Z" fill="#252a37"/><path d="M0 172Q180 150 360 172V220H0Z" fill="#252a37"/>
+   <text x="300" y="30" font-size="12" font-weight="900" text-anchor="middle" fill="#22d3ee" stroke="#111" stroke-width="3.5" paint-order="stroke">HOMBRO DERECHO →</text>
+   <g transform="translate(18 108)"><rect width="250" height="104" rx="12" fill="#fff" stroke="#111" stroke-width="2"/>
+   <text x="125" y="20" font-size="12" font-weight="900" text-anchor="middle" fill="#111">LLANTA DELANTERA Y TOPE</text>
+   <path d="M10 88H240" stroke="#666" stroke-width="4"/><rect x="${tope}" y="74" width="22" height="14" fill="#facc15" stroke="#111" stroke-width="2"/>
+   <circle cx="${Math.min(x,tope-22)}" cy="${66-Math.min(18,pasa*1.2)}" r="22" fill="#222"/><circle cx="${Math.min(x,tope-22)}" cy="${66-Math.min(18,pasa*1.2)}" r="9" fill="#cbd5e1"/></g>`;
+}
+function cabezaSVG(t){
+  /* vista desde arriba de lo que cubre el espejo y del punto ciego */
+  const lado=t.luz==="der"||t.mira>0?1:-1;
+  return`<rect width="360" height="220" fill="#7b7f87"/><path d="M0 110H360" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/>
+   <g transform="translate(200 ${110+lado*-38})">
+    <path d="M-30 ${lado*20}L-150 ${lado*80}L-150 ${lado*20}Z" fill="#22d3ee" opacity=".35"/>
+    <path d="M-50 ${lado*22}L-110 ${lado*90}L-10 ${lado*90}Z" fill="#ef4444" opacity=".55"/>
+    <rect x="-45" y="-17" width="90" height="34" rx="9" fill="#f97316" stroke="#111" stroke-width="2"/><rect x="18" y="-13" width="12" height="26" rx="3" fill="#cfe8ff"/>
+    <circle cx="6" cy="${-lado*6}" r="7" fill="#ffd1a6" stroke="#111" stroke-width="1.5"/><path d="M6 ${-lado*6}L-30 ${lado*60}" stroke="#ffe14d" stroke-width="4"/>
+   </g>
+   <text x="70" y="${lado>0?208:22}" font-size="12.5" font-weight="900" fill="#ef4444" stroke="#111" stroke-width="3.5" paint-order="stroke">PUNTO CIEGO</text>
+   <text x="12" y="${lado>0?160:72}" font-size="11.5" font-weight="900" fill="#22d3ee" stroke="#111" stroke-width="3.5" paint-order="stroke">lo que ve el espejo</text>
+   <text x="345" y="${lado>0?22:208}" text-anchor="end" font-size="13" font-weight="900" fill="#ffe14d" stroke="#111" stroke-width="3.5" paint-order="stroke">CABEZA = lo ves todo</text>`;
+}
+const VOLT={0:"Recto",1:"TODO a la derecha",[-1]:"TODO a la izquierda"};
+const LUZT={no:"Apagadas",izq:"Direccional izq.",der:"Direccional der.",int:"Intermitentes"};
+const volanteSVG=v=>`<svg viewBox="-30 -30 60 60" width="44" height="44" style="display:inline-block;width:44px;vertical-align:middle;transform:rotate(${v*90}deg);transition:transform .4s"><circle r="24" fill="none" stroke="currentColor" stroke-width="6"/><circle r="6" fill="currentColor"/><path d="M-24 0H24M0 0V24" stroke="currentColor" stroke-width="5"/><circle cy="-24" r="5" fill="#f59e0b"/></svg>`;
+const AJ="rb3.ajuste";
+let manAct="parin",trAct=0,adivina=store.get("rb3.adivina",false)===true,revelado=false;
+function vistaManiobras(a,b){
+  if(a&&MAN[a]){if(a!==manAct){manAct=a;trAct=0;revelado=false}}
+  const n=Number(b);if(b!==undefined&&Number.isInteger(n)){const v=Math.max(0,Math.min(MAN[manAct].tr.length-1,n));if(v!==trAct)revelado=false;trAct=v}
+  const m=MAN[manAct],i=trAct,t=m.tr[i],ult=m.tr.length-1,oculto=adivina&&!revelado;
+  const vb=marcoTop(m,i),aj=store.get(AJ,{}),idA=manAct+i,fuenteV=t.fuente||m.v;
+  app.innerHTML=`<h1>Maniobras paso a paso</h1>
+  <div class="seg">${Object.entries(MAN).map(([k,v])=>`<button data-m="${k}" class="${k===manAct?"on":""}">${v.corto}</button>`).join("")}</div>
+  <div class="card" style="padding:9px 12px"><span class="mnemo">🧠 ${m.mnemo}</span>
+   <details style="margin-top:2px"><summary>Antes de empezar</summary><ol>${m.inicio.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details></div>
+  <div class="dots">${m.tr.map((_,j)=>`<button data-t="${j}" class="${j===i?"on":j<i?"hecho":""}" aria-label="Paso ${j+1}">${j+1}</button>`).join("")}</div>
+  <div class="lay"><div class="sticky">
+   <div class="etq">Desde arriba · paso ${i+1} de ${m.tr.length}</div>
+   <div class="esc top"><svg viewBox="${vb.join(" ")}" role="img" aria-label="${esc(m.n)} desde arriba">${mundo(m.tipo,m.cajon)}<g id="mov"></g></svg></div>
+   <input type="range" id="slide" min="0" max="100" value="0" aria-label="Avance del auto">
+   <div class="row"><button class="btn sec" id="fa" style="margin-top:0">◀ Paso</button><button class="btn" id="play" style="margin-top:0">▶ Mover</button><button class="btn sec" id="fs" style="margin-top:0">Paso ▶</button></div>
+   <div class="etq">Desde tu asiento · ${esc(t.miraT)}</div>
+   <div class="esc seat"><svg viewBox="0 0 360 220" id="seat" role="img" aria-label="Lo que ves desde el asiento"></svg></div>
+   <label class="chk"><input type="checkbox" id="adiv" ${adivina?"checked":""}> Modo adivina: tapa la respuesta para recordarla tú</label>
+  </div><div>
+   ${t.pre?`<div class="etq">Prepara (parado)</div><div class="haz"><ol>${t.pre.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:""}
+   <div class="etq">Mientras avanzas</div>
+   <div class="chips"><span class="c mar">Marcha ${t.marcha}</span><span class="c vol">${volanteSVG(t.vol)} ${VOLT[t.vol]}</span><span class="c ${t.luz==="no"?"no":t.luz==="int"?"int":"izq"}">${LUZT[t.luz]}</span><span class="c">👀 ${esc(t.miraT)}</span></div>
+   <div class="etq">Hasta ver</div><div class="hasta">${esc(t.ref)}</div>
+   ${oculto?`<div class="ocu">¿Y qué haces cuando lo ves?<br><span class="small mut">Dilo en voz alta y con las manos.</span><button class="btn" id="rev">Mostrar respuesta</button></div>`:`
+   <div class="etq">Entonces</div><div class="haz"><ol>${t.haz.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+   ${t.ojo?`<div class="ojo"><b>Ojo</b>${esc(t.ojo)}</div>`:""}
+   <div class="why"><b>¿Por qué?</b>${esc(t.por)}</div>
+   <div class="tip"><b>Consejito</b>${esc(t.tip)}</div>
+   ${verVid(fuenteV,t.v)}`}
+   <details><summary>Mi ajuste (por tu talla)</summary><p class="small mut">El instructor del video dice que el punto cambia con la talla. Anota cómo te queda a ti en tu práctica.</p><textarea id="aj" maxlength="300" placeholder="Ej.: a mí la línea me cae al inicio de la manija">${esc(aj[idA]||"")}</textarea></details>
+   <div class="row" style="margin-top:6px"><button class="btn sec" id="fa2" ${i?"":"disabled"}>◀ Paso anterior</button><button class="btn" id="fs2">${i<ult?"Paso siguiente ▶":"Practicar esta maniobra"}</button></div>
+  </div></div>`;
+  const mov=$("#mov"),seat=$("#seat"),slide=$("#slide");
+  const pintar=k=>{const r=vistaTop(m,i,k,k>=.999&&!oculto);mov.innerHTML=r.svg;seat.innerHTML=asientoSVG(t,m,i,oculto?1:k);slide.value=Math.round(k*100)};
+  pintar(oculto?1:0);
+  const mover1=()=>{animar(Math.max(1600,(t.mov.d||(t.mov.ang?K.R*t.mov.ang*RAD:t.mov.lat?t.mov.lat[1]:3))*700),pintar)};
+  $("#play").onclick=mover1;
+  slide.oninput=e=>{cancelAnimationFrame(raf);pintar(e.target.value/100)};
+  $("#fa").disabled=!i;$("#fs").disabled=i===ult;
+  const ir=j=>{trAct=j;revelado=false;ruteo(`maniobras/${manAct}/${j}`)};
+  $("#fa").onclick=$("#fa2").onclick=()=>ir(i-1);
+  $("#fs").onclick=()=>ir(i+1);
+  $("#fs2").onclick=()=>i<ult?ir(i+1):ruteo("practicar/orden/"+manAct);
+  $$("[data-t]").forEach(b=>b.onclick=()=>ir(+b.dataset.t));
+  $$("[data-m]").forEach(b=>b.onclick=()=>ruteo("maniobras/"+b.dataset.m+"/0"));
+  $("#adiv").onchange=e=>{adivina=e.target.checked;store.set("rb3.adivina",adivina);revelado=false;vistaManiobras()};
+  if(oculto)$("#rev").onclick=()=>{revelado=true;vistaManiobras()};
+  $("#aj").oninput=e=>{const v=store.get(AJ,{});if(e.target.value.trim())v[idA]=e.target.value.slice(0,300);else delete v[idA];store.set(AJ,v)};
+  if(!oculto)timers.push(setTimeout(mover1,450));
+}
+
+/* =========================================================
+   3. PRACTICAR: recuerdo activo, repaso espaciado, juego de tiempos
+   ========================================================= */
+const PKEY="rb3.cajas";
+const cajas=()=>{const v=store.get(PKEY,{});return v&&typeof v==="object"?v:{}};
+function calificar(id,nivel){const c=cajas();c[id]=nivel==="bien"?Math.min(4,(c[id]||0)+1):nivel==="casi"?Math.max(1,c[id]||1):0;store.set(PKEY,c)}
+const SIT=[
+ {t:"Partes al inicio de la ruta",ok:"no",por:"Confirmado en tu primer intento: la partida va sin direccional."},
+ {t:"Primera curva a la izquierda, después del semáforo",ok:"no",por:"Es una curva: la pista solo va hacia ahí."},
+ {t:"Retrocedes para estacionar en paralelo",ok:"int",por:"En reversa para estacionar: intermitentes."},
+ {t:"Retroceso cortito para salir del paralelo (timón a la derecha)",ok:"no",por:"El video lo dice claro: para ese pequeño retroceso no hay luz de emergencia."},
+ {t:"Sales del cajón del paralelo",ok:"izq",por:"Vas a meterte al carril por la izquierda: direccional izquierda + cabeza 5 s."},
+ {t:"Óvalo, primera vuelta: sales por la curva 4",ok:"der",por:"Sales del óvalo hacia la derecha."},
+ {t:"Vuelta en U a la derecha en la vuelta libre",ok:"no",por:"La pista te encauza: no hay elección."},
+ {t:"Te alineas para el ceda el paso del óvalo (2.ª vez)",ok:"der",por:"Lo indica el video: derecha puesta al entrar."},
+ {t:"En la curva 4 de la segunda vuelta, hacia la diagonal",ok:"izq",por:"Segunda vuelta = carril izquierdo, hacia la diagonal."},
+ {t:"Desde la orden «ingrese al diagonal 8»",ok:"izq",por:"La diagonal está a tu izquierda: izquierda desde la orden."},
+ {t:"Retrocedes para salir de la diagonal",ok:"int",por:"En reversa desde un estacionamiento: intermitentes."},
+ {t:"Ya fuera de la diagonal, antes de avanzar",ok:"der",por:"Sales hacia la derecha, al carril central."},
+ {t:"Del carril central al extremo derecho",ok:"der",por:"Cambio de carril: direccional y cabeza."},
+ {t:"Vuelta en U a la derecha con isla de triángulos amarillos",ok:"no",por:"Triángulos amarillos = sin direccional."},
+ {t:"Cambio de carril a la izquierda cerca de la salida (autos de la ruta A)",ok:"izq",por:"Todo cambio de carril lleva direccional."},
+ {t:"Curva a la izquierda con triángulos amarillos, antes de la ciclovía",ok:"no",por:"Triángulos amarillos = sin direccional."},
+ {t:"Giro a la izquierda después de la ciclovía",ok:"izq",por:"Lo dice el video: aquí sí se pone."}
 ];
-const ASIENTO={
- p1:{c:"Par. 1",fase:0,man:"parin",x:200,mira:"a la DERECHA, hacia la puerta trasera del copiloto",giro:124,auto:"El auto AVANZA (D)",que:"Manija trasera del copiloto",ok:{vol:"der",luz:"int",gear:"R"}},
- p2:{c:"Par. 2",fase:1,man:"parin",x:162,mira:"a la IZQUIERDA y atrás, a la puerta de detrás de ti",giro:-147,auto:"El auto RETROCEDE (R)",que:"Manija detrás de ti",ok:{vol:"izq",luz:"int",gear:"R"}},
- p3:{c:"Par. 3",fase:2,man:"parin",x:180,mira:"al FRENTE, al timón (vistazo: por confirmar)",giro:0,auto:"El auto RETROCEDE (R)",que:"Centro del timón",ok:{vol:"end",gear:"D"}},
- d1:{c:"Diag. 1",fase:0,man:"diagin",x:180,mira:"a la IZQUIERDA, a tu puerta",giro:-75,auto:"El auto AVANZA (D)",que:"Tu manija (por confirmar cuál)",ok:{vol:"izq",luz:"izq",gear:"D"}},
- d3:{c:"Diag. 2",tipo:"tope",bandera:true,fase:2,man:"diagin",x:246,mira:"al FRENTE: el banderín en línea con tu hombro derecho",giro:5,auto:"El auto AVANZA (D)",que:"Tu hombro derecho",
-  preg:[["donde","PARA IR CENTRADO, EL BANDERÍN VA EN",{hi:"Hombro izq.",hd:"Hombro der.",es:"El espejo"}],["hasta","AVANZAS HASTA",{antes:"Antes del tope",toca:"Tocar el tope",monta:"Montarlo"}]],ok:{donde:"hd",hasta:"toca"}},
- d5:{c:"Diag. 3",bandera:true,fase:1,man:"diagout",x:84,mira:"al FRENTE-IZQUIERDA, al espejo izquierdo (vistazo: por confirmar)",giro:-42,auto:"El auto RETROCEDE (R)",que:"Espejo izquierdo",
-  preg:[["hago","AL VERLO AHÍ",{para:"Paro",sigo:"Sigo en R",giro:"Giro más"}],MANDOS[1],MANDOS[2]],ok:{hago:"para",luz:"der",gear:"D"}}
-};
-const SKEY="rb.sentido.v1";
-function alReves(){const v=store.get(SKEY,{}),r={};if(esObj(v))for(const k in ASIENTO)if(v[k]===true)r[k]=true;return r}
-/* ángulo (radianes, horario desde el frente del auto) y distancia con que el ojo ve el objeto en el avance k */
-function vistazo(id,k){
-  const a=ASIENTO[id],m=MAN[a.man],f=m.fases[a.fase],[r,u,t]=avanzar(poses(m)[a.fase],f,k),o=f.obj;
-  const dr=o[0]-r,du=o[1]-u,da=dr*Math.sin(t)+du*Math.cos(t)-OJO_Y,db=dr*Math.cos(t)-du*Math.sin(t)+.35;
-  return{ang:Math.atan2(db,da),dist:Math.hypot(da,db)};
+const SITKEY=t=>"s"+SIT.indexOf(t);
+let prac=null;
+function vistaPracticar(a,b){
+  limpiar();
+  if(a==="tarjetas")return pTarjetas();
+  if(a==="tiempo")return pTiempo(b);
+  if(a==="orden")return pOrden(b&&MAN[b]?b:"parin");
+  if(a==="direc")return pDirec();
+  if(a==="ensayo")return pEnsayo();
+  if(a==="simulacro")return pSimulacro();
+  const c=cajas(),dom=TRAMOS.filter(x=>(c[x.k+x.i]||0)>=3).length,best=store.get("rb3.mejor",null);
+  app.innerHTML=`<h1>Practicar</h1>
+  <p class="small mut">Leer no basta: lo que se queda es lo que <b>sacas de tu cabeza</b>. Cada modo te obliga a recordar antes de ver la respuesta.</p>
+  <div class="kpi"><div><b>${dom}/${TRAMOS.length}</b><span>puntos dominados</span></div><div><b>${Object.keys(c).filter(k=>k[0]==="s"&&c[k]>=2).length}/${SIT.length}</b><span>direccionales</span></div><div><b>${best===null?"—":best+"%"}</b><span>mejor simulacro</span></div></div>
+  <div class="menu" style="margin-top:10px">
+   <button data-p="tarjetas"><b>🃏 Veo → hago</b><span>Ves la referencia y dices qué haces. Las que fallas vuelven más seguido.</span></button>
+   <button data-p="tiempo"><b>⏱ Para en el punto</b><span>El banderín se mueve: toca ¡AHORA! justo cuando llega. Entrena el ojo.</span></button>
+   <button data-p="orden"><b>🔢 Ordena la maniobra</b><span>Pon los puntos de cada maniobra en orden.</span></button>
+   <button data-p="direc"><b>💡 ¿Direccional o no?</b><span>${SIT.length} situaciones de la ruta: sin, izquierda, derecha o intermitentes.</span></button>
+   <button data-p="ensayo"><b>🪑 Ensayo en la silla (voz)</b><span>Cierra los ojos, manos en un volante imaginario: la voz te dicta la ruta y tú haces los movimientos.</span></button>
+   <button data-p="simulacro"><b>🎯 Simulacro de ruta B</b><span>Toda la ruta en orden, con la cabeza 5 s y los PARE contados.</span></button>
+  </div>
+  <div class="card"><h2>Cómo estudiar para que se quede</h2>
+   <ol class="small">
+    <li><b>Recuerda, no releas.</b> Intentar recordar fija mucho más que volver a leer (efecto de la práctica de recuperación).</li>
+    <li><b>Poco y seguido.</b> 10 minutos hoy, 10 mañana y 10 pasado rinden más que una hora seguida (repaso espaciado).</li>
+    <li><b>Ensayo mental con las manos.</b> Imaginar la maniobra paso a paso, moviendo las manos, mejora la ejecución real; no reemplaza manejar, pero la complementa.</li>
+    <li><b>Habla mientras manejas.</b> Decir en voz baja «veo la línea, todo a la izquierda» (el «comentario en voz alta» que usan escuelas de manejo) te obliga a mirar y ordena los pasos.</li>
+    <li><b>Usa lugares.</b> La ruta es un recorrido: amarra cada cosa a su estación del mapa (método de los lugares).</li>
+   </ol></div>`;
+  $$("[data-p]").forEach(x=>x.onclick=()=>ruteo("practicar/"+x.dataset.p));
 }
-/* diferencia con el ángulo de la referencia (k = 1). Positiva = se ve a la derecha de ella. */
-const desvio=(id,k)=>{const d=vistazo(id,k).ang-vistazo(id,1).ang;return Math.atan2(Math.sin(d),Math.cos(d))};
-const sentidoPalito=id=>(desvio(id,0)<0)!==!!alReves()[id]?"izquierda → derecha":"derecha → izquierda";
-function posPalito(id,k){
-  const a=ASIENTO[id];
-  if(a.tipo==="tope")return a.x;
-  return a.x+(alReves()[id]?-1:1)*desvio(id,k)*128/Math.abs(desvio(id,0));
+function volverP(){return`<button class="btn sec" id="volver">Volver a Practicar</button>`}
+const enlazarVolver=()=>{const v=$("#volver");if(v)v.onclick=()=>ruteo("practicar")};
+/* --- tarjetas --- */
+function pTarjetas(){
+  const c=cajas(),cola=mezcla(TRAMOS.filter(x=>x.t.vista&&x.t.vista.marco!=="cabeza")).sort((p,q)=>(c[p.k+p.i]||0)-(c[q.k+q.i]||0)).slice(0,8);
+  prac={cola,i:0,bien:0};siguienteTarjeta();
 }
-/* tope: la rueda delantera avanza hasta tocarlo; TOPE_X es la cara del tope en el recuadro */
-const TOPE_X=116,ruedaX=k=>TOPE_X-(1-k)*70;
-function recuadroTope(k){
-  const x=ruedaX(k),pasa=Math.max(0,x-TOPE_X),cx=Math.min(x,TOPE_X+pasa*.7)-17,cy=84-Math.min(15,pasa*1.2);
-  return`<g id="rueda" data-gap="${(x-TOPE_X).toFixed(1)}"><rect x="6" y="22" width="152" height="94" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-  <text x="82" y="38" font-size="11" font-weight="900" text-anchor="middle" fill="#111">RUEDA DELANTERA</text>
-  <path d="M10 101H154" stroke="#555" stroke-width="3"/><rect x="${TOPE_X}" y="89" width="18" height="12" fill="#facc15" stroke="#111" stroke-width="2"/>
-  <circle cx="${cx}" cy="${cy}" r="17" fill="#222"/><circle cx="${cx}" cy="${cy}" r="7" fill="#cbd5e1"/>
-  <text x="${TOPE_X+9}" y="113" font-size="10" font-weight="900" text-anchor="middle" fill="#111">TOPE</text></g>`;
+function siguienteTarjeta(){
+  const P=prac;if(P.i>=P.cola.length){app.innerHTML=`<h1>¡Listo!</h1><div class="card"><p class="big">${P.bien}/${P.cola.length}</p><p>Las que marcaste «no» o «casi» saldrán primero la próxima vez.</p><button class="btn" id="otra">Otra ronda</button>${volverP()}</div>`;$("#otra").onclick=pTarjetas;enlazarVolver();return}
+  const{k,i,m,t}=P.cola[P.i];
+  app.innerHTML=`<div class="bar"><i style="width:${P.i/P.cola.length*100}%"></i></div>
+  <div class="card"><div class="small mut">${esc(m.n)} · punto ${i+1}</div>
+   <div class="esc seat" style="margin-top:6px"><svg viewBox="0 0 360 220">${asientoSVG(t,m,i,1)}</svg></div>
+   <div class="hasta" style="margin-top:8px"><small>Ves esto</small>${esc(t.ref)}</div>
+   <p><b>¿Qué haces?</b> Dilo en voz alta, con timón, marcha y luces.</p>
+   <div id="z"><button class="btn" id="ver">Mostrar</button></div></div>${volverP()}`;
+  enlazarVolver();
+  $("#ver").onclick=()=>{$("#z").innerHTML=`<div class="haz"><small>Entonces</small><ol>${t.haz.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div><div class="why"><b>¿Por qué?</b>${esc(t.por)}</div>
+   <div class="row"><button class="btn sec" data-n="no">✗ No</button><button class="btn sec" data-n="casi">≈ Casi</button><button class="btn" data-n="bien">✓ Lo sabía</button></div>`;
+   $$("[data-n]").forEach(b=>b.onclick=()=>{calificar(k+i,b.dataset.n);if(b.dataset.n==="bien")P.bien++;P.i++;siguienteTarjeta()})};
 }
-function interior(id){
-  const a=ASIENTO[id],oscuro="#262b38",borde="#3d4456";
-  const mini=`<g transform="translate(${id==="p1"||id==="d3"||id==="d5"?330:30} 46)"><rect x="-17" y="-30" width="34" height="60" rx="9" fill="#fff" stroke="#111" stroke-width="2"/><rect x="-12" y="-20" width="24" height="7" fill="#9cc8f0"/><g transform="translate(-5 -3) rotate(${a.giro})"><path d="M0 0V-24M-6 -16L0 -25L6 -16" stroke="#c2410c" stroke-width="4" fill="none"/><circle r="7" fill="#ffd1a6" stroke="#111" stroke-width="2"/></g></g>`;
-  const techo=`<path d="M0 0H360V16Q180 30 0 16Z" fill="${oscuro}"/>`;
-  const parantes=`<path d="M0 0H20L58 168H0Z" fill="${oscuro}"/><path d="M360 0H340L302 168H360Z" fill="${oscuro}"/>`;
-  const capo=`<path d="M40 168Q180 140 320 168V178H40Z" fill="var(--car)"/><rect x="0" y="170" width="360" height="90" fill="${oscuro}"/>`;
-  const timon=x=>`<circle cx="${x}" cy="250" r="70" fill="none" stroke="#11141c" stroke-width="17"/><circle cx="${x}" cy="250" r="70" fill="none" stroke="#8d96ab" stroke-width="3"/><path d="M${x-62} 250H${x+62}M${x} 250V262" stroke="#11141c" stroke-width="12"/><circle cx="${x}" cy="248" r="17" fill="#4a5266"/>`;
-  if(id==="p3")return techo+parantes+capo+timon(a.x)+`<path d="M${a.x} 172V190M${a.x} 225V238" stroke="#22d3ee" stroke-width="5"/>`+mini;
-  if(id==="d3")return techo+parantes+capo+timon(130)+`<path d="M${a.x-62} 260Q${a.x-52} 196 ${a.x} 192Q${a.x+52} 196 ${a.x+62} 260Z" fill="#4f6d8f" stroke="#22d3ee" stroke-width="3"/><path d="M${a.x} 40V190" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 6"/>`+mini;
-  if(id==="d5")return techo+`<path d="M122 0H138L172 168H150Z" fill="${oscuro}" fill-opacity=".6"/>`+capo+`<path d="M${a.x+34} 170L${a.x+58} 176" stroke="#11141c" stroke-width="9"/>
-    <rect x="${a.x-40}" y="132" width="80" height="48" rx="17" fill="#11141c"/><rect x="${a.x-31}" y="140" width="62" height="32" rx="10" fill="#7fa8c9"/><path d="M${a.x} 116V132M${a.x} 180V194" stroke="#22d3ee" stroke-width="5"/>`+mini;
-  const lados={
-   p1:`<path d="M0 62Q44 54 56 92L62 172H0Z" fill="#151925"/><rect x="342" y="0" width="18" height="172" fill="${oscuro}"/>`,
-   p2:`<path d="M312 0H336L344 172H300Z" fill="${oscuro}"/><rect x="0" y="0" width="14" height="172" fill="${oscuro}"/>`,
-   d1:`<path d="M322 0H342L360 72V172H356Z" fill="${oscuro}"/><rect x="0" y="0" width="24" height="172" fill="${oscuro}"/>`};
-  return techo+lados[id]+`<rect x="0" y="168" width="360" height="92" fill="${oscuro}"/><path d="M0 170H360" stroke="${borde}" stroke-width="6"/>
-    <rect x="${a.x-44}" y="188" width="88" height="30" rx="15" fill="#11141c"/><rect x="${a.x-34}" y="196" width="68" height="13" rx="6" fill="#e5e9f2"/>
-    <path d="M${a.x} 174V186" stroke="#22d3ee" stroke-width="5"/><path d="M${a.x} 197V208" stroke="#22d3ee" stroke-width="4"/>`+mini;
-}
-function palo(id,k){
-  const a=ASIENTO[id],x=posPalito(id,k),d=vistazo(id,k).dist;
-  const alto=Math.max(70,Math.min(id==="d5"?112:122,330/d+45)),base=Math.max(142,Math.min(176,138+110/d)),y=base-alto;
-  const marca=a.bandera?`<path d="M${x+4} ${y+3}L${x+34} ${y+13}L${x+4} ${y+25}Z" fill="#ef4444" stroke="#111" stroke-width="2"/>`:`<rect x="${x-5}" y="${y+12}" width="10" height="14" fill="#d92d20"/>`;
-  return`<g id="pal" data-x="${x.toFixed(1)}"><ellipse cx="${x}" cy="${base}" rx="16" ry="4" fill="#0006"/><rect x="${x-5}" y="${y}" width="10" height="${alto}" rx="3" fill="#fff" stroke="#111" stroke-width="2"/>${marca}
-  <text x="${x}" y="${y-7}" font-size="13" font-weight="900" text-anchor="middle" fill="#fff" stroke="#111" stroke-width="3" paint-order="stroke">${a.bandera?"BANDERÍN":"PALITO"}</text></g>`;
-}
-let asientoRef="p1";
-function vistaAsiento(){
-  const id=asientoRef,a=ASIENTO[id],p=punto(id),ids=Object.keys(ASIENTO),reves=!!alReves()[id],tope=a.tipo==="tope";
-  const arriba=id==="p3",preg=(a.preg||MANDOS).filter(([g])=>g in a.ok);
-  app.innerHTML=`${barraVista()}
-  <div class="seg">${ids.map(k=>`<button data-r="${k}" class="${k===id?"on":""}">${ASIENTO[k].c}</button>`).join("")}</div>
-  <div class="as"><div class="as-info"><div class="regla"><div class="l"><i>VEO</i><span>${lleno(p)?esc(p.veo)||"—":"sin anotar"}</span></div></div>
-  <div class="mirada"><b>CABEZA:</b> ${a.mira}. ${a.auto}.</div></div>
-  <div class="as-juego"><div class="scene asiento"><svg viewBox="0 0 360 260" role="img" aria-label="Vista desde el asiento, ${a.c}">
-   <rect width="360" height="112" fill="#9cc8f0"/><rect y="112" width="360" height="148" fill="#666a72"/><path d="M0 146H360" stroke="#fff" stroke-width="3" opacity=".6"/>
-   <g id="fuera"></g>${interior(id)}<g id="extra"></g>
-   <text x="${arriba?180:a.x}" y="${arriba?162:id==="d5"?212:id==="d3"?228:238}" font-size="13" font-weight="900" text-anchor="middle" fill="#22d3ee" stroke="#111" stroke-width="3" paint-order="stroke">${a.que.toUpperCase()}</text>
-   <g id="juez"></g></svg></div>
-  <button class="btn" id="ahora">▶ Empezar</button></div>
-  <div class="as-post"><div id="post"></div>
-  <p class="small">${tope?"El banderín se queda en tu hombro y crece. Toca ¡AHORA! cuando la rueda llegue al tope.":`${a.bandera?"El banderín":"El palito"} se desliza de <b id="sentido">${sentidoPalito(id)}</b> (por confirmar en tu auto). <button class="link" id="reves" aria-pressed="${reves}">${reves?"Volver al sentido original":"Se mueve al revés"}</button>`}</p>
-  <details><summary>Detalles</summary><p class="small">Toca ¡AHORA! en el momento de la marca celeste${tope?" (o cuando la rueda toca el tope)":""}. El dibujo y la velocidad son una interpretación del esquema, no la vista real de tu auto: úsalo para memorizar el orden y la señal, y confirma sentado en el auto.</p></details></div></div>`;
-  enlazaVista();
-  app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>ruteo("maniobras/asiento/"+b.dataset.r));
-  if(!tope)$("#reves").onclick=()=>{const v=alReves();if(v[id])delete v[id];else v[id]=true;store.set(SKEY,v);limpiar();vistaAsiento()};
-  const boton=$("#ahora"),T=3200+Math.random()*1600,k0=Math.random()*.2,KMAX=tope?1.25:1.4;
-  let estado="quieto",k=k0,desde=0;
-  const dibuja=()=>{$("#fuera").innerHTML=palo(id,k);if(tope)$("#extra").innerHTML=recuadroTope(k)};
-  dibuja();
+/* --- para en el punto --- */
+function pTiempo(id){
+  const ops=TRAMOS.filter(x=>x.t.vista&&["frente","timon","esquina","der","izq","puerta","espejo"].includes(x.t.vista.marco));
+  const it=(id&&ops.find(x=>x.k+x.i===id))||ops[Math.floor(Math.random()*ops.length)];
+  const{k,i,m,t}=it,mk=MARCA[t.vista.marco](t);
+  app.innerHTML=`<h1>Para en el punto</h1>
+  <div class="card"><div class="small mut">${esc(m.n)} · punto ${i+1}</div><div class="hasta"><small>Espera hasta ver</small>${esc(t.ref)}</div>
+  <div class="esc seat" style="margin-top:8px"><svg viewBox="0 0 360 220" id="seat"></svg></div>
+  <button class="btn" id="go" style="min-height:64px;font-size:1.15rem">▶ Empezar</button><div id="z"></div></div>${volverP()}`;
+  enlazarVolver();
+  const seat=$("#seat"),go=$("#go");let kk=0,estado="quieto",acc=0,ant=null;
+  const T=2600+Math.random()*1800,K0=Math.random()*.15;
+  const dib=()=>{seat.innerHTML=asientoSVG(t,m,i,Math.min(kk,1.4))};
+  kk=K0;dib();
   const juzgar=sinTocar=>{
-    if(estado!=="moviendo")return;
-    estado="hecho";cancelAnimationFrame(raf);bloquear();
-    const dx=tope?ruedaX(k)-TOPE_X:posPalito(id,k)-a.x,ini=tope?ruedaX(0)-TOPE_X:posPalito(id,0)-a.x;
-    const res=!sinTocar&&Math.abs(dx)<=(tope?7:14)?"justo":dx*ini>0?"falto":"paso";
-    const msg={justo:"¡JUSTO!",falto:"TE FALTÓ",paso:"TE PASASTE"}[res];
-    $("#juez").innerHTML=`${tope?"":`<path d="M${a.x} 30V168" stroke="#22d3ee" stroke-width="3" stroke-dasharray="7 5"/>`}<text x="180" y="${tope?146:58}" font-size="30" font-weight="900" text-anchor="middle" fill="${res==="justo"?"#4ade80":"#ff8585"}" stroke="#111" stroke-width="5" paint-order="stroke">${msg}</text>`;
-    boton.hidden=true;
-    $("#pal text").remove();
-    mandos(res,msg+(sinTocar?" (no tocaste)":""));
-  };
-  const empezarMov=()=>{
-    estado="moviendo";desde=performance.now();boton.textContent="¡AHORA!";
-    let antes=null,acumulado=0;
-    const paso=ts=>{
-      if(antes!==null)acumulado+=Math.max(0,Math.min(50,ts-antes));
-      antes=ts;k=Math.min(KMAX,k0+acumulado/T);dibuja();
-      if(k>=KMAX)juzgar(true);else raf=requestAnimationFrame(paso);
-    };
-    raf=requestAnimationFrame(paso);
-  };
-  const tocar=()=>{if(estado==="moviendo"&&performance.now()-desde>350)juzgar(false)};
-  boton.onpointerdown=tocar;
-  boton.onclick=e=>{if(estado==="quieto")empezarMov();else if(e.detail===0)tocar()};
-  function mandos(res,msg){
-    const sel={};
-    $("#post").innerHTML=`<div class="res ${res==="justo"?"":"no"}" role="status"><b>${msg}</b></div><div class="card"><b>¿Qué haces ahora?</b>
-      ${preg.map(([g,t,ops])=>`<label>${t}</label><div class="grid ${Object.keys(ops).length===3?"":"dos"}" data-g="${g}">${Object.entries(ops).map(([v,n])=>`<button data-v="${v}">${n}</button>`).join("")}</div>`).join("")}
-      <button class="btn" id="rev" disabled>Revisar</button></div>`;
-    $("#post").querySelectorAll("[data-g] button").forEach(b=>b.onclick=()=>{const g=b.parentElement;[...g.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");sel[g.dataset.g]=b.dataset.v;$("#rev").disabled=Object.keys(sel).length<preg.length});
-    $("#rev").onclick=()=>{
-      const bien=preg.every(([g])=>sel[g]===a.ok[g]);
-      $("#post").querySelectorAll("[data-g] button").forEach(b=>{const g=b.parentElement.dataset.g;b.classList.remove("on");b.disabled=true;if(b.dataset.v===a.ok[g])b.classList.add("v");else if(b.dataset.v===sel[g])b.classList.add("m")});
-      $("#rev").remove();bloquear();
-      const sig=ids[(ids.indexOf(id)+1)%ids.length];
-      const nota={p3:"Al avanzar, intermitentes apagadas (deducido de tu regla). Si aquí va direccional: por confirmar.",d3:"Toca suave, sin montarlo: consejo, no dato confirmado.",d5:"Antes de avanzar: apagas intermitentes y direccional derecha."}[id];
-      $("#post").insertAdjacentHTML("beforeend",`<div class="res ${bien?"":"no"}" role="status"><b>${bien?"✓ Correcto":"✗ Revisa lo marcado en rojo"}</b></div>
-        <div class="regla">${regla(punto(id))}</div>
-        ${nota?`<p class="small">${nota}</p>`:""}
-        ${p&&p.editado?'<p class="small">Editaste este punto: las opciones califican con la regla dictada al inicio.</p>':""}
-        <div class="row"><button class="btn sec" id="otra">Otra vez</button><button class="btn" id="sigref">Siguiente: ${ASIENTO[sig].c}</button></div>`);
-      $("#otra").onclick=()=>{limpiar();vistaAsiento();scrollTo(0,0)};
-      $("#sigref").onclick=()=>ruteo("maniobras/asiento/"+sig);
-      $("#sigref").scrollIntoView({block:"nearest"});
-    };
-    $("#rev").scrollIntoView({block:"nearest"});
-  }
-}
-let vistaMan="arriba";
-function barraVista(){
-  return`<div class="barra"><div class="seg" style="margin-top:0;flex:1"><button data-vm="arriba" class="${vistaMan==="arriba"?"on":""}">Desde arriba</button><button data-vm="asiento" class="${vistaMan==="asiento"?"on":""}">Desde mi asiento</button></div>${vistaMan==="arriba"?`<label class="chk"><input type="checkbox" id="adiv" ${adivina?"checked":""}> Adivina</label>`:""}</div>`;
-}
-function enlazaVista(){
-  app.querySelectorAll("[data-vm]").forEach(b=>b.onclick=()=>{
-    if(b.dataset.vm==="asiento"){
-      const r=manAct==="diagin"?(faseAct?"d3":"d1"):manAct==="diagout"?"d5":manAct==="parin"?["p1","p2","p3","p3"][faseAct]:asientoRef;
-      ruteo("maniobras/asiento/"+r);
-    }else{vistaMan="arriba";ruteo("maniobras/"+manAct+"/"+faseAct)}
-  });
-}
-function vistaManiobras(arg,arg2){
-  if(arg==="asiento"){vistaMan="asiento";if(tiene(ASIENTO,arg2))asientoRef=arg2}
-  else if(tiene(MAN,arg))vistaMan="arriba";
-  if(vistaMan==="asiento")vistaAsiento();else vistaArriba(arg,arg2);
-}
-
-/* ---------- puntos: memorizar y editar ---------- */
-let pMan="par",editando=null,flash=null;
-const borrador=()=>{const v=store.get(BKEY,{});return esObj(v)?v:{}};
-let borradores=borrador();
-const guardaBorrador=()=>store.set(BKEY,borradores);
-const bor=k=>esObj(borradores[k])?borradores[k]:null;
-function vistaPuntos(arg){
-  if((arg==="par"||arg==="diag")&&arg!==pMan){pMan=arg;flash=null}
-  if(flash){tarjeta();return}
-  const lista=puntos().filter(p=>p.m===pMan),nuevo=bor("nuevo-"+pMan)||{};
-  app.innerHTML=`<h1>Tus puntos: veo y hago</h1>
-  <p class="small mut">Valen para tu auto y tu estatura. Se guardan en este navegador.</p>
-  <div class="seg"><button data-p="par" class="${pMan==="par"?"on":""}">Paralelo</button><button data-p="diag" class="${pMan==="diag"?"on":""}">Diagonal</button></div>
-  <button class="btn" id="rep">Memorizar: preguntarme uno por uno</button><p class="small" id="aviso" role="status"></p>
-  ${lista.map(p=>{
-    const ed=editando===p.id,b=bor(p.id);
-    return `<section class="card pt" id="c-${p.id}">${chip(p.src)}${p.editado?' <span class="small mut">editado</span>':""}<h2 style="margin:4px 0 0">${esc(p.n)}</h2>
-    ${ed?`<label for="e1">VEO</label><textarea id="e1" maxlength="300">${esc(b?txt(b.veo):p.veo)}</textarea><label for="e2">HAGO</label><textarea id="e2" maxlength="300">${esc(b?txt(b.hago):p.hago)}</textarea><div class="row"><button class="btn" id="ok">Guardar</button><button class="btn sec" id="no">Cancelar</button></div><p class="small" id="emsg" role="status"></p>`
-    :`<div class="regla">${regla(p)}</div>${mas(p)}${b?'<p class="small">Hay un borrador sin guardar.</p>':""}<button class="link" data-ed="${p.id}">${lleno(p)?"Editar":"Anotar el mío"}</button>${p.extra?`<button class="link" data-del="${p.id}">Borrar</button>`:p.editado?`<button class="link" data-del="${p.id}">Volver al original</button>`:""}`}</section>`}).join("")}
-  <details class="card" ${nuevo.n||nuevo.veo||nuevo.hago?"open":""}><summary>Añadir otro punto</summary><label for="n0">MOMENTO</label><textarea id="n0" maxlength="80" style="min-height:44px">${esc(txt(nuevo.n))}</textarea><label for="n1">VEO</label><textarea id="n1" maxlength="300">${esc(txt(nuevo.veo))}</textarea><label for="n2">HAGO</label><textarea id="n2" maxlength="300">${esc(txt(nuevo.hago))}</textarea><button class="btn sec" id="add">Añadir</button><p class="small" id="msg" role="status"></p></details>`;
-  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{editando=null;ruteo("puntos/"+b.dataset.p)});
-  app.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{editando=b.dataset.ed;vistaPuntos();$("#c-"+editando).scrollIntoView({block:"nearest"})});
-  app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!confirm("¿Seguro? Se pierde lo escrito en este punto."))return;const g=guardados();delete g[b.dataset.del];if(store.set(PKEY,g)){delete borradores[b.dataset.del];guardaBorrador()}vistaPuntos()});
-  if(editando&&$("#ok")){
-    const id=editando;
-    $("#e1").oninput=$("#e2").oninput=()=>{borradores[id]={veo:$("#e1").value,hago:$("#e2").value};guardaBorrador()};
-    $("#ok").onclick=()=>{
-      const g=guardados();g[id]={...g[id],veo:txt($("#e1").value.trim()),hago:txt($("#e2").value.trim())};
-      if(!store.set(PKEY,g)){$("#emsg").textContent="No se pudo guardar en este navegador. Tu texto sigue aquí: cópialo.";return}
-      delete borradores[id];guardaBorrador();editando=null;vistaPuntos();
-    };
-    $("#no").onclick=()=>{delete borradores[id];guardaBorrador();editando=null;vistaPuntos()};
-  }
-  const k="nuevo-"+pMan;
-  ["#n0","#n1","#n2"].forEach(s=>$(s).oninput=()=>{borradores[k]={n:$("#n0").value,veo:$("#n1").value,hago:$("#n2").value};guardaBorrador()});
-  $("#add").onclick=()=>{
-    const[n,veo,hago]=["#n0","#n1","#n2"].map(s=>$(s).value.trim());
-    if(!n||!(veo||hago)){$("#msg").textContent="Escribe el momento y qué veo o qué hago.";return}
-    const g=guardados();g["x"+Date.now()]={m:pMan,n,veo,hago};
-    if(!store.set(PKEY,g)){$("#msg").textContent="No se pudo guardar. Tu texto sigue aquí.";return}
-    delete borradores[k];guardaBorrador();vistaPuntos();
-  };
-  $("#rep").onclick=()=>{
-    const l=puntos().filter(p=>p.m===pMan&&lleno(p)).map(p=>p.id);
-    if(!l.length){$("#aviso").textContent="Todavía no hay puntos con texto en esta maniobra. Anota alguno primero.";return}
-    flash={l,i:0,mal:[]};tarjeta();
-  };
-}
-function tarjeta(){
-  const{l,i,mal}=flash;
-  bloquear();scrollTo(0,0);
-  if(i>=l.length){
-    app.innerHTML=`<h1>${mal.length?`Repasa ${mal.length}`:"Los dijiste todos"}</h1><div class="card">${mal.length?mal.map(id=>{const p=punto(id);return p?`<p><b>${esc(p.n)}</b></p><div class="regla">${regla(p)}</div>`:""}).join(""):"<p>Repítelo mañana sin mirar.</p>"}</div>
-    ${mal.length?'<button class="btn" id="otra">Repetir los fallados</button>':""}<button class="btn sec" id="volver">Volver</button>`;
-    if(mal.length)$("#otra").onclick=()=>{flash={l:mal,i:0,mal:[]};tarjeta()};
-    $("#volver").onclick=()=>{flash=null;vistaPuntos()};return;
-  }
-  const p=punto(l[i]);
-  if(!p){flash.i++;tarjeta();return}
-  app.innerHTML=`<h1>Punto ${i+1} de ${l.length}</h1><div class="card"><h2>${esc(nombre(p))}</h2><p>Di en voz alta: <b>qué ves</b> y <b>qué haces</b>.</p><div id="resp"></div><button class="btn" id="ver">Mostrar</button></div><button class="btn sec" id="volver">Salir</button>`;
-  $("#volver").onclick=()=>{flash=null;vistaPuntos()};
-  $("#ver").onclick=()=>{bloquear();$("#ver").remove();$("#resp").innerHTML=`<div class="regla">${regla(p)}</div><div class="row"><button class="btn" id="si">Lo sabía</button><button class="btn sec" id="mal">Fallé</button></div>`;
-    const fin=bien=>{anotar(p.id,bien);if(!bien)mal.push(p.id);flash.i++;tarjeta()};
-    $("#si").onclick=()=>fin(true);$("#mal").onclick=()=>fin(false)};
-}
-
-/* ---------- examen ----------
-   antes: pares [i,j] de índices de o: i debe ir antes que j. Solo donde el orden está confirmado o dictado;
-   lo demás se califica como conjunto. */
-const O=(id,st,t,s,o,x,extra={})=>({id,tipo:"orden",st,t,s,o,x,antes:[],...extra});
-const accion=id=>{const p=punto(id);return `${p.n} → ${lleno(p)?p.hago||p.veo:"(sin anotar)"}`};
-const qDePunto=p=>({id:p.id,tipo:"punto",st:p.st,t:nombre(p)});
-/* Si cambia la respuesta de una pregunta, cambia su id: así no se arrastran fallos guardados.
-   cabeza: índice de la acción «sacar la cabeza»; si se falla, se muestra la falta muy grave. */
-function banco(){
-  const con=st=>puntos().filter(p=>p.st===st&&lleno(p)).map(qDePunto);
-  return [
-  O("cab",0,"Antes de salir","Subes al auto automático.",["Cerrar la puerta","Ajustar asiento y 3 espejos","Ponerte el cinturón","Freno pisado, palanca en P y encender","Luces bajas"],["Meter D antes del cinturón"],{tag:"guia"}),
-  O("sal2",1,"Partida","Te dan la orden de partir.",["Meter D y soltar el freno de mano","Acelerar y tomar ritmo"],["Poner direccional izquierda","Poner direccional derecha","Salir a paso de persona"],{antes:[[0,1]],tag:"tu",n:"La partida no lleva ninguna direccional. Si se parte desde un PARE: por confirmar."}),
-  {id:"rec2",tipo:"una",st:2,t:"Recta",s:"Auto automático, pista libre y semáforo en verde.",o:"Acelerar a unos 20 km/h, sin bajar de 15",x:["Dejar que avance solo, sin acelerar","Ir a 10 km/h para no equivocarme","Acelerar por encima de 30 km/h"],tag:"gente",f:"lento",n:"Ir lento descuenta. Meta tomada de un video (según tú); no hay cifra oficial del circuito."},
-  O("vel",2,"Dónde ir despacio","Marca solo donde SÍ se va despacio.",["Curvas","Reductor","Estacionamientos","Paradas"],["La recta libre"],{tag:"guia",f:"lento"}),
-  O("pare1",3,"PARE antes del paralelo","Llegas a la zona del paralelo.",["Parar en el PARE","Esperar y escuchar número y color","Recién ir a donde indiquen"],["Ir directo a un cajón","Pasar el PARE despacio"],{antes:[[0,1],[1,2]],tag:"tu"}),
-  {id:"voz1",tipo:"voz",st:3,t:"Orden del instructor",tag:"tu"},
-  O("par",3,"Paralelo: la maniobra","Auto en carril. Elige y ordena.",[accion("p1"),accion("p2"),accion("p3"),"Esperar al instructor"],["Retroceder sin intermitentes","TODO IZQUIERDA apenas meto R"],{antes:[[0,1],[1,2],[2,3]],tag:"ref"}),
-  ...con(3),
-  {id:"mir",tipo:"una",st:3,t:"Mirada en reversa",s:"Retrocedes buscando la Ref 2. ¿Dónde miras?",o:"Atrás, hacia la izquierda",x:["Solo al capó","Al tablero"],tag:"ref",n:"Para la Ref 3 va un vistazo al frente (timón): por confirmar con el instructor."},
-  O("sp2",4,"Paralelo: salir","Ya estacionaste y te indican salir.",["Sacar la cabeza unos 5 s","Direccional izquierda","Salir sin tocar los palitos","Ya fuera: direccional derecha al carril del centro","Otra vez direccional derecha al carril derecho"],["Salir y después poner la direccional","Direccional derecha para salir del cajón","Pasar dos carriles de golpe con una sola señal"],{antes:[[0,2],[1,2],[2,3],[3,4]],tag:"tu",f:"dir",cabeza:0}),
-  ...con(4),
-  {id:"h1",tipo:"aguanta",st:4,t:"Cabeza afuera",s:"Mantén apretado mientras miras. Cuenta tú y suelta a los 5 segundos.",h:5,max:7.5,tag:"tu",f:"cab",cabeza:true},
-  {id:"cabpts",tipo:"una",st:4,t:"Si no sacas la cabeza",s:"Son 20 puntos y se aprueba con 14. Sales del cajón sin sacar la cabeza. ¿Qué pasa?",o:"Falta muy grave: −10, quedo en 10 y desapruebo",x:["Resta poco y todavía apruebo","Nada, si miré por el espejo"],tag:"tu",f:"cab",n:FUENTE_PTS},
-  O("ova2",5,"Óvalo: 1.ª pasada","Llegas al óvalo por primera vez.",["Reducir y mirar","Ceder el paso a quien está dentro","Entrar con direccional derecha"],["Entrar con direccional izquierda","Entrar primero porque llegaste rápido"],{tag:"tu",n:"Reducir y ceder salen de guías."}),
-  {id:"sem",tipo:"una",st:6,t:"Semáforo en ámbar",s:"Cambia a ámbar y aún no llegas a la línea.",o:"Detenerme antes de la línea",x:["Acelerar para pasar","Frenar encima de la línea"],tag:"guia"},
-  {id:"carril",tipo:"una",st:6,t:"Direccionales en la vuelta",s:"En el tramo largo, ¿cuándo son importantes?",o:"Al rebasar o cambiar de carril",x:["Nunca, porque es un circuito","Solo al estacionar"],tag:"tu",n:"El reglamento (art. 153) también las pide al girar en intersecciones."},
-  O("ova3",7,"Óvalo: 2.ª pasada","Estás dando la segunda vuelta al óvalo.",["Casi completado el giro: direccional derecha","Hacia la diagonal: direccional izquierda","Mantenerla y revisar que no se apague"],["No poner ninguna hasta la diagonal","Apagar la izquierda apenas enderezo"],{antes:[[0,1],[1,2]],tag:"tu"}),
-  O("pare2",8,"PARE antes de la diagonal","Llegas a la zona de la diagonal.",["Parar en el PARE","Esperar instrucciones","Recién ir a donde indiquen"],["Entrar a un cajón sin parar","Pasar el PARE despacio"],{antes:[[0,1],[1,2]],tag:"tu"}),
-  {id:"voz2",tipo:"voz",st:8,t:"Orden del instructor",tag:"tu"},
-  O("di3",8,"Diagonal: entrar","Te indicaron dónde estacionar.",["Mantener la direccional izquierda","Bajar a menos de 10 km/h",accion("d1"),accion("d3")],["Detenerme antes de tocar el tope","Cambiar a direccional derecha","Entrar en retroceso"],{antes:[[2,3]],tag:"tu",f:"pieza",n:"Menos de 10 km/h sale de una guía. Toca el tope suave, sin montarlo (consejo)."}),
-  {id:"centro",tipo:"una",st:8,t:"Quedar centrado",s:"Entrando a la diagonal, ¿dónde debe quedar el banderín de tu número?",o:"A mi hombro derecho",x:["A mi hombro izquierdo","En el espejo izquierdo"],tag:"ref"},
-  {id:"tope",tipo:"una",st:8,t:"Hasta dónde entras",s:"Vas de frente en tu cajón.",o:"Hasta que las llantas delanteras toquen el tope",x:["Me detengo antes del tope","Hasta que el parachoques toque el banderín"],tag:"tu",n:"Toca suave, sin montarlo: consejo, no dato confirmado."},
-  ...con(8),
-  {id:"pz",tipo:"una",st:9,t:"La pieza blanca",s:"Retrocediendo, dudas si vas a tocar una pieza.",o:"Frenar y mirar antes de seguir",x:["Seguir y confiar","Mirar el tablero y calcular de memoria"],tag:"ej",f:"pieza",n:"Tocarla es eliminatorio según guías."},
-  O("ds2",9,"Diagonal: salir","Toca salir retrocediendo.",["Encender intermitentes","Meter R","Retroceder despacio mirando atrás",accion("d5"),"Apagar intermitentes","Direccional derecha","Meter D y avanzar"],["Avanzar con las intermitentes puestas","Retroceder mirando solo los espejos","Direccional izquierda para avanzar"],{antes:[[0,1],[1,2],[2,3],[3,4],[4,6],[5,6]],tag:"tu",f:"pieza"}),
-  {id:"espejo",tipo:"una",st:9,t:"Dónde paras al salir",s:"Sales en reversa de la diagonal. ¿Cuándo dejas de retroceder?",o:"Con el banderín de mi número en el espejo izquierdo",x:["Con el banderín en el espejo derecho","Cuando dejo de ver el cajón"],tag:"ref",n:"Para verlo miras hacia adelante estando en R: confirma que se permite."},
-  ...con(9),
-  {id:"h2",tipo:"aguanta",st:10,t:"Ciclovía roja",s:"Frenaste antes de la franja. Mantén apretado y suelta a los 3 segundos.",h:3,max:6,tag:"guia"},
-  {id:"h3",tipo:"aguanta",st:11,t:"PARE final",s:"Frenaste antes de la línea. Mantén apretado y suelta a los 5 segundos.",h:5,max:8,tag:"guia"}
-  ];
-}
-function colaFallos(){
-  const b=banco(),ids=Object.keys(fallos());
-  return ids.map(id=>b.find(q=>q.id===id)||(lleno(punto(id))?qDePunto(punto(id)):null)).filter(Boolean);
-}
-let ex=null,enMenu=true,usaVoz=store.get("rb.voz",true)!==false;
-const hayVoz=()=>"speechSynthesis"in window&&"SpeechSynthesisUtterance"in window;
-function hablar(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-PE";const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("es"));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}}
-const empezar=(cola,modo)=>{ex={cola:cola.slice(),i:0,mal:[],modo};pregunta()};
-function vistaExamen(){
-  enMenu=true;ex=null;bloquear();
-  const m=store.get("rb.mejor.v2",null),best=Number.isInteger(m)&&m>=0&&m<1000?m:null,n=colaFallos().length;
-  app.innerHTML=`<h1>Modo examen</h1><div class="card"><p>Ruta B completa: acciones con trampas, segundos, orden hablada y tus puntos.</p><p class="small mut">Dato de quien rindió: 20 puntos, se aprueba con 14 y no sacar la cabeza resta 10. No hay tabla completa ni fuente oficial: aquí no se calcula tu nota.</p>
-  ${best!==null?`<p>Mejor ruta completa: <b>${best} fallos</b></p>`:""}
-  <label class="chk"><input type="checkbox" id="voz" ${usaVoz&&hayVoz()?"checked":""} ${hayVoz()?"":"disabled"}> Orden del instructor en voz alta</label>
-  <button class="btn" id="go">Empezar la ruta completa</button>
-  <button class="btn sec" id="gor" ${n?"":"disabled"}>Repasar mis fallos (${n})</button>
-  <button class="btn sec" id="gof">Solo los puntos OJO</button></div>`;
-  $("#voz").onchange=e=>{usaVoz=e.target.checked;store.set("rb.voz",usaVoz)};
-  $("#go").onclick=()=>empezar(banco(),"completo");
-  $("#gor").onclick=()=>empezar(colaFallos(),"repaso");
-  $("#gof").onclick=()=>empezar(banco().filter(q=>q.f),"ojo");
-  scrollTo(0,0);
-}
-function pregunta(){
-  limpiar();enMenu=false;
-  if(ex.i>=ex.cola.length)return resultado();
-  const q=ex.cola[ex.i];bloquear();
-  app.innerHTML=`<div class="bar"><i style="width:${ex.i/ex.cola.length*100}%"></i></div>
-  <div class="card"><div class="small mut">${ex.i+1} de ${ex.cola.length} · ${EST[q.st].n}</div><h1>${esc(q.t)}</h1>${q.s?`<p>${q.s}</p>`:""}<div id="z"></div></div>
-  <button class="btn sec" id="salir">Salir del examen</button>`;
-  $("#salir").onclick=()=>{if(!confirm("¿Salir del examen? Se pierde este intento."))return;limpiar();vistaExamen()};
-  ({orden:qOrden,una:qOrden,aguanta:qAguanta,voz:qVoz,punto:qPunto})[q.tipo](q,$("#z"));
-  scrollTo(0,0);
-}
-function cerrar(q,z,bien,msg,detalle,grave){
-  anotar(q.id,bien);
-  if(!bien)ex.mal.push({q,msg,detalle,grave});
-  /* en repaso, la pregunta vuelve hasta lograr 2 aciertos seguidos */
-  if(ex.modo==="repaso"&&tiene(fallos(),q.id))ex.cola.push(q);
-  bloquear();
-  z.insertAdjacentHTML("beforeend",`<div class="res ${bien?"":"no"}" role="status"><b>${bien?"✓":"✗"} ${msg}</b> ${q.tag?chip(q.tag):""}${grave?`<p class="grave">${GRAVE}</p>`:""}${bien?"":detalle||""}${q.n?`<p class="small">${q.n}</p>`:""}${!bien&&q.f?`<p class="small">${OJO} ${CLAVES[q.f]}</p>`:""}</div>
-   <button class="btn" id="seguir">Siguiente</button>`);
-  $("#seguir").onclick=()=>{ex.i++;pregunta()};
-  $("#seguir").scrollIntoView({block:"nearest"});
-}
-function qOrden(q,z){
-  const una=q.tipo==="una",buenas=una?[q.o]:q.o,antes=q.antes||[],sel=[];
-  const todas=buenas.concat(q.x),ops=mezcla(todas.map((_,k)=>k));
-  z.innerHTML=`<p class="small mut">${una?"Elige una.":antes.length?"Marca todas las correctas, en orden. Hay trampas.":"Marca todas las correctas (aquí el orden no cuenta). Hay trampas."}</p>${ops.map(k=>`<button class="opt" data-k="${k}" aria-pressed="false"><b></b><span>${esc(todas[k])}<em></em></span></button>`).join("")}<button class="btn" id="rev" disabled>Revisar</button>`;
-  const bs=[...z.querySelectorAll(".opt")];
-  bs.forEach(b=>b.onclick=()=>{
-    const k=+b.dataset.k,j=sel.indexOf(k);
-    if(j>=0)sel.splice(j,1);else{if(una)sel.length=0;sel.push(k)}
-    bs.forEach(x=>{const n=sel.indexOf(+x.dataset.k);x.classList.toggle("on",n>=0);x.setAttribute("aria-pressed",n>=0);x.querySelector("b").textContent=n>=0?n+1:""});
-    $("#rev").disabled=!sel.length;
-  });
-  $("#rev").onclick=()=>{
-    const pos=k=>sel.indexOf(k);
-    const rotas=antes.filter(([i,j])=>pos(i)>=0&&pos(j)>=0&&pos(i)>pos(j));
-    const trampa=sel.some(k=>k>=buenas.length),faltan=buenas.some((_,k)=>pos(k)<0);
-    const bien=!trampa&&!faltan&&!rotas.length;
-    bs.forEach(b=>{
-      const k=+b.dataset.k,es=k<buenas.length,marcada=pos(k)>=0,mal=rotas.find(([i,j])=>j===k);
-      let cls="",nota="";
-      if(es&&marcada&&!mal){cls="v";nota="✓ Bien"}
-      else if(es&&marcada){cls="m";nota=`✗ Va después de: ${buenas[mal[0]]}`}
-      else if(es){cls="m";nota="✗ Faltó marcarla"}
-      else if(marcada){cls="m";nota="✗ Trampa"}
-      else{cls="v";nota="✓ Bien no marcarla"}
-      b.classList.remove("on");b.classList.add(cls);b.querySelector("em").textContent=nota;b.disabled=true;
+    if(estado!=="mov")return;estado="fin";cancelAnimationFrame(raf);go.hidden=true;
+    const x=posObj(t,m,i,Math.min(kk,1.4)),dx=Math.abs(x-mk),x0=posObj(t,m,i,K0);
+    const res=!sinTocar&&dx<=13?"justo":(x-mk)*(x0-mk)>0?"falto":"paso";
+    const txt={justo:"¡JUSTO!",falto:"Te faltó: paraste antes",paso:"Te pasaste"}[res];
+    seat.insertAdjacentHTML("beforeend",`<text x="180" y="60" font-size="30" font-weight="900" text-anchor="middle" fill="${res==="justo"?"#4ade80":"#ff8585"}" stroke="#111" stroke-width="5" paint-order="stroke">${res==="justo"?"¡JUSTO!":res==="falto"?"TE FALTÓ":"TE PASASTE"}</text>`);
+    const otros=mezcla(TRAMOS.filter(x=>x!==it&&x.t.haz.join()!==t.haz.join())).slice(0,2);
+    const opciones=mezcla([{h:t.haz,ok:true},...otros.map(o=>({h:o.t.haz,ok:false}))]);
+    $("#z").innerHTML=`<div class="res ${res==="justo"?"":"no"}"><b>${txt}</b>${sinTocar?" (no tocaste)":""}</div><p><b>¿Y ahora qué haces?</b></p>${opciones.map((o,j)=>`<button class="opt" data-j="${j}"><b>${"ABC"[j]}</b><span>${esc(o.h.join(" · "))}<em></em></span></button>`).join("")}`;
+    $$("[data-j]").forEach(b=>b.onclick=()=>{
+      $$("[data-j]").forEach(x=>{x.disabled=true;const o=opciones[+x.dataset.j];if(o.ok){x.classList.add("v");x.querySelector("em").textContent="✓ Esto"}else if(x===b){x.classList.add("m");x.querySelector("em").textContent="✗ No"}});
+      const bien=opciones[+b.dataset.j].ok&&res==="justo";calificar(k+i,bien?"bien":"casi");
+      $("#z").insertAdjacentHTML("beforeend",`<div class="why"><b>¿Por qué?</b>${esc(t.por)}</div><div class="row"><button class="btn sec" id="rep">Repetir este</button><button class="btn" id="otro">Otro punto</button></div>`);
+      $("#rep").onclick=()=>pTiempo(k+i);$("#otro").onclick=()=>pTiempo();
     });
-    $("#rev").remove();
-    const msg=bien?"Correcto":trampa?"Marcaste una trampa":faltan?"Faltaron pasos":"Orden equivocado";
-    const grave=typeof q.cabeza==="number"&&(pos(q.cabeza)<0||rotas.some(([i])=>i===q.cabeza));
-    cerrar(q,z,bien,msg,`<${antes.length?"ol":"ul"}>${buenas.map(t=>`<li>${esc(t)}</li>`).join("")}</${antes.length?"ol":"ul"}>`,grave);
+  };
+  go.onclick=()=>{
+    if(estado==="quieto"){estado="mov";go.textContent="¡AHORA!";const t0=performance.now();
+      const paso=ts=>{if(ant!==null)acc+=Math.min(50,ts-ant);ant=ts;kk=K0+acc/T;dib();if(kk>=1.35)juzgar(true);else raf=requestAnimationFrame(paso)};raf=requestAnimationFrame(paso);go.dataset.t0=t0}
+    else if(estado==="mov"&&performance.now()-go.dataset.t0>300)juzgar(false);
   };
 }
-function qAguanta(q,z){
-  z.innerHTML=`<button class="hold" id="h">Mantén apretado</button><p class="small mut" id="hmsg" role="status" style="text-align:center"></p>`;
-  const b=$("#h"),aviso=$("#hmsg");let quien=null,t0=0;
-  const reset=m=>{quien=null;b.classList.remove("on");if(!b.disabled){b.textContent="Mantén apretado";aviso.textContent=m||""}};
-  const ini=id=>{if(quien!==null||b.disabled)return false;quien=id;t0=performance.now();b.classList.add("on");b.textContent="Contando…";aviso.textContent="";return true};
-  const fin=id=>{
-    if(quien!==id||b.disabled)return;
-    const s=(performance.now()-t0)/1000;
-    if(s<.5){reset("Toque muy corto: mantén el dedo apretado.");return}
-    quien=null;b.disabled=true;b.classList.remove("on");b.textContent=s.toFixed(1)+" s";soltarHold=null;
-    const bien=s>=q.h-.3&&s<=q.max;
-    cerrar(q,z,bien,bien?"Bien contado":s<q.h?`Muy corto: eran ${q.h} s`:`Muy largo: eran ${q.h} s`,`<p>Cuenta «mil uno, mil dos…» hasta ${q.h}.</p>`,q.cabeza===true&&!bien&&s<q.h);
-  };
-  b.onpointerdown=e=>{e.preventDefault();if(ini(e.pointerId))try{b.setPointerCapture(e.pointerId)}catch{}};
-  b.onpointerup=e=>fin(e.pointerId);
-  b.onpointercancel=e=>{if(e.pointerId===quien)reset("Se interrumpió. Inténtalo de nuevo.")};
-  b.onkeydown=e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();ini("k")}};
-  b.onkeyup=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();fin("k")}};
-  b.oncontextmenu=e=>e.preventDefault();
-  soltarHold=()=>{if(quien!==null)reset()};
-}
-function qVoz(q,z){
-  const colores=["rojo","blanco","gris","azul","negro","verde"];
-  const sol={num:1+Math.floor(Math.random()*9),color:azar(colores)};
-  const frase=`Número ${sol.num}, color ${sol.color}.`;
-  const voz=usaVoz&&hayVoz(),resp={};
-  const grupo=(k,titulo,vals)=>`<label>${titulo}</label><div class="grid" data-g="${k}">${vals.map(v=>`<button data-v="${v}">${v}</button>`).join("")}</div>`;
-  z.innerHTML=`<p>${voz?"Escucha":"Lee"} y memoriza.</p><div class="nota" id="frase" ${voz?"hidden":""}><b>«${frase}»</b></div>
-  ${voz?'<button class="btn sec" id="oir">▶ Escuchar la orden</button><button class="link" id="leer">No oigo: ver el texto</button>':""}
-  <button class="btn" id="ya">Ya la tengo, responder</button><div id="r" hidden>${grupo("num","NÚMERO",[1,2,3,4,5,6,7,8,9])}${grupo("color","COLOR",colores)}<button class="btn" id="rev" disabled>Revisar</button></div>
-  <details><summary>Detalles</summary><p>La frase es de práctica. Confirmado: el instructor dice un número y un color, y hay que estacionar donde indique. A qué se refieren: por confirmar.</p></details>`;
-  if(voz){$("#oir").onclick=()=>hablar(frase);$("#leer").onclick=()=>$("#frase").hidden=false;hablar(frase)}
-  $("#ya").onclick=()=>{bloquear();$("#frase").hidden=true;$("#r").hidden=false;["#ya","#oir","#leer"].forEach(s=>$(s)&&$(s).remove());try{speechSynthesis.cancel()}catch{}};
-  z.querySelectorAll("[data-g] button").forEach(b=>b.onclick=()=>{const g=b.parentElement;[...g.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");resp[g.dataset.g]=b.dataset.v;$("#rev").disabled=Object.keys(resp).length<2});
+/* --- ordenar --- */
+function pOrden(key){
+  const m=MAN[key],buenas=m.tr.map(t=>t.ref),sel=[];
+  const ops=mezcla(buenas.map((_,j)=>j));
+  app.innerHTML=`<h1>Ordena: ${esc(m.n)}</h1><div class="seg">${Object.entries(MAN).map(([k,v])=>`<button data-m="${k}" class="${k===key?"on":""}">${v.corto}</button>`).join("")}</div>
+  <div class="card"><p class="small mut">Toca los puntos en el orden en que aparecen. Pista: <span class="mnemo">${esc(m.mnemo)}</span></p>
+  ${ops.map(j=>`<button class="opt" data-j="${j}"><b></b><span>${esc(buenas[j])}<em></em></span></button>`).join("")}
+  <button class="btn" id="rev" disabled>Revisar</button><div id="z"></div></div>${volverP()}`;
+  enlazarVolver();
+  $$("[data-m]").forEach(b=>b.onclick=()=>ruteo("practicar/orden/"+b.dataset.m));
+  const bs=$$(".opt");
+  bs.forEach(b=>b.onclick=()=>{const j=+b.dataset.j,p=sel.indexOf(j);if(p>=0)sel.splice(p,1);else sel.push(j);bs.forEach(x=>{const n=sel.indexOf(+x.dataset.j);x.classList.toggle("on",n>=0);x.querySelector("b").textContent=n>=0?n+1:""});$("#rev").disabled=sel.length<buenas.length});
   $("#rev").onclick=()=>{
-    const bien=resp.num==sol.num&&resp.color===sol.color;
-    z.querySelectorAll("[data-g] button").forEach(b=>{
-      const k=b.parentElement.dataset.g,v=b.dataset.v;
-      b.classList.remove("on");b.disabled=true;
-      if(v==sol[k])b.classList.add("v");else if(v===resp[k])b.classList.add("m");
-    });
+    let ok=0;bs.forEach(x=>{const j=+x.dataset.j,n=sel.indexOf(j);x.disabled=true;x.classList.remove("on");if(n===j){x.classList.add("v");x.querySelector("em").textContent="✓";ok++}else{x.classList.add("m");x.querySelector("em").textContent=`✗ Es el ${j+1}.º`}});
     $("#rev").remove();
-    cerrar(q,z,bien,bien?"Escuchaste bien":"No era eso",`<p>«${frase}»</p>`);
+    $("#z").innerHTML=`<div class="res ${ok===buenas.length?"":"no"}"><b>${ok}/${buenas.length} en su lugar</b></div><button class="btn" id="otra">Otra vez</button><button class="btn sec" id="verm">Ver la maniobra</button>`;
+    $("#otra").onclick=()=>pOrden(key);$("#verm").onclick=()=>ruteo("maniobras/"+key+"/0");
   };
 }
-function qPunto(q,z){
-  const p=punto(q.id);
-  if(!lleno(p)){z.innerHTML='<p>Este punto ya no tiene texto.</p><button class="btn" id="seguir">Siguiente</button>';anotar(q.id,true);anotar(q.id,true);$("#seguir").onclick=()=>{ex.i++;pregunta()};return}
-  z.innerHTML=`<p>Di en voz alta qué ves y qué haces.</p><button class="btn" id="ver">Mostrar</button>`;
-  $("#ver").onclick=()=>{bloquear();$("#ver").remove();z.insertAdjacentHTML("beforeend",`<div class="regla">${regla(p)}</div><div class="row" id="dos"><button class="btn" id="si">Lo dije bien</button><button class="btn sec" id="mal">Fallé</button></div>`);
-    const fin=bien=>{$("#dos").remove();cerrar(q,z,bien,bien?"Bien":"A repasar","")};
-    $("#si").onclick=()=>fin(true);$("#mal").onclick=()=>fin(false);$("#dos").scrollIntoView({block:"nearest"})};
-}
-function resultado(){
-  const{mal,cola,modo}=ex,n=cola.length;
-  ex=null;bloquear();
-  if(modo==="completo"){const b=store.get("rb.mejor.v2",null);if(!Number.isInteger(b)||mal.length<b)store.set("rb.mejor.v2",mal.length)}
-  const unicos=[...new Map(mal.map(m=>[m.q.id,m])).values()],quedan=colaFallos().length;
-  app.innerHTML=`<h1>${modo==="repaso"?"Repaso terminado":unicos.length?`${unicos.length} de ${n} por corregir`:"Sin fallos"}</h1>
-  ${quedan?`<button class="btn" id="rf">Repasar mis fallos (${quedan})</button><p class="small mut">Cada uno sale de la lista con 2 aciertos seguidos.</p>`:'<div class="card"><p>No quedan fallos guardados.</p></div>'}
-  ${unicos.map(m=>`<div class="card"><div class="small mut">${EST[m.q.st].n}</div><b>${esc(m.q.t)}</b> ${m.q.f?OJO:""}<div class="res no"><b>${m.msg}</b>${m.grave?`<p class="grave">${GRAVE}</p>`:""}${m.q.tipo==="punto"&&punto(m.q.id)?`<div class="regla">${regla(punto(m.q.id))}</div>`:m.detalle||""}</div></div>`).join("")}
-  <button class="btn sec" id="rt">Menú del examen</button>`;
-  if(quedan)$("#rf").onclick=()=>empezar(colaFallos(),"repaso");
-  $("#rt").onclick=()=>vistaExamen();
-  scrollTo(0,0);
-}
-
-/* ---------- consejos de la gente ---------- */
-const F={
- touring:["Foros Perú: «Examen de manejo», pág. 3","https://www.forosperu.net/temas/examen-de-manejo.243885/pagina-3"],
- rutas:["Foros Perú: «Puntos a tomar a la hora del examen»","https://www.forosperu.net/temas/puntos-a-tomar-a-la-hora-del-examen-de-manejo-en-las-rutas.1098923/"],
- sobre:["Foros Perú: «Sobre examen de manejo Touring»","https://www.forosperu.net/temas/sobre-examen-de-manejo-touring.473914/"],
- tips:["Foros Perú: «Tips para estacionar auto»","https://www.forosperu.net/temas/tips-para-estacionar-auto.459062/"],
- blog:["Blog Anibalismo, 2021","https://anibalismo.wordpress.com/2021/12/29/prueba-de-manejo-estacionamientos/"],
- guia09:["Blog «Tips examen Conchán», 2009 y comentarios","https://brevt.blogspot.com/2009/01/tips-examen-de-manejo-conchn-no-dejes.html"],
- uk:["Driving Test Tips (Reino Unido)","https://drivingtesttips.biz/driving-test-manoeuvres/forward-parking-into-a-bay/reference-points.html"],
- comas:["brevete.net.pe: circuito Comas","https://www.brevete.net.pe/circuitos/circuito-vial-lima-norte-comas"]
-};
-const ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
-const niv=(t,c)=>`<span class="niv ${c}">${t}</span>`;
-/* Comparador: lo tuyo frente a lo de otros, momento por momento.
-   n: niveles de lo tuyo [texto, clase]; o: otras formas [texto, nivel, clase, fuentes] */
-const CMP={
- "Paralelo":[
-  {m:"Alinear y parar",tu:"p1",n:[["solo cuadra en el esquema","esq"]],o:[["Parar con el palito en la ventanita triangular trasera","3 fuentes","dos",["blog","guia09","tips"]]]},
-  {m:"Primer movimiento en R",tu:"p2",n:[["parecida en 1 fuente","una"],["cuadra en el esquema","esq"]],o:[["Palito sobre el seguro de la puerta trasera y todo a la izquierda","1 fuente","una",["blog"]],["Palito un poco bajo la mitad de la luna trasera grande","1 fuente","una",["guia09"]]]},
-  {m:"Segundo movimiento",tu:"p3",n:[["1 fuente","una"],["cuadra en el esquema","esq"]],o:[["Palito delantero al centro del volante, girar a la derecha y avanzar","1 fuente","una",["blog"]]]},
-  {m:"Salir del cajón",t:"Cabeza ~5 s + direccional izquierda",n:[],o:[["R un poco con el timón a la derecha, luego todo a la izquierda, cabeza y salir (cuadra en el esquema)","2 fuentes","dos",["blog","guia09"]]]}],
- "Diagonal":[
-  {m:"Antes de girar",n:[],o:[["Ir pegado al lado contrario del cajón para tener ángulo: en tu caso, a la derecha del carril (cuadra en el esquema)","2 fuentes","dos",["blog","guia09"]]]},
-  {m:"Empezar el giro",tu:"d1",n:[["solo cuadra en el esquema","esq"]],o:[["Primera línea del cajón en el espejo del lado, y volante todo hacia él","1 fuente","una",["uk"]]]},
-  {m:"Fondo y centrado",tu:"d3",n:[["tope: 1 fuente","una"],["hombro: solo cuadra en el esquema","esq"]],o:[["Poste de tu cajón centrado en el tablero y avanzar hasta que las llantas toquen el tope","1 fuente","una",["blog"]]]},
-  {m:"Parar al salir",tu:"d5",n:[["solo cuadra en el esquema","esq"]],o:[["Retroceder hasta que el espejo se alinee con el auto de al lado","1 fuente","una",["uk"]],["Parar cuando un semáforo queda entre los dos respaldos (cajones al otro lado)","1 fuente","una",["blog"]]]}]
-};
-const CONTRA=[
- ["Un comentario de 2010 dice que en el paralelo no hace falta sacar la cabeza. NO le hagas caso: lo tuyo es que sin cabeza es falta muy grave.",["guia09"]],
- ["Piden no usar espejos, o no solo espejos, al salir de la diagonal. Lo tuyo: parar con el banderín en el espejo izquierdo (y gira la cabeza).",["guia09","comas"]],
- ["Distancia al cajón en paralelo: 40-50 cm o ½ metro. Lo tuyo: lo más a la derecha posible.",["comas","guia09"]],
- ["En Conchán, al salir del paralelo se seguía por la izquierda. Lo tuyo: derecha al centro y otra vez derecha.",["guia09"]],
- ["Subir la llanta al sardinel desaprueba. Tu tope se toca: suave y sin montarlo (consejo).",["comas"]]
-];
-const GENTE={
- "Paralelo":[
-  ["Si te alineaste mal, no lo corrijas a mitad.","blog","no confirmado para Comas"],
-  ["Saca la cabeza y espera a que pase hasta el último auto detrás.","sobre","2013, Touring"],
-  ["Errores comunes: no sacar la cabeza al salir y pisar líneas.","touring","2012, Touring"],
-  ["Tras poner la direccional, cuenta con calma antes de avanzar.","rutas","2017"]],
- "Diagonal":[
-  ["A un postulante, la referencia ajena «gira cuando el palo pase el espejo» le hizo chocar. Prueba las tuyas en tu auto.","sobre","2013, circuito alterno"],
-  ["Queda alineado, con las ruedas rectas.","touring","2012, Touring"],
-  ["Si el auto de al lado tapa tu referencia, espera a verla.","guia09","2012, Conchán"]],
- "Cabeza y mirada":[
-  ["Gira bien la cabeza para que los inspectores vean que miras; no dependas del espejo.","rutas","2017"],
-  ["En reversa, fija la vista en tu punto: mirar a otro lado se anotaría como «no sabe dónde mirar».","rutas","2017"]],
- "Antes del examen":[
-  ["Practica varias veces en un circuito alterno; las referencias cambian de un auto a otro.","guia09","2009-2012"],
-  ["Las medidas de los circuitos alternos pueden no coincidir con el oficial.","sobre","2013"],
-  ["A un usuario le advertían en simulacros que iba muy lento.","sobre","2013"]]
-};
-const fuentes=l=>l.map(k=>ext(F[k][1],F[k][0])).join(" · ");
-function vistaGente(){
-  const tarjeta=c=>{
-    const p=c.tu&&punto(c.tu);
-    return`<div class="card cmp"><h2>${c.m}</h2>
-    ${p?`<div class="regla">${regla(p)}</div><p>${niv("★ tuya","tuya")} ${c.n.map(([t,k])=>niv(t,k)).join(" ")}</p>`:c.t?`<div class="regla"><div class="l"><i>HAGO</i><span>${c.t}</span></div></div><p>${niv("★ tuya","tuya")}</p>`:""}
-    <details><summary>Otras formas (${c.o.length})</summary>${c.o.map(([t,n,k,f])=>`<p>${niv(n,k)} ${t}<br><span class="src">${fuentes(f)}</span></p>`).join("")}</details></div>`;
+/* --- direccionales --- */
+function pDirec(){
+  const c=cajas(),cola=mezcla(SIT.slice()).sort((p,q)=>(c[SITKEY(p)]||0)-(c[SITKEY(q)]||0)).slice(0,10);
+  let i=0,bien=0;
+  const una=()=>{
+    if(i>=cola.length){app.innerHTML=`<h1>Direccionales</h1><div class="card"><p class="big">${bien}/${cola.length}</p><p class="mnemo">Regla: curva o triángulos amarillos = SIN. Cambio de carril o salir de un cajón = SÍ. Retroceder para estacionar = intermitentes.</p><button class="btn" id="otra">Otra ronda</button>${volverP()}</div>`;$("#otra").onclick=pDirec;enlazarVolver();return}
+    const s=cola[i];
+    app.innerHTML=`<div class="bar"><i style="width:${i/cola.length*100}%"></i></div><div class="card"><div class="small mut">${i+1} de ${cola.length}</div><h2 style="font-size:1.15rem">${esc(s.t)}</h2>
+    <div class="grid3">${["no","izq","der","int"].map(d=>`<button data-d="${d}">${DIR[d][0]}</button>`).join("")}</div><div id="z"></div></div>${volverP()}`;
+    enlazarVolver();
+    $$("[data-d]").forEach(b=>b.onclick=()=>{
+      const ok=b.dataset.d===s.ok;if(ok)bien++;calificar(SITKEY(s),ok?"bien":"no");
+      $$("[data-d]").forEach(x=>{x.disabled=true;if(x.dataset.d===s.ok)x.classList.add("v");else if(x===b)x.classList.add("m")});
+      $("#z").innerHTML=`<div class="res ${ok?"":"no"}"><b>${ok?"✓ Correcto":"✗ Era "+DIR[s.ok][0]}</b><p>${esc(s.por)}</p></div><button class="btn" id="sig">Siguiente</button>`;
+      $("#sig").onclick=()=>{i++;una()};
+    });
   };
-  app.innerHTML=`<h1>Lo tuyo y lo de otros</h1>
-  <p class="small">${niv("★ tuya","tuya")} dictada · ${niv("2 fuentes","dos")} · ${niv("1 fuente","una")} · ${niv("cuadra en el esquema","esq")}</p>
-  <div class="nota gente">«Cuadra» = en el dibujo no toca palitos y la señal coincide. El esquema <b>no es una medición de tu auto</b>. Las fuentes son antiguas o de otros circuitos.</div>
-  ${Object.entries(CMP).map(([t,l])=>`<h1>${t}</h1>${l.map(tarjeta).join("")}`).join("")}
-  <details class="card" id="contra"><summary>≠ Contradice lo tuyo (${CONTRA.length}): manda lo tuyo</summary>${CONTRA.map(([t,f])=>`<p>${t}<br><span class="src">${fuentes(f)}</span></p>`).join("")}</details>
-  ${Object.entries(GENTE).map(([t,l])=>`<details class="card gcard"><summary>Consejos sueltos: ${t.toLowerCase()} (${l.length})</summary>${l.map(([x,f,c])=>`<p>${x}<br><span class="src">${c} · ${ext(F[f][1],F[f][0])}</span></p>`).join("")}</details>`).join("")}
-  <details class="card"><summary>Videos (no revisados)</summary><p class="small mut">Solo se conoce su título. Según tú, un video recomienda parte de tus referencias y otro (o el mismo) 15-20 km/h: no se pudo comprobar cuál.</p>
-   <p>${ext("https://www.youtube.com/watch?v=b0fJ2b989Ss","YouTube: diagonal A1, puntos referenciales (Touring 2023)")}</p>
-   <p>${ext("https://www.tiktok.com/@car.lider/video/7442349912789896503","TikTok: cómo estacionar en diagonal (Comas)")}</p>
-   <p>${ext("https://www.tiktok.com/@brevetessoto.ac.oficial/video/7322810308181970181","TikTok: puntos del paralelo")}</p>
-   <p>${ext("https://www.tiktok.com/@brevetedriverlima/video/7657949765832903957","TikTok: ruta B Comas, faltas comunes")}</p>
-   <p>${ext("https://www.tiktok.com/@brevetedriverlima/video/7635694358758509844","TikTok: ruta B, circuito oficial")}</p></details>
-  <details class="card"><summary>Guías privadas usadas</summary><p>${ext("https://www.brevete.net.pe/circuitos/circuito-vial-lima-norte-comas","brevete.net.pe: circuito Comas")}</p><p>${ext("https://www.brevete.net.pe/circuitos/circuito-vial-lima-norte-comas/simulador","brevete.net.pe: mapa y simulador")}</p><p>${ext("https://www.brevete.net.pe/blog/10-errores-mas-comunes-en-el-examen-de-manejo-comas-lima-norte","brevete.net.pe: 10 errores")}</p><p>${ext("https://github.com/datevid/brevete-peru-balotario-oficial-mtc/blob/main/circuitos-evaluacion/CIRCUITO_OFICIAL_COMAS_LIMA_NORTE.md","Repositorio de GitHub (no oficial)")}</p>
-  <p class="small mut">Se contradicen en la distancia al cajón (20-30 cm o 40-50 cm) y en el número de cajones diagonales.</p></details>`;
+  una();
+}
+/* --- ensayo en la silla --- */
+function guionEnsayo(){
+  const g=[];
+  const add=(t,pausa)=>g.push([t,pausa||1800]);
+  add("Siéntate derecho. Manos en el volante imaginario. Respira.");
+  EST.forEach(e=>{
+    add(`Estación: ${e.n}.`,900);
+    if(e.man){
+      const m=MAN[e.man];m.inicio.forEach(x=>add(x));
+      m.tr.forEach((t,j)=>{if(t.pre)add("Prepara: "+t.pre.join(". "));add(`Mira: ${t.miraT}. Hasta ver: ${t.ref}.`,2600);add("Entonces: "+t.haz.join(". "),3200)});
+    }else e.pasos.forEach(p=>add(p,2200));
+  });
+  add("Fin de la ruta. Bien hecho.");
+  return g;
+}
+function pEnsayo(){
+  const g=guionEnsayo();let i=0,on=false;
+  app.innerHTML=`<h1>Ensayo en la silla</h1>
+  <div class="card"><p>Siéntate, cierra los ojos y haz cada movimiento con las manos: girar el timón, la palanca, las luces y <b>girar la cabeza de verdad</b>.</p>
+  <p class="small mut">Ensayar en la mente con el cuerpo ayuda a que el día del examen los pasos salgan solos. Unos 12 minutos.</p>
+  ${hayVoz()?"":`<p class="ojo">Tu navegador no tiene voz: lee el guion abajo.</p>`}
+  <div class="bar"><i id="pb" style="width:0"></i></div><p class="big" id="linea" style="font-size:1.1rem;min-height:3em">Listo para empezar</p>
+  <div class="row"><button class="btn" id="play">▶ Empezar</button><button class="btn sec" id="pausa">❚❚ Pausa</button></div>
+  <details><summary>Ver el guion completo</summary><ol class="small">${g.map(([t])=>`<li>${esc(t)}</li>`).join("")}</ol></details></div>${volverP()}`;
+  enlazarVolver();
+  const decir=()=>{if(!on)return;if(i>=g.length){on=false;$("#linea").textContent="¡Terminaste!";return}
+    const[t,p]=g[i];$("#linea").textContent=t;$("#pb").style.width=(i/g.length*100)+"%";
+    const sig=()=>{i++;decir()};
+    if(hayVoz())hablar(t,()=>timers.push(setTimeout(sig,p)));else timers.push(setTimeout(sig,p+t.length*60))};
+  $("#play").onclick=()=>{if(on)return;on=true;decir()};
+  $("#pausa").onclick=()=>{on=false;limpiar()};
+}
+/* --- simulacro --- */
+function bancoSimulacro(){
+  const q=[];
+  const dirq=(st,t,ok,por)=>q.push({st,tipo:"dir",t,ok,por});
+  const una=(st,t,ok,malas,por)=>q.push({st,tipo:"una",t,ok,malas,por});
+  const hold=(st,t,h,por,grave)=>q.push({st,tipo:"hold",t,h,por,grave});
+  una(0,"Antes de subir al auto…","Miras la cámara 3 segundos",["Pones la direccional izquierda","Ajustas la radio"],"Lo indica el video de la ruta B.");
+  dirq(0,"Partes. ¿Luces?","no","Partida sin direccional (confirmado en tu examen).");
+  q.push({st:2,tipo:"orden",t:"Escucha la orden del evaluador",por:"El último número es el cajón. El primero (y el color) es tu auto."});
+  ["parin"].forEach(k=>MAN[k].tr.forEach((t,j)=>una(2,`Paralelo · ${t.ref}`,t.haz.join(" · "),mezcla(TRAMOS.filter(x=>x.k!==k||x.i!==j)).slice(0,2).map(x=>x.t.haz.join(" · ")),t.por)));
+  una(3,"Orden: «Ya puede salir». Lo primero:","Timón todo a la derecha y R sin intermitentes, hasta el banderín de atrás en el inicio de la manija",["Direccional izquierda y salir de frente","Intermitentes, R y timón a la izquierda"],"El retroceso corto te da espacio para no tumbar el banderín.");
+  hold(3,"Cabeza afuera antes de salir del paralelo. Mantén apretado el tiempo que la tienes fuera.",5,"5 segundos como mínimo, haya o no autos.",true);
+  dirq(3,"Sales del cajón del paralelo","izq","Izquierda + cabeza.");
+  dirq(4,"Primera vuelta al óvalo: sales por la curva 4","der","1.ª vuelta = derecha.");
+  una(5,"Recta de la vuelta libre: ¿velocidad?","20 a 30 km/h",["10 a 15 km/h","35 a 40 km/h"],"Ir muy lento descuenta; más de 30, también.");
+  dirq(5,"Vuelta en U a la derecha","no","La pista te encauza.");
+  una(5,"Llegas al reductor","Frenas y pasas como tortuguita, sin rebotar",["Aceleras para pasarlo rápido","Lo esquivas por el costado"],"Lo dice el video.");
+  dirq(6,"En la curva 4 de la segunda vuelta","izq","2.ª vuelta = izquierda, hacia la diagonal.");
+  MAN.diagin.tr.forEach((t,j)=>una(7,`Diagonal · ${t.ref}`,t.haz.join(" · "),mezcla(TRAMOS.filter(x=>x.k!=="diagin"||x.i!==j)).slice(0,2).map(x=>x.t.haz.join(" · ")),t.por));
+  MAN.diagout.tr.slice(0,2).forEach((t,j)=>una(8,`Salir de la diagonal · ${t.ref}`,t.haz.join(" · "),mezcla(TRAMOS.filter(x=>x.k!=="diagout"||x.i!==j)).slice(0,2).map(x=>x.t.haz.join(" · ")),t.por));
+  dirq(9,"Pasas al carril central","der","Cambio de carril: direccional + cabeza.");
+  dirq(10,"Vuelta en U con isla de triángulos amarillos","no","Triángulos amarillos = sin direccional.");
+  hold(11,"Ciclovía: paraste 1,5 m antes. Mantén apretado mientras cuentas.",5,"5 segundos, contados lento.");
+  hold(12,"PARE final: mantén apretado mientras cuentas.",5,"5 segundos y luego avanzas un poquito.");
+  return q;
+}
+function pSimulacro(){
+  const cola=bancoSimulacro();let i=0,bien=0,grave=false;
+  const fin=()=>{const pct=Math.round(bien/cola.length*100);const b=store.get("rb3.mejor",null);if(!grave&&(b===null||pct>b))store.set("rb3.mejor",pct);
+    app.innerHTML=`<h1>Resultado</h1><div class="card"><p class="big">${bien}/${cola.length} · ${pct}%</p>${grave?`<div class="ojo"><b>Falta muy grave</b>No sostuviste la cabeza 5 segundos: en el examen eso resta 10 de 20.</div>`:""}<p class="small mut">No es la nota del examen: el evaluador usa su propia hoja. Sirve para ver qué repasar.</p><button class="btn" id="otra">Otro simulacro</button>${volverP()}</div>`;$("#otra").onclick=pSimulacro;enlazarVolver()};
+  const cerrar=(ok,txt,por,esGrave)=>{if(ok)bien++;if(esGrave)grave=true;$("#z").insertAdjacentHTML("beforeend",`<div class="res ${ok?"":"no"}"><b>${ok?"✓":"✗"} ${esc(txt)}</b>${por?`<p>${esc(por)}</p>`:""}${esGrave?`<p><b>Falta muy grave: −10.</b></p>`:""}</div><button class="btn" id="sig">Siguiente</button>`);$("#sig").onclick=()=>{i++;una()};$("#sig").scrollIntoView({block:"nearest"})};
+  const una=()=>{
+    limpiar();if(i>=cola.length)return fin();
+    const q=cola[i],e=EST[q.st];
+    app.innerHTML=`<div class="bar"><i style="width:${i/cola.length*100}%"></i></div><div class="card"><div class="small mut">${i+1} de ${cola.length} · Estación ${q.st}: ${esc(e.n)}</div><h2 style="font-size:1.12rem">${esc(q.t)}</h2><div id="z"></div></div><button class="btn sec" id="salir">Salir</button>`;
+    $("#salir").onclick=()=>ruteo("practicar");
+    const z=$("#z");
+    if(q.tipo==="dir"){z.innerHTML=`<div class="grid3">${["no","izq","der","int"].map(d=>`<button data-d="${d}">${DIR[d][0]}</button>`).join("")}</div>`;
+      $$("[data-d]").forEach(b=>b.onclick=()=>{const ok=b.dataset.d===q.ok;$$("[data-d]").forEach(x=>{x.disabled=true;if(x.dataset.d===q.ok)x.classList.add("v");else if(x===b)x.classList.add("m")});cerrar(ok,ok?"Correcto":"Era "+DIR[q.ok][0],q.por)})}
+    else if(q.tipo==="una"){const ops=mezcla([{t:q.ok,ok:true},...q.malas.map(t=>({t,ok:false}))]);
+      z.innerHTML=ops.map((o,j)=>`<button class="opt" data-j="${j}"><b>${"ABC"[j]}</b><span>${esc(o.t)}<em></em></span></button>`).join("");
+      $$("[data-j]").forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.j];$$("[data-j]").forEach(x=>{x.disabled=true;if(ops[+x.dataset.j].ok)x.classList.add("v");else if(x===b)x.classList.add("m")});cerrar(o.ok,o.ok?"Correcto":"No era eso",q.por)})}
+    else if(q.tipo==="hold"){
+      z.innerHTML=`<button class="hold" id="h">Mantén apretado</button><p class="small mut" style="text-align:center">Cuenta lento: «mil uno, mil dos…»</p>`;
+      const h=$("#h");let t0=0,quien=null;
+      const ini=id=>{if(quien!==null||h.disabled)return;quien=id;t0=performance.now();h.classList.add("on");h.textContent="Contando…"};
+      const sol=id=>{if(quien!==id||h.disabled)return;const s=(performance.now()-t0)/1000;if(s<.4){quien=null;h.classList.remove("on");h.textContent="Mantén apretado";return}
+        h.disabled=true;h.classList.remove("on");h.textContent=s.toFixed(1)+" s";const ok=s>=q.h-.2&&s<=q.h+4;cerrar(ok,ok?"Bien contado":s<q.h?`Muy corto: eran ${q.h} s`:"Demasiado largo",q.por,q.grave&&s<q.h-.2)};
+      h.onpointerdown=ev=>{ev.preventDefault();ini(ev.pointerId);try{h.setPointerCapture(ev.pointerId)}catch{}};
+      h.onpointerup=ev=>sol(ev.pointerId);h.oncontextmenu=ev=>ev.preventDefault();
+      h.onkeydown=ev=>{if((ev.key===" "||ev.key==="Enter")&&!ev.repeat){ev.preventDefault();ini("k")}};h.onkeyup=ev=>{if(ev.key===" "||ev.key==="Enter"){ev.preventDefault();sol("k")}};
+    }
+    else if(q.tipo==="orden"){
+      const colores=["rojo","negro","blanco","azul","gris"],auto=1+Math.floor(Math.random()*9),color=colores[Math.floor(Math.random()*colores.length)];
+      let caj=1+Math.floor(Math.random()*9);if(caj===auto)caj=caj%9+1;
+      const frase=`${auto} ${color}, ingrese al paralelo número ${caj}.`;
+      z.innerHTML=`${hayVoz()?`<button class="btn sec" id="oir">▶ Escuchar otra vez</button>`:""}<div class="hasta" id="fr" ${hayVoz()?"hidden":""}>«${esc(frase)}»</div><p><b>¿A qué cajón vas?</b></p><div class="grid3" style="grid-template-columns:repeat(5,1fr)">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}</button>`).join("")}</div>`;
+      if(hayVoz()){hablar(frase);$("#oir").onclick=()=>hablar(frase)}
+      $$("[data-n]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.n===caj;$$("[data-n]").forEach(x=>{x.disabled=true;if(+x.dataset.n===caj)x.classList.add("v");else if(x===b)x.classList.add("m")});$("#fr").hidden=false;cerrar(ok,ok?"Correcto":`Era el ${caj}`+(+b.dataset.n===auto?": el "+auto+" era TU auto":""),q.por)});
+    }
+  };
+  una();
 }
 
-/* ---------- chuleta ---------- */
+/* =========================================================
+   4. CHULETA
+   ========================================================= */
 function vistaChuleta(){
-  const c=(t,h)=>`<div class="card chu"><h2>${t}</h2>${h}</div>`;
-  const lista=m=>puntos().filter(p=>p.m===m&&lleno(p)).map(p=>`<div><b>${esc(p.n)}:</b> ${corta(p)}</div>`).join("");
-  app.innerHTML=`<h1 style="font-size:.9rem;margin:2px 0 0">Chuleta para la cola</h1>
-  ${c(`${OJO} apruebas con 14 de 20`,`<div class="f">SIN SACAR LA CABEZA: −10 → JALADO</div><div class="f">Recta: ACELERA ~20, nunca &lt;15 (máx. 30)</div><div class="f">Tocar palitos o piezas: eliminatorio (guías)</div>`)}
-  <div class="card chu"><div><b>Partida SIN direccional.</b> Lento solo en curvas, reductor, estacionar y paradas.</div></div>
-  ${c("PARE → paralelo",`<div>Esperar, número y color, ir donde indiquen.</div>${lista("par")}<div><b>Salir:</b> CABEZA ~5 s + <b>IZQUIERDA</b>. Fuera: <b>DERECHA</b> al centro, <b>otra DERECHA</b> al carril der.</div>`)}
-  ${c("Óvalo y vuelta",`<div>1.ª: entro con <b>DERECHA</b>. Direccional al rebasar o cambiar de carril.</div><div>2.ª: casi al terminar <b>DERECHA</b>; luego <b>IZQUIERDA</b> y mantenerla.</div>`)}
-  ${c("PARE → diagonal (de frente, izq. puesta)",`${lista("diag")}<div>Salir en R. Antes de D: apaga y <b>direccional DERECHA</b>.</div>`)}
-  <div class="card chu"><div>En R: intermitentes y mira atrás (vistazo al frente para Ref 3 y espejo: por confirmar). Ciclovía <b>3 s</b> · PARE <b>5 s</b> (guías).</div></div>`;
+  const fila=(m)=>MAN[m].tr.map((t,j)=>`<tr><td><b>${j+1}</b></td><td>${esc(t.ref)}</td><td>${esc(t.haz.join(" · "))}</td></tr>`).join("");
+  app.innerHTML=`<div class="chu"><h1 style="font-size:1.1rem">Chuleta ruta B · para la cola</h1>
+  <div class="card"><h2>⚠️ Lo que más resta</h2><div>Sin CABEZA al salir: <b>−10 de 20</b> (se aprueba con 14). · Ir muy lento: en recta <b>20–30 km/h</b>. · Tocar banderines o pisar líneas. · Paradas innecesarias.</div></div>
+  <div class="card"><h2>🗺 Orden</h2><div>Partida → semáforo → <b>PARALELO</b> → óvalo 1.ª (carril der.) → vuelta libre → óvalo 2.ª (carril izq.) → <b>DIAGONAL</b> → der., der. → salida → ciclovía 5 s → PARE 5 s.</div></div>
+  <div class="card"><h2>🅿️ Paralelo · <span class="mnemo">${MAN.parin.mnemo}</span></h2><table class="tabla"><tr><th>#</th><th>Veo</th><th>Hago</th></tr>${fila("parin")}</table>
+   <p><b>Salir:</b> todo der. + R (sin intermitentes) hasta banderín de atrás en el inicio de la manija → todo izq., D, direccional IZQ., <b>CABEZA 5 s</b>.</p></div>
+  <div class="card"><h2>↙️ Diagonal · <span class="mnemo">${MAN.diagin.mnemo}</span></h2><table class="tabla"><tr><th>#</th><th>Veo</th><th>Hago</th></tr>${fila("diagin")}</table>
+   <p><b>Salir:</b> intermitentes + R recto → paquete amarillo pasa la manija: todo izq. → banderín al inicio del espejo: PARA, apaga, todo der., D, direccional DER., cabeza.</p></div>
+  <div class="card"><h2>💡 Direccionales</h2><div><b>SIN:</b> partida, curvas, U con triángulos amarillos. <b>SÍ:</b> salir de un cajón, cambio de carril, salir del óvalo, hacia la diagonal, giro tras la ciclovía. <b>Intermitentes:</b> solo al retroceder para estacionar o salir de la diagonal.</div>
+   <div class="cancion" style="margin-top:5px">${CANCION.map(c=>`<span class="c ${DIR[c.d][1]}">${{no:"sin",izq:"◀ izq",der:"der ▶",int:"◀▶"}[c.d]}</span>`).join("")}</div></div>
+  <div class="card"><h2>🧠 Frases para recordar</h2><div>«Pestaña y ceja»: alinea antes de buscar el punto. · «1.ª vuelta derecha, 2.ª izquierda». · «Triángulos amarillos = sin direccional». · «Mil uno… mil cinco» en ciclovía, PARE y cabeza. · Timón a tope ↔ centro = <b>1½ vuelta</b>.</div></div>
+  <button class="btn sec noprint" id="imp">Imprimir o guardar en PDF</button></div>`;
+  $("#imp").onclick=()=>print();
+}
+
+/* =========================================================
+   5. INICIO
+   ========================================================= */
+const CAMBIOS=[
+ ["Paralelo: 5 puntos en vez de 3","Agregué el punto 1 (línea al centro del parabrisas) y el final: banderín de la esquina en la esquina del parabrisas, enderezar 1½ vuelta, P y pie fuera del freno."],
+ ["Paralelo: el primer alto","Es el banderín con TU NÚMERO al final de la manija trasera derecha (antes decía «palito en la manija»)."],
+ ["Salida del paralelo","Primero un retroceso corto con el timón a la derecha y SIN intermitentes, hasta el banderín de atrás en el inicio de la manija. Antes decía «intermitentes si retrocedes»."],
+ ["Diagonal: 3 puntos de entrada","Te abres a la derecha (línea discontinua al centro del parabrisas), giras todo a la izquierda con la 1.ª línea al centro de TU PUERTA (antes «palito al medio de mi manija») y enderezas 1½ vuelta con el banderín al centro del timón."],
+ ["Diagonal: salida","El paquete amarillo pasa la manija → todo a la izquierda; banderín al inicio del espejo → para, todo a la derecha, D, direccional derecha y cabeza."],
+ ["Óvalo","1.ª vuelta por el carril derecho, sin tomar la 1.ª salida (es de la ruta A), y sales por la curva 4 con derecha. 2.ª vuelta: derecha en el ceda el paso e izquierda en la curva 4, hacia la diagonal."],
+ ["Velocidad","En rectas 20–30 km/h, como pide el video (antes: «unos 20, nunca menos de 15»)."],
+ ["Ciclovía y PARE","Ciclovía: 1,5 m antes y 5 s (antes 3 s). PARE final: puedes pisar las letras, 5 s, avanzas un poco y entregas."],
+ ["Curvas e islas","Las curvas y las vueltas en U con triángulos amarillos van SIN direccional. El giro después de la ciclovía, CON direccional."],
+ ["Número y color","Resuelto: el primero es tu auto («nueve rojo» o «auto negro»); el último número es tu cajón."]
+];
+function vistaInicio(){
+  app.innerHTML=`<h1>Tu examen práctico, paso a paso</h1>
+  <p class="mut">Ruta B del circuito de Comas, armada con los 3 videos que elegiste (revisados cuadro por cuadro) y con lo que viviste en tu primer intento.</p>
+  <div class="card"><h2>Las 5 reglas de oro</h2><ol class="pasos">
+   <li><b>Cabeza afuera 5 segundos</b> al salir de cada estacionamiento. Sin ella: −10 de 20.</li>
+   <li><b>Direccional solo cuando eliges:</b> cambio de carril, salir de un cajón, salir del óvalo. Curvas y triángulos amarillos: sin.</li>
+   <li><b>Rápido donde se puede, lento donde se debe:</b> rectas 20–30 km/h; maniobras lo más lento posible (no hay límite de tiempo).</li>
+   <li><b>Intermitentes solo en reversa para estacionar</b> y para salir de la diagonal.</li>
+   <li><b>Paradas completas y contadas:</b> ciclovía 5 s, PARE 5 s. Nunca pares sin motivo.</li></ol></div>
+  <div class="card"><h2>Plan de 3 sesiones</h2>
+   <ol class="small"><li><b>Hoy (20 min):</b> recorre la Ruta estación por estación y mira las 4 Maniobras con «▶ Mover». Luego «Ordena la maniobra».</li>
+   <li><b>Mañana (15 min):</b> activa «Modo adivina» en Maniobras, haz «Veo → hago» y «¿Direccional o no?». Por la noche, «Ensayo en la silla».</li>
+   <li><b>El día antes (15 min):</b> «Para en el punto» y un «Simulacro». En la cola del examen, solo la Chuleta.</li></ol>
+   <div class="row"><button class="btn" data-go="ruta">Empezar por la ruta</button><button class="btn sec" data-go="maniobras">Ir a maniobras</button></div></div>
+  <div class="card"><h2>Los videos de base</h2><p>${verVid("ruta",0,"Ruta B completa")}<br>${verVid("par",15,"Estacionamiento paralelo")}<br>${verVid("dia",15,"Estacionamiento diagonal")}</p>
+   <p class="small mut">Los dibujos son propios: no se copian imágenes del video. Cada paso enlaza al segundo exacto para que veas el original.</p></div>
+  <details class="card"><summary>Qué corregí respecto a la versión anterior (${CAMBIOS.length})</summary>${CAMBIOS.map(([t,x])=>`<p><b>${esc(t)}.</b> ${esc(x)}</p>`).join("")}</details>
+  <details class="card"><summary>Lo que aún debes confirmar en tu práctica</summary><ul class="small">
+   <li>Cada punto se ajusta a tu talla: anótalo en «Mi ajuste» dentro de cada paso.</li>
+   <li>Cabeza: el video del paralelo dice 5 s y el de la ruta dice 10. Cuenta lento al menos 5.</li>
+   <li>Tú recordabas los dos cambios a la derecha al salir del paralelo; en el video aparecen al salir de la diagonal. Lo seguro: antes del óvalo, estar en el carril derecho, cambiando de uno en uno con direccional y cabeza.</li>
+   <li>El auto del video es automático (D, R, P), como el tuyo.</li></ul></details>
+  <p class="tiny mut">Simulador de estudio, no oficial. La nota la pone el evaluador del MTC.</p>`;
+  $$("[data-go]").forEach(b=>b.onclick=()=>ruteo(b.dataset.go));
 }
 
 /* ---------- navegación ---------- */
-const VISTAS={ruta:["Ruta","◎",vistaRuta],examen:["Examen","✓",vistaExamen],maniobras:["Maniobras","⇅",vistaManiobras],puntos:["Puntos","★",vistaPuntos],gente:["Gente","❝",vistaGente],chuleta:["Chuleta","≡",vistaChuleta]};
+const VISTAS={inicio:["Inicio","⌂",vistaInicio],ruta:["Ruta","◎",vistaRuta],maniobras:["Maniobras","⇅",vistaManiobras],practicar:["Practicar","✓",vistaPracticar],chuleta:["Chuleta","≡",vistaChuleta]};
 $("#nav").innerHTML=Object.entries(VISTAS).map(([k,v])=>`<button data-v="${k}"><i aria-hidden="true">${v[1]}</i>${v[0]}</button>`).join("");
-$("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>ruteo(b.dataset.v));
-let actual=null,examenGuardado=null;
-function pintarRuta(){
+$$("#nav button").forEach(b=>b.onclick=()=>ruteo(b.dataset.v));
+function pintar(){
   limpiar();
   const[v,a,b]=location.hash.slice(1).split("/");
-  const k=tiene(VISTAS,v)?v:"ruta";
-  $("#nav").querySelectorAll("button").forEach(x=>x.dataset.v===k?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
-  /* el examen (pregunta, corrección o resultado) se aparta entero y vuelve tal cual */
-  if(actual==="examen"&&k!=="examen"&&!enMenu){const fr=document.createDocumentFragment();fr.append(...app.childNodes);examenGuardado={fr,y:scrollY}}
-  const previo=actual;actual=k;
-  if(k==="examen"){
-    if(examenGuardado){app.replaceChildren(examenGuardado.fr);scrollTo(0,examenGuardado.y);examenGuardado=null;return}
-    if(previo==="examen"&&!enMenu)return;
-  }
+  const k=VISTAS[v]?v:"inicio";
+  $$("#nav button").forEach(x=>x.dataset.v===k?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
   scrollTo(0,0);
   VISTAS[k][2](a,b);
 }
-function ruteo(h){if(location.hash==="#"+h)pintarRuta();else location.hash=h}
-addEventListener("hashchange",pintarRuta);
-pintarRuta();
+function ruteo(h){if(location.hash==="#"+h)pintar();else location.hash=h}
+addEventListener("hashchange",pintar);
+pintar();
 </script>
 </body>
 </html>
